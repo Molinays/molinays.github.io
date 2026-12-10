@@ -3,8 +3,8 @@ const translations = {
   it: {
     'motion.label': 'Animazioni',
     'motion.title': 'Accendi o spegni le animazioni',
-    'hero.hint': 'Passa il mouse sul nome per smontarlo',
-    'hero.hintTouch': 'Tocca il nome per smontarlo',
+    'hero.hint': 'Prendi una lettera e staccala',
+    'hero.hintTouch': 'Trascina o tocca una lettera',
     'meta.description': 'Molinays — progetti, server, hardware e video editing.',
     'meta.title': 'Molinays — portfolio',
     'skip': 'Salta al contenuto',
@@ -256,8 +256,8 @@ const translations = {
   en: {
     'motion.label': 'Animations',
     'motion.title': 'Turn animations on or off',
-    'hero.hint': 'Move your mouse over the name to take it apart',
-    'hero.hintTouch': 'Tap the name to take it apart',
+    'hero.hint': 'Grab a letter and pull it off',
+    'hero.hintTouch': 'Drag or tap a letter',
     'meta.description': 'Molinays — projects, servers, hardware and video editing.',
     'meta.title': 'Molinays — portfolio',
     'skip': 'Skip to content',

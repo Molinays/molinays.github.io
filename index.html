@@ -25,13 +25,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=100">
+  <link rel="stylesheet" href="assets/styles.css?v=101">
   <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');if(sessionStorage.getItem('molinays-booted'))d.classList.add('skip-boot')}catch(e){}</script>
   <noscript><style>.boot { display: none }</style></noscript>
 
-  <script src="assets/i18n.js?v=100" defer></script>
-  <script src="assets/app.js?v=100" defer></script>
-  <script src="assets/motion.js?v=100" defer></script>
+  <script src="assets/i18n.js?v=101" defer></script>
+  <script src="assets/app.js?v=101" defer></script>
+  <script src="assets/motion.js?v=101" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Molinays", "url": "https://molinays.github.io/"}</script>
 </head>
 <body>
@@ -47,7 +47,6 @@
   </div>
 
   <div class="aura" aria-hidden="true"></div>
-  <canvas id="field" aria-hidden="true"></canvas>
 
   <header class="wrap topbar">
     <a class="brand" href="#top">Molinays<span>.</span></a>
@@ -100,9 +99,8 @@
     <!-- HERO -->
     <section class="wrap hero" id="contenuto" data-i18n-aria-label="hero.label" aria-label="Presentazione">
       <div class="hero-name">
-        <h1>Molinays<span class="dot">.</span></h1>
-        <div class="shape" data-shape="text" data-text="Molinays." aria-hidden="true"></div>
-        <span class="hero-hint"><span class="mouse" data-i18n="hero.hint">Passa il mouse sul nome per smontarlo</span><span class="touch" data-i18n="hero.hintTouch">Tocca il nome per smontarlo</span></span>
+        <h1 data-loose>Molinays<span class="dot">.</span></h1>
+        <span class="hero-hint"><span class="mouse" data-i18n="hero.hint">Prendi una lettera e staccala</span><span class="touch" data-i18n="hero.hintTouch">Trascina o tocca una lettera</span></span>
       </div>
 
       <div class="hero-bottom">
@@ -170,14 +168,15 @@
 
     <!-- PROGETTI -->
     <section class="wrap projects" id="progetti" data-i18n-aria-label="projects.label" aria-label="Portfolio progetti">
-      <h2 class="section-title" data-reveal data-i18n="projects.title">I miei progetti</h2>
-
       <div class="showcase" id="showcase">
+        <div class="projects-head">
+        <h2 class="section-title" data-reveal data-i18n="projects.title">I miei progetti</h2>
         <div class="tabs" role="tablist" data-i18n-aria-label="projects.label" aria-label="Portfolio progetti">
           <button type="button" role="tab" id="tab-molioptimizer" aria-controls="p-molioptimizer" style="--accent: #4d93ff"><img src="assets/img/icon-molioptimizer.webp" width="26" height="26" alt="">MoliOptimizer</button>
           <button type="button" role="tab" id="tab-molidownloader" aria-controls="p-molidownloader" style="--accent: #2fe0b5"><img src="assets/img/icon-molidownloader.webp" width="26" height="26" alt="">MoliDownloader</button>
           <button type="button" role="tab" id="tab-molicompressor" aria-controls="p-molicompressor" style="--accent: #b184ff"><img src="assets/img/icon-molicompressor.webp" width="26" height="26" alt="">MoliCompressor</button>
           <button type="button" role="tab" id="tab-altri" aria-controls="p-altri" data-i18n="projects.more">Altri progetti</button>
+        </div>
         </div>
 
         <div class="panels">
@@ -189,12 +188,12 @@
             <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
             <ul class="tags"><li>PowerShell</li><li>Windows 7 / 10 / 11</li><li>RAM Cleaner</li></ul>
             <div class="actions">
-              <a class="button" href="progetti/molioptimizer.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
+              <a class="button" href="progetti/molioptimizer"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
               <a class="text-link" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
             </div>
             </div>
             <div class="panel-shots">
-              <a class="window shot shot-a" href="progetti/molioptimizer.html" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-720.webp 720w, assets/img/molioptimizer-piano.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="800" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy"></a>
+              <a class="window shot shot-a" href="progetti/molioptimizer" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-720.webp 720w, assets/img/molioptimizer-piano.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="800" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy"></a>
             <div class="window shot shot-b"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-pericolosa.webp" srcset="assets/img/molioptimizer-pericolosa-720.webp 720w, assets/img/molioptimizer-pericolosa.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="800" alt="MoliOptimizer: la sezione Dangerous con i profili di Windows Update" data-i18n-alt="alt.optimizer.danger" decoding="async" loading="lazy"></div>
             </div>
           </article>
@@ -205,12 +204,12 @@
             <p data-i18n="project.3.desc">App per Windows mirata sul downloading video, da oltre 1000 siti. Con compressioni, fast cutting e velocità mai viste.</p>
             <ul class="tags"><li>Electron</li><li>yt-dlp</li><li>FFmpeg</li></ul>
             <div class="actions">
-              <a class="button" href="progetti/molidownloader.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliDownloader</span></a>
+              <a class="button" href="progetti/molidownloader"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliDownloader</span></a>
               <a class="text-link" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliDownloader</span></a>
             </div>
             </div>
             <div class="panel-shots">
-              <a class="window shot shot-a" href="progetti/molidownloader.html" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="assets/img/molidownloader-download.webp" srcset="assets/img/molidownloader-download-720.webp 720w, assets/img/molidownloader-download.webp 1344w" sizes="(max-width: 900px) 90vw, 700px" width="1344" height="841" alt="MoliDownloader: la scheda Download con il campo per i link e le opzioni" data-i18n-alt="alt.downloader.download" decoding="async" loading="lazy"></a>
+              <a class="window shot shot-a" href="progetti/molidownloader" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="assets/img/molidownloader-download.webp" srcset="assets/img/molidownloader-download-720.webp 720w, assets/img/molidownloader-download.webp 1344w" sizes="(max-width: 900px) 90vw, 700px" width="1344" height="841" alt="MoliDownloader: la scheda Download con il campo per i link e le opzioni" data-i18n-alt="alt.downloader.download" decoding="async" loading="lazy"></a>
             <div class="window shot shot-b"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="assets/img/molidownloader-editor.webp" srcset="assets/img/molidownloader-editor-720.webp 720w, assets/img/molidownloader-editor.webp 1344w" sizes="(max-width: 900px) 90vw, 700px" width="1344" height="841" alt="MoliDownloader: l’editor video" data-i18n-alt="alt.downloader.editor" decoding="async" loading="lazy"></div>
             </div>
           </article>
@@ -221,12 +220,12 @@
             <p data-i18n="project.compressor.desc">Compressore di video e foto in serie: trascini una cartella, scegli un preset e vedi avanzamento, tempo rimasto e peso finale previsto. Usa la GPU quando c'è.</p>
             <ul class="tags"><li>FFmpeg</li><li>NVENC / QSV / AMF</li><li>Batch</li></ul>
             <div class="actions">
-              <a class="button" href="progetti/molicompressor.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliCompressor</span></a>
+              <a class="button" href="progetti/molicompressor"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliCompressor</span></a>
               <a class="text-link" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliCompressor</span></a>
             </div>
             </div>
             <div class="panel-shots">
-              <a class="window shot shot-a" href="progetti/molicompressor.html" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="assets/img/molicompressor-compress.webp" srcset="assets/img/molicompressor-compress-720.webp 720w, assets/img/molicompressor-compress.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="880" alt="MoliCompressor: scelta del preset e impostazioni avanzate" data-i18n-alt="alt.compressor.compress" decoding="async" loading="lazy"></a>
+              <a class="window shot shot-a" href="progetti/molicompressor" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="assets/img/molicompressor-compress.webp" srcset="assets/img/molicompressor-compress-720.webp 720w, assets/img/molicompressor-compress.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="880" alt="MoliCompressor: scelta del preset e impostazioni avanzate" data-i18n-alt="alt.compressor.compress" decoding="async" loading="lazy"></a>
             <div class="window shot shot-b"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="assets/img/molicompressor-queue.webp" srcset="assets/img/molicompressor-queue-720.webp 720w, assets/img/molicompressor-queue.webp 1240w" sizes="(max-width: 900px) 90vw, 700px" width="1240" height="880" alt="MoliCompressor: la coda di file in lavorazione" data-i18n-alt="alt.compressor.queue" decoding="async" loading="lazy"></div>
             </div>
           </article>
@@ -309,19 +308,19 @@
     <!-- OLTRE IL CODICE -->
     <section class="wrap life-section" id="oltre">
       <h2 class="section-title is-long" data-reveal data-i18n-html="beyond.heading">Mi piace capire come funziona.<br><span>Di solito, smontandolo.</span></h2>
-      <div class="life-grid">
+      <div class="life-grid" data-reveal>
         <article class="life-card">
-          <canvas class="particle-icon" id="glitch-canvas" data-shape="terminal" aria-hidden="true"></canvas>
+          <svg class="life-icon" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M5 7l8 9-8 9"/><path class="cursor" pathLength="1" d="M17 25h11"/></svg>
           <h3>VPS &amp; SSH</h3>
           <p data-i18n="beyond.1.text">Gestisco server Linux, lavoro in terminale e mi piace sapere cosa gira sotto al cofano.</p>
         </article>
         <article class="life-card">
-          <canvas class="particle-icon" data-shape="house" aria-hidden="true"></canvas>
+          <svg class="life-icon" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M4 14L16 4l12 10v14H4z"/><path pathLength="1" d="M10 16h12v4H10zM10 20v4h12v-4"/></svg>
           <h3>Self-hosting</h3>
           <p data-i18n="beyond.2.text">Servizi miei, server Minecraft e infrastruttura che controllo direttamente.</p>
         </article>
         <article class="life-card">
-          <canvas class="particle-icon" data-shape="monitor" aria-hidden="true"></canvas>
+          <svg class="life-icon" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M3 5h26v18H3z"/><path pathLength="1" d="M16 23v5M10 28h12"/><path pathLength="1" d="M12 10h8v8h-8z"/></svg>
           <h3>PC &amp; hardware</h3>
           <p data-i18n="beyond.3.text">Riparazioni, componenti, build e curiosità per tutto quello che è fatto di silicio.</p>
         </article>
@@ -338,7 +337,6 @@
           <a href="https://discord.com/users/958753896346566696" target="_blank" rel="noopener">Discord</a>
           <a href="https://moliarchive.ddns.net/" target="_blank" rel="noopener">Archive</a>
         </div>
-        <div class="shape contact-shape" data-shape="envelope" aria-hidden="true"></div>
       </div>
 
       <form class="contact-form" id="contact-form" data-access-key="08859a95-30ae-4848-93eb-1479412f52a8" data-fallback-email="" novalidate>

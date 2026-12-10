@@ -313,318 +313,6 @@ function mixRgb(from, to, weight) {
   return { r: mix(from.r, to.r), g: mix(from.g, to.g), b: mix(from.b, to.b) };
 }
 
-function setupParticleIcons() {
-  const icons = {
-    terminal: 'M3.5 5.5L10 12l-6.5 6.5M12.5 18.5h8',
-    house: 'M3 9.5l9-7.2 9 7.2V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9.2 22v-6.6h5.6V22',
-    monitor: 'M4 4.5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM12 16.5v3M8 19.5h8'
-  };
-  const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
-  const rasterCache = new Map();
-  let particleColor = '#65c7ff';
-
-  function readParticleColor() {
-    particleColor = getComputedStyle(document.documentElement).getPropertyValue('--blue2').trim() || '#65c7ff';
-  }
-  readParticleColor();
-  if ('MutationObserver' in window) {
-    new MutationObserver(() => {
-      readParticleColor();
-      if (reducedMotion.matches) dispatchEvent(new Event('molinays:repaint'));
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
-  }
-
-  function rasterIcon(path, size) {
-    const key = `${path}|${size}`;
-    const cached = rasterCache.get(key);
-    if (cached) return cached;
-    const canvas = document.createElement('canvas');
-    canvas.width = size;
-    canvas.height = size;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    ctx.scale(size / 24, size / 24);
-    ctx.lineWidth = 2.4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-    ctx.strokeStyle = '#ffffff';
-    ctx.stroke(new Path2D(path));
-    const data = ctx.getImageData(0, 0, size, size).data;
-    const stride = size > 130 ? 3 : 2;
-    const points = [];
-    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-    for (let y = 0; y < size; y += stride) {
-      for (let x = 0; x < size; x += stride) {
-        if (data[(y * size + x) * 4 + 3] > 140) {
-          points.push({ x, y });
-          if (x < minX) minX = x;
-          if (x > maxX) maxX = x;
-          if (y < minY) minY = y;
-          if (y > maxY) maxY = y;
-        }
-      }
-    }
-    const shiftX = size / 2 - (minX + maxX) / 2;
-    const shiftY = size / 2 - (minY + maxY) / 2;
-    const centered = points.map((point) => ({ x: point.x + shiftX, y: point.y + shiftY }));
-    rasterCache.set(key, centered);
-    return centered;
-  }
-
-  document.querySelectorAll('.life-card').forEach((card) => {
-    const canvas = card.querySelector('.particle-icon');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const path = icons[canvas.dataset.shape] || icons.terminal;
-    let width = 0;
-    let height = 0;
-    let particles = [];
-    let targets = [];
-    let hovered = false;
-    let visible = true;
-    let lastFrame = 0;
-    let isGlitchCanvas = canvas.id === 'glitch-canvas';
-    let glitchStarted = false;
-
-    function buildTargets() {
-      if (!width || !height) return [];
-      const size = Math.round(Math.min(width * .58, height * .46));
-      if (size < 40) return [];
-      const grid = rasterIcon(path, size);
-      const originX = (width - size) / 2;
-      const originY = height * .36 - size / 2;
-      return grid.map((point) => ({ x: originX + point.x, y: originY + point.y }));
-    }
-
-    function assignTargets() {
-      particles.forEach((particle) => { particle.target = null; });
-      if (!targets.length) return;
-      const share = .75;
-      const formingCount = Math.max(1, Math.round(particles.length * share));
-      const free = [];
-      const stride = particles.length / formingCount;
-      for (let i = 0; i < formingCount; i++) free.push(particles[Math.floor(i * stride)]);
-      for (let i = 0; i < formingCount; i++) {
-        // passo aureo: punti distribuiti su tutto il disegno, senza righe di aliasing
-        const target = targets[Math.floor((i * 0.6180339887 % 1) * targets.length)];
-        let bestIndex = -1;
-        let bestDistance = Infinity;
-        for (let k = 0; k < free.length; k++) {
-          const dx = free[k].hx - target.x;
-          const dy = free[k].hy - target.y;
-          const distance = dx * dx + dy * dy;
-          if (distance < bestDistance) {
-            bestDistance = distance;
-            bestIndex = k;
-          }
-        }
-        if (bestIndex >= 0) {
-          const [picked] = free.splice(bestIndex, 1);
-          picked.target = target;
-          picked.settled = false;
-          picked.startAt = performance.now() + Math.random() * 1400;
-        }
-      }
-    }
-
-    function resize() {
-      const dpr = Math.min(devicePixelRatio || 1, 2);
-      const nextWidth = canvas.clientWidth;
-      const nextHeight = canvas.clientHeight;
-      if (!nextWidth || !nextHeight) return;
-      if (nextWidth === width && nextHeight === height) {
-        if (hovered) assignTargets();
-        return;
-      }
-      const resized = particles.length > 0;
-      width = nextWidth;
-      height = nextHeight;
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      targets = buildTargets();
-      const count = clamp(Math.round(width * height / 600), 130, 280);
-      particles = Array.from({ length: count }, () => {
-        const hx = Math.random() * width;
-        const hy = Math.random() * height;
-        return {
-          x: hx,
-          y: hy,
-          hx,
-          hy,
-          radius: Math.random() * .9 + .6,
-          phase: Math.random() * Math.PI * 2,
-          target: null,
-          settled: false,
-          startAt: 0,
-          vx: 0,
-          vy: 0
-        };
-      });
-      if (hovered) {
-        assignTargets();
-        // dopo un ridimensionamento l'icona è già composta, senza rivolare da capo
-        if (resized) particles.forEach((particle) => {
-          if (!particle.target) return;
-          particle.x = particle.target.x;
-          particle.y = particle.target.y;
-          particle.settled = true;
-          particle.startAt = 0;
-        });
-      }
-      if (reducedMotion.matches) paintStill();
-      else paint(performance.now());
-    }
-
-    // movimento ridotto: l'icona è già composta e resta ferma
-    function paintStill() {
-      if (!width || !height) return;
-      if (!targets.length) targets = buildTargets();
-      ctx.clearRect(0, 0, width, height);
-      ctx.fillStyle = particleColor;
-      ctx.globalAlpha = .9;
-      for (let i = 0; i < 220 && targets.length; i++) {
-        const point = targets[Math.floor((i * 0.6180339887 % 1) * targets.length)];
-        ctx.beginPath();
-        ctx.arc(point.x, point.y, 1.6, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-
-    function form() {
-      hovered = true;
-      if (!targets.length) targets = buildTargets();
-      assignTargets();
-    }
-
-    card.addEventListener('pointerenter', () => {
-      particles.forEach((particle) => {
-        particle.x = Math.random() * width;
-        particle.y = Math.random() * height;
-        particle.settled = false;
-      });
-      form();
-    });
-
-    function paint(time) {
-      const delta = lastFrame ? Math.min(64, time - lastFrame) : 16.7;
-      lastFrame = time;
-      const step = Math.min(1.5, delta / 16.7);
-      const formGain = 1 - Math.pow(1 - .05, step);
-      const driftGain = 1 - Math.pow(1 - .012, step);
-      
-      const isGlitched = document.body.classList.contains('is-glitched') && isGlitchCanvas;
-      
-      if (isGlitched && !glitchStarted) {
-        glitchStarted = true;
-        particles.forEach(p => {
-          p.target = null;
-          p.vx = (Math.random() - 0.5) * 3;
-          p.vy = Math.random() * 2;
-        });
-      } else if (!isGlitched) {
-        glitchStarted = false;
-      }
-
-      if (visible && width && height) {
-        ctx.clearRect(0, 0, width, height);
-        ctx.fillStyle = particleColor;
-        for (const particle of particles) {
-          const forming = hovered && particle.target && time >= particle.startAt && !isGlitched;
-          
-          if (isGlitched) {
-            particle.vy += 0.25 * step;
-            particle.x += particle.vx * step;
-            particle.y += particle.vy * step;
-            
-            if (particle.x < 0 || particle.x > width) {
-              particle.vx *= -1;
-              particle.x = Math.max(0, Math.min(width, particle.x));
-            }
-            
-            if (particle.y > height - 15) {
-              particle.y = height - 15;
-              particle.vy = 0;
-              particle.vx *= 0.8;
-            }
-          } else if (forming) {
-            if (particle.settled) {
-              const orbit = time * .0009 + particle.phase;
-              const radius = 2 + particle.radius * 1.2;
-              const targetX = particle.target.x + Math.cos(orbit) * radius;
-              const targetY = particle.target.y + Math.sin(orbit * .87) * radius;
-              const ease = Math.min(.4, formGain * 2);
-              particle.x += (targetX - particle.x) * ease;
-              particle.y += (targetY - particle.y) * ease;
-            } else {
-              const dx = particle.target.x - particle.x;
-              const dy = particle.target.y - particle.y;
-              if (dx * dx + dy * dy < 4) {
-                particle.x = particle.target.x;
-                particle.y = particle.target.y;
-                particle.settled = true;
-              } else {
-                particle.x += dx * formGain;
-                particle.y += dy * formGain;
-              }
-            }
-          } else {
-            const driftX = particle.hx + Math.sin(time * .00022 + particle.phase) * 13;
-            const driftY = particle.hy + Math.cos(time * .00017 + particle.phase) * 13;
-            particle.x += (driftX - particle.x) * driftGain;
-            particle.y += (driftY - particle.y) * driftGain;
-          }
-          
-          ctx.globalAlpha = forming ? .95 : (isGlitched ? 1 : .38);
-          ctx.beginPath();
-          ctx.arc(particle.x, particle.y, forming ? particle.radius * 1.6 : particle.radius, 0, Math.PI * 2);
-          ctx.fill();
-        }
-        ctx.globalAlpha = 1;
-      }
-    }
-
-    let loopId = 0;
-    function draw(time) {
-      paint(time);
-      loopId = requestAnimationFrame(draw);
-    }
-    function run() {
-      const wanted = visible && !document.hidden && !reducedMotion.matches;
-      if (wanted && !loopId) {
-        lastFrame = 0;
-        loopId = requestAnimationFrame(draw);
-      } else if (!wanted && loopId) {
-        cancelAnimationFrame(loopId);
-        loopId = 0;
-      }
-      if (reducedMotion.matches) paintStill();
-    }
-
-    if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
-    else addEventListener('resize', resize, { passive: true });
-    if ('IntersectionObserver' in window) {
-      visible = false;
-      new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          visible = entry.isIntersecting;
-          // l'icona si compone appena la scheda è in vista
-          if (visible && !hovered) form();
-        });
-        run();
-      }, { threshold: .25 }).observe(card);
-    }
-    canvas.addEventListener('contextlost', (event) => event.preventDefault());
-    canvas.addEventListener('contextrestored', () => { width = 0; resize(); });
-    document.addEventListener('visibilitychange', run);
-    addEventListener('molinays:repaint', paintStill);
-    reducedMotion.addEventListener?.('change', run);
-
-    resize();
-    run();
-  });
-}
-
 function setupTerminal() {
   const dialog=byId('terminal'),form=byId('terminal-form'),input=byId('terminal-input'),output=byId('terminal-output');
   if(!dialog)return;
@@ -822,7 +510,7 @@ function setupTerminal() {
       "-> glitch_daemon.exe [OK]",
       "-> timeline_render.dll [OK]",
       "-> discord_overlay.dll [OK]",
-      "-> particle_engine.dll [OK]",
+      "-> name_letters.dll [OK]",
       "Rebuilding textures...",
       "Restarting background processes...",
       "Data sync complete.",
@@ -836,7 +524,7 @@ function setupTerminal() {
       "-> glitch_daemon.exe [OK]",
       "-> timeline_render.dll [OK]",
       "-> discord_overlay.dll [OK]",
-      "-> particle_engine.dll [OK]",
+      "-> name_letters.dll [OK]",
       "Ricostruzione delle texture in corso...",
       "Riavvio dei processi in background...",
       "Sincronizzazione dati completata.",
@@ -1156,7 +844,6 @@ function setupContactForm() {
       if (response.ok && result.success) {
         form.reset();
         say('contact.sentReply', 'ok');
-        dispatchEvent(new Event('molinays:burst'));
       } else if (response.status === 429) {
         say('contact.tooMany', 'error');
       } else if (response.status === 400 || response.status === 422) {
@@ -1364,6 +1051,13 @@ function setupHeader() {
   update();
 }
 
+// gli indirizzi si mostrano senza ".html", anche arrivando da un vecchio link
+function setupCleanAddress() {
+  if (!location.protocol.startsWith('http') || byId('missing-path')) return;
+  const clean = location.pathname.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '');
+  if (clean !== location.pathname) history.replaceState(history.state, '', clean + location.search + location.hash);
+}
+
 function setupMotionToggle() {
   const button = byId('motion-toggle');
   const paint = () => {
@@ -1380,6 +1074,7 @@ function setupMotionToggle() {
   });
 }
 
+setupCleanAddress();
 setupMotionToggle();
 setupLanguage();
 setupMobileNav();
@@ -1391,7 +1086,6 @@ if (byId('discord-name')) {
   connectPresenceSocket();
 }
 setupBoot();
-setupParticleIcons();
 setupTerminal();
 setupContactForm();
 setupSmoothScroll();
