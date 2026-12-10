@@ -986,9 +986,9 @@ function setupSmoothScroll() {
     const from = scrollY;
     const distance = top - from;
     if (Math.abs(distance) < 2) return;
-    const duration = Math.min(1400, Math.max(650, Math.abs(distance) * .5));
+    const duration = Math.min(650, Math.max(320, Math.abs(distance) * .3));
     const started = performance.now();
-    const ease = (value) => value < .5 ? 16 * Math.pow(value, 5) : 1 - Math.pow(-2 * value + 2, 5) / 2;
+    const ease = (value) => 1 - Math.pow(1 - value, 3);
     document.documentElement.style.scrollBehavior = 'auto';
     function step(now) {
       const progress = Math.min(1, (now - started) / duration);
@@ -1020,7 +1020,8 @@ function setupSmoothScroll() {
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     
-    scrollToY(Math.round(target.getBoundingClientRect().top + scrollY));
+    const offset = parseFloat(getComputedStyle(target).scrollMarginTop) || 0;
+    scrollToY(Math.max(0, Math.round(target.getBoundingClientRect().top + scrollY - offset)));
   });
 }
 
@@ -1316,6 +1317,53 @@ async function setupReleases() {
   }));
 }
 
+// i progetti si sfogliano con le schede: una schermata sola
+function setupTabs() {
+  const box = byId('showcase');
+  if (!box) return;
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const select = (tab, focus = false) => {
+    tabs.forEach((item) => {
+      const on = item === tab;
+      item.setAttribute('aria-selected', String(on));
+      item.tabIndex = on ? 0 : -1;
+      byId(item.getAttribute('aria-controls')).classList.toggle('is-active', on);
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', (event) => {
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  });
+  box.classList.add('has-tabs');
+  select(tabs[0]);
+}
+
+// la testata segue la pagina e segna la sezione in cui ti trovi
+function setupHeader() {
+  const bar = document.querySelector('.topbar');
+  if (!bar) return;
+  const links = [...document.querySelectorAll('.nav a[href^="#"], .mobile-menu a[href^="#"]')];
+  const sections = [...new Set(links.map((link) => link.getAttribute('href')))].map((hash) => document.querySelector(hash)).filter(Boolean);
+  const update = () => {
+    bar.classList.toggle('is-stuck', scrollY > 8);
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    const current = atEnd ? sections.at(-1) : sections.filter((section) => section.getBoundingClientRect().top < innerHeight * .4).at(-1);
+    links.forEach((link) => {
+      if (current && link.getAttribute('href') === `#${current.id}`) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', update, { passive: true });
+  addEventListener('resize', update, { passive: true });
+  update();
+}
+
 function setupMotionToggle() {
   const button = byId('motion-toggle');
   const paint = () => {
@@ -1335,6 +1383,8 @@ function setupMotionToggle() {
 setupMotionToggle();
 setupLanguage();
 setupMobileNav();
+setupTabs();
+setupHeader();
 setupTyping();
 if (byId('discord-name')) {
   loadPresence();
