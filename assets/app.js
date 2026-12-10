@@ -435,6 +435,7 @@ function setupParticleIcons() {
         if (hovered) assignTargets();
         return;
       }
+      const resized = particles.length > 0;
       width = nextWidth;
       height = nextHeight;
       canvas.width = Math.round(width * dpr);
@@ -459,7 +460,17 @@ function setupParticleIcons() {
           vy: 0
         };
       });
-      if (hovered) assignTargets();
+      if (hovered) {
+        assignTargets();
+        // dopo un ridimensionamento l'icona è già composta, senza rivolare da capo
+        if (resized) particles.forEach((particle) => {
+          if (!particle.target) return;
+          particle.x = particle.target.x;
+          particle.y = particle.target.y;
+          particle.settled = true;
+          particle.startAt = 0;
+        });
+      }
       if (reducedMotion.matches) paintStill();
       else paint(performance.now());
     }

@@ -101,6 +101,8 @@ button { font-family: inherit; }
 @keyframes aura-drift { to { transform: translate3d(7vmax, -5vmax, 0) rotate(14deg); } }
 
 html[data-theme] .aura { --aura: var(--blue) !important; }
+/* il tema scelto dal terminale vale anche dove ogni progetto ha il suo colore */
+html[data-theme] body, html[data-theme] .chapter { --accent: var(--blue2) !important; }
 body:has(#p-optimizer.is-current) .aura { --aura: #2f7bff; }
 body:has(#p-downloader.is-current) .aura { --aura: #12c9a2; }
 body:has(#p-compressor.is-current) .aura { --aura: #9a5cff; }
@@ -251,7 +253,7 @@ body:has(#p-compressor.is-current) .aura { --aura: #9a5cff; }
 
 /* il riquadro in cui le particelle compongono il nome */
 .hero-name { position: relative; display: grid; place-items: center; min-height: 200px; margin: 3vh 0 0; }
-.hero-name h1 { margin: 0; font-size: clamp(54px, 12.6vw, 190px); font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; white-space: nowrap; }
+.hero-name h1 { margin: 0; font-size: clamp(54px, 11vw, 168px); font-weight: 900; font-stretch: 125%; letter-spacing: -.045em; white-space: nowrap; }
 .hero-name h1 .dot { color: var(--blue2); }
 .hero-name .shape { position: absolute; inset: 4% 0; }
 /* con le particelle attive il titolo resta per lettori di schermo e motori di ricerca */
@@ -333,37 +335,35 @@ body:has(#p-compressor.is-current) .aura { --aura: #9a5cff; }
 
 /* ---------- nastro "puoi chiamarmi per" ---------- */
 
-.marquee { padding-block: clamp(28px, 4vw, 52px); overflow: hidden; }
+.marquee { padding-block: clamp(20px, 2.6vw, 34px); overflow: hidden; border-block: 1px solid var(--line); }
 .marquee-label { margin-bottom: 10px; color: var(--muted); font-size: 15px; }
 .marquee-row { display: flex; overflow: hidden; }
-.marquee-track { display: flex; flex: 0 0 auto; align-items: center; will-change: transform; font-size: clamp(48px, 8.5vw, 124px); font-weight: 900; font-stretch: 125%; line-height: 1.08; letter-spacing: -.035em; white-space: nowrap; }
+.marquee-track { display: flex; flex: 0 0 auto; align-items: center; will-change: transform; font-size: clamp(30px, 3.6vw, 54px); font-weight: 900; font-stretch: 122%; line-height: 1.15; letter-spacing: -.035em; white-space: nowrap; }
 .marquee-track span { padding-right: .45em; }
 .marquee-track span::after { content: ""; display: inline-block; width: .16em; height: .16em; margin-left: .45em; vertical-align: .28em; background: var(--blue); rotate: 45deg; }
-.marquee-track span:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--blue2) 75%, transparent); }
-.marquee-row + .marquee-row .marquee-track { font-size: clamp(22px, 3vw, 42px); color: var(--muted); }
-.marquee-row + .marquee-row .marquee-track span:nth-child(even) { -webkit-text-stroke: 0; color: var(--text); }
+.marquee-track span:nth-child(even) { color: var(--muted); }
 
 /* ---------- titoli di sezione: la larghezza del carattere si apre quando entrano ---------- */
 
 .section-title {
   margin: 0;
-  font-size: clamp(42px, 7.4vw, 112px);
+  font-size: clamp(36px, 4.8vw, 72px);
   font-weight: 900;
   font-stretch: 122%;
   letter-spacing: -.045em;
   line-height: .98;
 }
 .section-title span { color: var(--blue2); }
-.section-title.is-long { font-size: clamp(32px, 4.6vw, 68px); line-height: 1.04; }
+.section-title.is-long { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.04; }
 
-.fx-ready:not(.motion-off) [data-rise] { opacity: 0; translate: 0 56px; font-stretch: 62%; transition: opacity .6s ease, translate 1s var(--spring), font-stretch 1.2s var(--spring); }
+.fx-ready:not(.motion-off) [data-rise] { opacity: 0; translate: 0 24px; font-stretch: 100%; transition: opacity .5s ease, translate .8s var(--spring), font-stretch .9s var(--spring); }
 .fx-ready:not(.motion-off) [data-rise].is-in { opacity: 1; translate: 0 0; font-stretch: 122%; }
 
 /* ---------- progetti: un capitolo per ciascuno ---------- */
 
 .projects { padding-top: var(--section); scroll-margin-top: 8px; }
 
-.chapter { --enter: 1; --second: 1; position: relative; height: 270vh; overflow-x: clip; }
+.chapter { --enter: 1; --second: 1; position: relative; height: 200vh; overflow-x: clip; }
 .chapter-sticky {
   position: sticky;
   top: 0;
@@ -414,9 +414,9 @@ body:has(#p-compressor.is-current) .aura { --aura: #9a5cff; }
   left: 0;
   opacity: var(--enter);
   transform:
-    translate3d(calc((1 - var(--enter)) * 8%), calc((1 - var(--enter)) * 30% - var(--second) * 5%), calc((1 - var(--enter)) * -420px - var(--second) * 90px))
-    rotateX(calc((1 - var(--enter)) * 42deg))
-    rotateY(calc((1 - var(--enter)) * -34deg + var(--second) * 8deg));
+    translate3d(0, calc((1 - var(--enter)) * 12% - var(--second) * 4%), calc((1 - var(--enter)) * -140px - var(--second) * 50px))
+    rotateX(calc((1 - var(--enter)) * 12deg))
+    rotateY(calc((1 - var(--enter)) * -10deg + var(--second) * 4deg));
 }
 .shot-b {
   right: -2%;
@@ -424,14 +424,13 @@ body:has(#p-compressor.is-current) .aura { --aura: #9a5cff; }
   width: 66%;
   opacity: var(--second);
   transform:
-    translate3d(calc((1 - var(--second)) * 70%), calc((1 - var(--second)) * 40%), 60px)
-    rotate(calc((1 - var(--second)) * 18deg))
-    rotateY(-9deg);
+    translate3d(calc((1 - var(--second)) * 22%), calc((1 - var(--second)) * 12%), 40px)
+    rotateY(-5deg);
 }
 a.window:hover { border-color: var(--accent, var(--blue2)); }
 
 /* altri progetti */
-.more-title { margin: var(--section) 0 36px; font-size: clamp(30px, 4vw, 56px); font-weight: 900; font-stretch: 122%; letter-spacing: -.04em; }
+.more-title { margin: var(--section) 0 30px; font-size: clamp(28px, 3vw, 42px); font-weight: 900; font-stretch: 122%; letter-spacing: -.04em; }
 .projects-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; perspective: 1200px; }
 
 .project-card {
@@ -486,12 +485,12 @@ a.window:hover { border-color: var(--accent, var(--blue2)); }
 
 /* ---------- percorso: la strada scorre di lato ---------- */
 
-.road { --p: 1; position: relative; height: 330vh; margin-top: var(--section); }
+.road { --p: 1; position: relative; height: 240vh; margin-top: var(--section); }
 .road-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: clamp(36px, 7vh, 80px); overflow: hidden; }
 .road-track { display: flex; gap: clamp(24px, 4vw, 64px); width: max-content; margin: 0; padding: 0 max(48px, calc((100vw - 1280px) / 2)); list-style: none; will-change: transform; }
 .stop { position: relative; width: min(520px, 74vw); padding-top: 8px; opacity: .3; translate: 0 26px; transition: opacity .5s, translate .6s var(--spring); }
 .stop.is-on { opacity: 1; translate: 0 0; }
-.stop-num { display: block; font-size: clamp(90px, 14vw, 210px); font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--blue2) 70%, transparent); transition: color .6s; }
+.stop-num { display: block; font-size: clamp(64px, 8vw, 120px); font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--blue2) 70%, transparent); transition: color .6s; }
 .stop.is-on .stop-num { color: var(--blue); -webkit-text-stroke-color: var(--blue2); }
 .stop h3 { margin: 18px 0 10px; font-size: clamp(24px, 2.6vw, 36px); font-weight: 800; letter-spacing: -.025em; }
 .stop p { max-width: 24em; font-size: 18px; color: var(--text); }
@@ -514,7 +513,7 @@ a.window:hover { border-color: var(--accent, var(--blue2)); }
 /* ---------- contatti ---------- */
 
 .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); align-items: start; gap: clamp(32px, 6vw, 96px); padding-block: var(--section) clamp(64px, 8vw, 112px); }
-.contact h2 { margin: 0 0 22px; font-size: clamp(34px, 4.6vw, 68px); font-weight: 900; font-stretch: 112%; letter-spacing: -.04em; }
+.contact h2 { margin: 0 0 22px; font-size: clamp(30px, 3.6vw, 52px); font-weight: 900; font-stretch: 112%; letter-spacing: -.04em; }
 .contact-copy > p { max-width: 28em; color: var(--text); font-size: 18px; }
 .contact-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .contact-links a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 9px 20px; border: 1px solid var(--line); border-radius: 999px; font-size: 14px; font-weight: 600; transition: border-color .2s, background .2s; }
@@ -570,7 +569,7 @@ a.window:hover { border-color: var(--accent, var(--blue2)); }
 @keyframes shot-in { from { opacity: 0; translate: 0 90px; scale: .9; } }
 
 .page-section { padding-top: clamp(80px, 9vw, 130px); }
-.page-section > h2 { margin: 0 0 36px; font-size: clamp(30px, 4.4vw, 60px); font-weight: 900; font-stretch: 122%; letter-spacing: -.04em; }
+.page-section > h2 { margin: 0 0 30px; font-size: clamp(28px, 3.2vw, 44px); font-weight: 900; font-stretch: 122%; letter-spacing: -.04em; }
 
 .features { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; }
 .features.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -970,9 +969,3 @@ a.window:hover { border-color: var(--accent, var(--blue2)); }
 .motion-off .road-track { flex-wrap: wrap; width: auto; }
 .motion-off .stop { width: min(520px, 100%); opacity: 1; translate: 0 0; }
 .motion-off .road-line { display: none; }
-
-/* chi ha chiesto meno movimento al sistema non subisce scosse né lampi */
-@media (prefers-reduced-motion: reduce) {
-  .is-glitched, .is-glitched .hero-name h1, .is-glitched .section-title, .sys-error:hover { animation: none !important; }
-  .theme-wave { display: none; }
-}

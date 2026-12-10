@@ -23,7 +23,7 @@
   const masks = new Map();
 
   // disegna la forma fuori schermo e tiene solo i pixel pieni, ritagliati
-  function maskFor(key, anchor) {
+  function maskFor(key) {
     let mask = masks.get(key);
     if (mask) return mask;
     const canvas = document.createElement('canvas');
@@ -121,31 +121,53 @@
     themeColor = root.dataset.theme ? baseColor : null;
   }
 
-  function makeParticle(i) {
+  // "dust" è il pulviscolo di sfondo, sempre poco; le altre compongono le forme
+  function makeParticle(i, dust) {
     return {
       x: Math.random() * width, y: Math.random() * height,
       vx: 0, vy: 0,
       hx: Math.random() * width, hy: Math.random() * height,
-      k: .010 + Math.random() * .030,
+      k: .012 + Math.random() * .026,
       depth: .15 + Math.random() * .85,
       seed: Math.random() * Math.PI * 2,
-      size: (1.2 + Math.random() * 1.4) * (width < 600 ? .72 : 1),
+      size: (1.5 + Math.random() * 1.2) * (Math.min(screen.width, screen.height) < 600 ? .68 : 1),
       spark: i % 6 === 0,
-      loose: i % 7 === 3
+      dust
     };
   }
+
+  function createParticles() {
+    const area = screen.width * screen.height;
+    count = Math.round(clamp(area / 460, 1800, 3400) / 100) * 100;
+    const dust = Math.round(clamp(area / 22000, 35, 100));
+    particles = Array.from({ length: count + dust }, (_, i) => makeParticle(i, i >= count));
+  }
+
+  // ridimensionando le particelle restano dove sono, in proporzione, senza voli
+  let snapUntil = 0;
+  let pixelRatio = 0;
 
   function resize() {
     if (!ctx) return;
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    if (innerWidth === width && innerHeight === height && dpr === pixelRatio) return;
+    const sx = width ? innerWidth / width : 1;
+    const sy = height ? innerHeight / height : 1;
     width = innerWidth;
     height = innerHeight;
+    pixelRatio = dpr;
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    count = Math.round(clamp(width * height / 250, 1500, 4400));
-    particles = Array.from({ length: count }, (_, i) => makeParticle(i));
-    activeKey = '';
+    if (!particles.length) {
+      createParticles();
+      return;
+    }
+    for (const p of particles) {
+      p.x *= sx; p.y *= sy; p.hx *= sx; p.hy *= sy;
+      p.vx = 0; p.vy = 0;
+    }
+    snapUntil = performance.now() + 400;
   }
 
   function shapeOf(anchor) {
@@ -178,18 +200,6 @@
     return { x: rect.left + (rect.width - w) / 2, y: rect.top + (rect.height - h) / 2, w, h };
   }
 
-  // punto sul contorno di un rettangolo, t da 0 a 1
-  function onFrame(box, t) {
-    const total = 2 * (box.w + box.h);
-    let d = t * total;
-    if (d < box.w) return [box.x + d, box.y];
-    d -= box.w;
-    if (d < box.h) return [box.x + box.w, box.y + d];
-    d -= box.h;
-    if (d < box.w) return [box.x + box.w - d, box.y + box.h];
-    return [box.x, box.y + box.h - (d - box.w)];
-  }
-
   function burst(x, y, radius, force) {
     for (const p of particles) {
       const dx = p.x - x, dy = p.y - y;
@@ -202,6 +212,7 @@
   }
 
   let slowFrames = 0;
+  let presence = 0;
 
   function stepField(anchors, dt, scrolled, now) {
     if (!ctx) return;
@@ -211,86 +222,74 @@
     let box = null;
     let points = null;
     let hue = null;
-    const wanted = Math.round(count * .86 / 100) * 100;
 
     if (picked) {
       const { anchor, rect } = picked;
       const shape = shapeOf(anchor);
-      key = `${anchor.dataset.id}|${shape}`;
       hue = rgb(anchor.dataset.hue || '');
-      if (shape === 'frame') {
-        const frame = anchor.parentElement.querySelector('[data-frame]') || anchor;
-        const r = frame.getBoundingClientRect();
-        box = { x: r.left - 16, y: r.top - 16, w: r.width + 32, h: r.height + 32 };
-      } else {
-        const mask = maskFor(shape, anchor);
+      if (shape !== 'none') {
+        key = `${anchor.dataset.id}|${shape}`;
+        const mask = maskFor(shape);
         box = boxFor(anchor, rect, mask);
-        points = pointsFor(mask, wanted);
+        points = pointsFor(mask, count);
       }
     }
 
-    const changed = key !== activeKey;
     // il riquadro si è mosso (scorrimento): le particelle composte lo seguono
-    const shiftX = !changed && box && activeBox ? box.x - activeBox.x : 0;
-    const shiftY = !changed && box && activeBox ? box.y - activeBox.y : 0;
+    const same = key && key === activeKey && activeBox;
+    const shiftX = same ? box.x - activeBox.x : 0;
+    const shiftY = same ? box.y - activeBox.y : 0;
     activeKey = key;
     activeBox = box;
 
     const target = themeColor || hue || baseColor;
     color = color.map((value, i) => value + (target[i] - value) * Math.min(1, .06 * dt));
     const paint = glitched ? [255, 77, 94] : color.map(Math.round);
+    // senza una forma da comporre le particelle sfumano via, resta solo il pulviscolo
+    presence += ((box || glitched ? 1 : 0) - presence) * Math.min(1, (box ? .09 : .14) * dt);
 
     ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = 'rgba(0,0,0,.42)';
+    ctx.fillStyle = 'rgba(0,0,0,.68)';
     ctx.fillRect(0, 0, width, height);
     ctx.globalCompositeOperation = 'lighter';
 
-    const damp = Math.pow(.84, dt);
+    const damp = Math.pow(.83, dt);
+    const snap = now < snapUntil;
     const formed = [];
     const sparks = [];
-    const loose = [];
+    const dust = [];
 
     for (let i = 0; i < particles.length; i++) {
       const p = particles[i];
       let tx = null, ty = null;
-      if (box && !p.loose) {
-        if (points) {
-          if (points.length) {
-            const point = points[i % points.length];
-            const extra = i >= points.length ? 5 : 0;
-            tx = box.x + point.u * box.w + Math.cos(p.seed + now * .0016) * (.7 + extra);
-            ty = box.y + point.v * box.h + Math.sin(p.seed + now * .0021) * (.7 + extra);
-          }
-        } else {
-          const [fx, fy] = onFrame(box, (i / particles.length + now * .000028) % 1);
-          const spread = Math.sin(p.seed * 3 + now * .002) * 6 * p.depth;
-          tx = fx + Math.cos(p.seed) * spread;
-          ty = fy + Math.sin(p.seed) * spread;
-        }
-      }
-      if (changed && !glitched) {
-        p.vx += (Math.random() - .5) * 14;
-        p.vy += (Math.random() - .5) * 14;
+      if (!p.dust && points && points.length) {
+        const point = points[i % points.length];
+        const extra = i >= points.length ? 3 : 0;
+        tx = box.x + point.u * box.w + Math.cos(p.seed + now * .0016) * (.6 + extra);
+        ty = box.y + point.v * box.h + Math.sin(p.seed + now * .0021) * (.6 + extra);
       }
 
       if (glitched) {
         p.vy += .38 * dt;
         if (p.y > height - 4) { p.y = height - 4; p.vy *= -.35; p.vx *= .8; }
       } else if (tx !== null) {
-        p.x += shiftX;
-        p.y += shiftY;
-        p.vx += (tx - p.x) * p.k * dt;
-        p.vy += (ty - p.y) * p.k * dt;
-        p.vx *= damp;
-        p.vy *= damp;
-      } else {
-        p.hy -= scrolled * p.depth * .35;
+        if (snap) {
+          p.x = tx; p.y = ty; p.vx = 0; p.vy = 0;
+        } else {
+          p.x += shiftX;
+          p.y += shiftY;
+          p.vx = (p.vx + (tx - p.x) * p.k * dt) * damp;
+          p.vy = (p.vy + (ty - p.y) * p.k * dt) * damp;
+        }
+      } else if (p.dust) {
+        p.hy -= scrolled * p.depth * .25;
         if (p.hy < -20) { p.hy += height + 40; p.y = p.hy; }
         if (p.hy > height + 20) { p.hy -= height + 40; p.y = p.hy; }
-        const wx = p.hx + Math.sin(now * .00025 + p.seed) * 40;
-        const wy = p.hy + Math.cos(now * .0002 + p.seed) * 40;
-        p.vx += (wx - p.x) * .0025 * dt;
-        p.vy += (wy - p.y) * .0025 * dt;
+        const wx = p.hx + Math.sin(now * .00018 + p.seed) * 30;
+        const wy = p.hy + Math.cos(now * .00015 + p.seed) * 30;
+        p.vx = (p.vx + (wx - p.x) * .0025 * dt) * damp;
+        p.vy = (p.vy + (wy - p.y) * .0025 * dt) * damp;
+      } else {
         p.vx *= damp;
         p.vy *= damp;
       }
@@ -298,9 +297,9 @@
       // il mouse smonta quello che tocca
       const dx = p.x - pointer.x, dy = p.y - pointer.y;
       const near = dx * dx + dy * dy;
-      if (near < 16900 && near > .1) {
+      if (near < 8100 && near > .1) {
         const distance = Math.sqrt(near);
-        const push = Math.pow(1 - distance / 130, 2) * 7 * dt;
+        const push = Math.pow(1 - distance / 90, 2) * 6 * dt;
         p.vx += dx / distance * push;
         p.vy += dy / distance * push;
       }
@@ -308,7 +307,7 @@
       p.x += p.vx * dt;
       p.y += p.vy * dt;
 
-      if (tx === null && !glitched) loose.push(p);
+      if (p.dust) dust.push(p);
       else if (p.spark) sparks.push(p);
       else formed.push(p);
     }
@@ -322,15 +321,18 @@
       }
       ctx.fill();
     };
-    draw(formed, `rgba(${paint[0]},${paint[1]},${paint[2]},.92)`, 1.15);
-    draw(sparks, 'rgba(236,246,255,.9)', 1.1);
-    draw(loose, `rgba(${paint[0]},${paint[1]},${paint[2]},.34)`, .9);
+    if (presence > .02) {
+      draw(formed, `rgba(${paint[0]},${paint[1]},${paint[2]},${(.9 * presence).toFixed(3)})`, 1.15);
+      draw(sparks, `rgba(236,246,255,${(.85 * presence).toFixed(3)})`, 1.1);
+    }
+    draw(dust, `rgba(${paint[0]},${paint[1]},${paint[2]},.3)`, .9);
 
     // su un PC lento diradiamo, invece di scattare
     slowFrames = dt > 1.6 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
-    if (slowFrames > 90 && particles.length > 1400) {
-      particles.length = Math.round(particles.length * .72);
-      count = particles.length;
+    if (slowFrames > 90 && count > 1100) {
+      const extra = particles.slice(count);
+      count = Math.round(count * .72);
+      particles = particles.slice(0, count).concat(extra);
       slowFrames = 0;
     }
   }
@@ -353,10 +355,10 @@
     for (const marquee of marquees) {
       const half = marquee.el.scrollWidth / 2;
       if (!half) continue;
-      marquee.x += marquee.direction * lastDirection * (.7 + velocity * .45) * dt;
+      marquee.x += marquee.direction * lastDirection * (.45 + velocity * .12) * dt;
       if (marquee.x <= -half) marquee.x += half;
       if (marquee.x > 0) marquee.x -= half;
-      marquee.el.style.transform = `translate3d(${marquee.x.toFixed(1)}px,0,0) skewX(${(-lastDirection * marquee.direction * Math.min(9, velocity * .35)).toFixed(2)}deg)`;
+      marquee.el.style.transform = `translate3d(${marquee.x.toFixed(1)}px,0,0)`;
     }
 
     for (const chapter of chapters) {
@@ -376,7 +378,7 @@
       const second = narrow.matches ? smooth(.8, 1, p) : smooth(.56, .84, p);
       chapter.el.style.setProperty('--enter', enter.toFixed(4));
       chapter.el.style.setProperty('--second', second.toFixed(4));
-      if (chapter.anchor) chapter.anchor.dataset.shape = enter < .04 ? chapter.anchor.dataset.symbol : 'frame';
+      if (chapter.anchor) chapter.anchor.dataset.shape = enter < .04 ? chapter.anchor.dataset.symbol : 'none';
     }
 
     if (road && track && !narrow.matches) {
@@ -452,8 +454,8 @@
         const rect = el.getBoundingClientRect();
         const x = (event.clientX - rect.left) / rect.width - .5;
         const y = (event.clientY - rect.top) / rect.height - .5;
-        el.style.setProperty('--rx', `${(-y * 12).toFixed(2)}deg`);
-        el.style.setProperty('--ry', `${(x * 14).toFixed(2)}deg`);
+        el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+        el.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`);
         el.style.setProperty('--gx', `${((x + .5) * 100).toFixed(1)}%`);
         el.style.setProperty('--gy', `${((y + .5) * 100).toFixed(1)}%`);
       });
@@ -461,14 +463,6 @@
         el.style.setProperty('--rx', '0deg');
         el.style.setProperty('--ry', '0deg');
       });
-    });
-    $$('.button').forEach((button) => {
-      button.addEventListener('pointermove', (event) => {
-        if (motionOff()) return;
-        const rect = button.getBoundingClientRect();
-        button.style.translate = `${((event.clientX - rect.left - rect.width / 2) * .22).toFixed(1)}px ${((event.clientY - rect.top - rect.height / 2) * .3).toFixed(1)}px`;
-      });
-      button.addEventListener('pointerleave', () => { button.style.translate = ''; });
     });
   }
 
@@ -493,15 +487,11 @@
   document.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1e4; });
   addEventListener('pointerdown', (event) => {
     if (event.target.closest('a, button, input, textarea, dialog')) return;
-    burst(event.clientX, event.clientY, 320, 28);
+    burst(event.clientX, event.clientY, 220, 18);
   }, { passive: true });
   addEventListener('molinays:burst', () => burst(width / 2, height / 2, Math.max(width, height), 34));
   addEventListener('molinays:motion', () => { if (motionOff()) rest(); else start(); });
-  let resizeTimer = 0;
-  addEventListener('resize', () => {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { if (innerWidth !== width || Math.abs(innerHeight - height) > 120) resize(); else height = innerHeight; }, 150);
-  }, { passive: true });
+  addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
   new MutationObserver(readColors).observe(root, { attributes: true, attributeFilter: ['data-theme', 'style'] });
 
