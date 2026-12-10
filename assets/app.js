@@ -1,7 +1,15 @@
 const DISCORD_ID = '958753896346566696';
 const byId = (id) => document.getElementById(id);
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const canHover = window.matchMedia('(hover: hover)');
+// Le animazioni si accendono e spengono dall'interruttore in testata: molti PC da gioco
+// hanno quelle di Windows disattivate, e il sito non deve sembrare fermo per questo.
+const MOTION_KEY = 'molinays-motion';
+const motionListeners = [];
+let motionEnabled = true;
+try { motionEnabled = localStorage.getItem(MOTION_KEY) !== 'off'; } catch {}
+const reducedMotion = {
+  get matches() { return !motionEnabled; },
+  addEventListener(_, listener) { motionListeners.push(listener); }
+};
 
 const LANGUAGE_STORAGE_KEY = 'molinays-language';
 const languageListeners = [];
@@ -305,82 +313,9 @@ function mixRgb(from, to, weight) {
   return { r: mix(from.r, to.r), g: mix(from.g, to.g), b: mix(from.b, to.b) };
 }
 
-function setupAmbient() {
-  const canvas = byId('ambient');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
-  let width = 0, height = 0, points = [];
-  let dotColor = 'rgba(105,178,255,.7)';
-  let lineRgb = { r: 52, g: 126, b: 239 };
-  let frameId = 0;
-  let lastTime = 0;
-
-  function readAmbientColors() {
-    const style = getComputedStyle(document.documentElement);
-    const bright = hexToRgb(style.getPropertyValue('--blue2').trim() || '#65c7ff');
-    const base = hexToRgb(style.getPropertyValue('--blue').trim() || '#2784ff');
-    dotColor = `rgba(${bright.r},${bright.g},${bright.b},.7)`;
-    lineRgb = base;
-  }
-  readAmbientColors();
-  if ('MutationObserver' in window) {
-    new MutationObserver(() => { readAmbientColors(); if (reducedMotion.matches) start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
-  }
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.25);
-    width = innerWidth; height = innerHeight;
-    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    const count = Math.min(48, Math.round(width * height / 24000));
-    points = Array.from({length:count}, () => ({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.34,vy:(Math.random()-.5)*.34,r:Math.random()*1.5+.4}));
-  }
-  function draw(now) {
-    if (!lastTime) lastTime = now;
-    const delta = Math.min(64, now - lastTime);
-    lastTime = now;
-    const step = Math.min(2, delta / 16.7);
-    ctx.clearRect(0,0,width,height);
-    for (const p of points) {
-      p.x += p.vx * step; p.y += p.vy * step;
-      if (p.x < 0 || p.x > width) p.vx *= -1;
-      if (p.y < 0 || p.y > height) p.vy *= -1;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=dotColor; ctx.fill();
-    }
-    const maxDistSq = 135 * 135;
-    for (let i=0;i<points.length;i++) for (let j=i+1;j<points.length;j++) {
-      const dx=points[i].x-points[j].x,dy=points[i].y-points[j].y;
-      const dSq = dx*dx + dy*dy;
-      if (dSq < maxDistSq) {
-        const d = Math.sqrt(dSq);
-        ctx.beginPath();ctx.moveTo(points[i].x,points[i].y);ctx.lineTo(points[j].x,points[j].y);
-        ctx.strokeStyle=`rgba(${lineRgb.r},${lineRgb.g},${lineRgb.b},${(1-d/135)*.23})`;ctx.lineWidth=.8;ctx.stroke();
-      }
-    }
-    frameId = reducedMotion.matches ? 0 : requestAnimationFrame(draw);
-  }
-  function start() {
-    if (!frameId) {
-      lastTime = 0;
-      frameId = requestAnimationFrame(draw);
-    }
-  }
-  function stop() {
-    if (frameId) {
-      cancelAnimationFrame(frameId);
-      frameId = 0;
-    }
-  }
-  addEventListener('resize', () => { resize(); if (reducedMotion.matches) start(); }, {passive:true});
-  reducedMotion.addEventListener?.('change', start);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) stop(); else start();
-  });
-  resize(); start();
-}
-
 function setupParticleIcons() {
   const icons = {
-    terminal: 'M7 8.5l4 3.5-4 3.5M13 15.5h4.5',
+    terminal: 'M3.5 5.5L10 12l-6.5 6.5M12.5 18.5h8',
     house: 'M3 9.5l9-7.2 9 7.2V20a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM9.2 22v-6.6h5.6V22',
     monitor: 'M4 4.5h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2zM12 16.5v3M8 19.5h8'
   };
@@ -551,12 +486,13 @@ function setupParticleIcons() {
       assignTargets();
     }
 
-    card.addEventListener('pointerenter', form);
-
-    card.addEventListener('pointerleave', () => {
-      if (!canHover.matches) return;
-      hovered = false;
-      particles.forEach((particle) => { particle.target = null; particle.settled = false; particle.startAt = 0; });
+    card.addEventListener('pointerenter', () => {
+      particles.forEach((particle) => {
+        particle.x = Math.random() * width;
+        particle.y = Math.random() * height;
+        particle.settled = false;
+      });
+      form();
     });
 
     function paint(time) {
@@ -661,8 +597,8 @@ function setupParticleIcons() {
       new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           visible = entry.isIntersecting;
-          // sul touch non c'è hover: l'icona si compone quando la scheda è in vista
-          if (!canHover.matches && visible && !hovered) form();
+          // l'icona si compone appena la scheda è in vista
+          if (visible && !hovered) form();
         });
         run();
       }, { threshold: .25 }).observe(card);
@@ -1073,29 +1009,6 @@ function setupSmoothScroll() {
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
     
-    const contact = document.querySelector('#contatti');
-    
-    if (contact && (hash === '#contatti' || hash === '#top')) {
-      const fade = document.createElement('div');
-      fade.className = 'fade-transition';
-      document.body.appendChild(fade);
-      
-      requestAnimationFrame(() => {
-        fade.classList.add('is-active');
-      });
-      
-      setTimeout(() => {
-        scrollTo(0, hash === '#contatti' ? Math.round(contact.getBoundingClientRect().top + scrollY) : 0);
-        
-        setTimeout(() => {
-          fade.classList.remove('is-active');
-          setTimeout(() => fade.remove(), 400);
-        }, 50);
-      }, 350);
-      
-      return;
-    }
-
     scrollToY(Math.round(target.getBoundingClientRect().top + scrollY));
   });
 }
@@ -1119,50 +1032,6 @@ function setupButtonRipples() {
     element.append(layer);
     setTimeout(() => layer.remove(), 700);
   });
-}
-
-function setupTimeline() {
-  const timeline = byId('timeline');
-  if (!timeline) return;
-  const items = [...timeline.querySelectorAll('.timeline-item')];
-  if (reducedMotion.matches) {
-    items.forEach((item) => item.classList.add('is-on'));
-    return;
-  }
-  let target = 0;
-  let shown = 0;
-  let frameId = 0;
-  let lastShown = -1;
-
-  function paint() {
-    frameId = 0;
-    const diff = target - shown;
-    if (Math.abs(diff) < .002) {
-      shown = target;
-    } else {
-      shown += diff * .15;
-    }
-    if (Math.abs(shown - lastShown) > .001) {
-      lastShown = shown;
-      timeline.style.setProperty('--timeline-progress', shown.toFixed(4));
-      const reached = shown * items.length;
-      items.forEach((item, index) => item.classList.toggle('is-on', reached > index + .45));
-    }
-    if (shown !== target) frameId = requestAnimationFrame(paint);
-  }
-
-  function update() {
-    if (document.body.classList.contains('is-glitched')) return;
-    const rect = timeline.getBoundingClientRect();
-    const start = innerHeight * .88;
-    const span = Math.max(1, innerHeight * .52);
-    target = Math.min(1, Math.max(0, (start - rect.top) / span));
-    if (!frameId) frameId = requestAnimationFrame(paint);
-  }
-
-  addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update, { passive: true });
-  update();
 }
 
 function setupBoot() {
@@ -1275,6 +1144,7 @@ function setupContactForm() {
       if (response.ok && result.success) {
         form.reset();
         say('contact.sentReply', 'ok');
+        dispatchEvent(new Event('molinays:burst'));
       } else if (response.status === 429) {
         say('contact.tooMany', 'error');
       } else if (response.status === 400 || response.status === 422) {
@@ -1435,6 +1305,23 @@ async function setupReleases() {
   }));
 }
 
+function setupMotionToggle() {
+  const button = byId('motion-toggle');
+  const paint = () => {
+    document.documentElement.classList.toggle('motion-off', !motionEnabled);
+    button?.setAttribute('aria-pressed', String(motionEnabled));
+  };
+  paint();
+  button?.addEventListener('click', () => {
+    motionEnabled = !motionEnabled;
+    try { localStorage.setItem(MOTION_KEY, motionEnabled ? 'on' : 'off'); } catch {}
+    paint();
+    motionListeners.forEach((listener) => { try { listener(); } catch {} });
+    dispatchEvent(new Event('molinays:motion'));
+  });
+}
+
+setupMotionToggle();
 setupLanguage();
 setupMobileNav();
 setupTyping();
@@ -1442,9 +1329,7 @@ if (byId('discord-name')) {
   loadPresence();
   connectPresenceSocket();
 }
-setupAmbient();
 setupBoot();
-setupTimeline();
 setupParticleIcons();
 setupTerminal();
 setupContactForm();

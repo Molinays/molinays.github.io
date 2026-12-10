@@ -1,6 +1,10 @@
 /* --- lingua: tutte le stringhe del sito vivono qui (it + en) --- */
 const translations = {
   it: {
+    'motion.label': 'Animazioni',
+    'motion.title': 'Accendi o spegni le animazioni',
+    'hero.hint': 'Passa il mouse sul nome per smontarlo',
+    'hero.hintTouch': 'Tocca il nome per smontarlo',
     'meta.description': 'Molinays — progetti, server, hardware e video editing.',
     'meta.title': 'Molinays — portfolio',
     'skip': 'Salta al contenuto',
@@ -250,6 +254,10 @@ const translations = {
     'e404.home': 'Torna alla home'
   },
   en: {
+    'motion.label': 'Animations',
+    'motion.title': 'Turn animations on or off',
+    'hero.hint': 'Move your mouse over the name to take it apart',
+    'hero.hintTouch': 'Tap the name to take it apart',
     'meta.description': 'Molinays — projects, servers, hardware and video editing.',
     'meta.title': 'Molinays — portfolio',
     'skip': 'Skip to content',

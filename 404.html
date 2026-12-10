@@ -24,12 +24,14 @@
   <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/styles.css?v=70">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=80">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot')}catch(e){}</script>
   <noscript><style>.boot { display: none }</style></noscript>
 
-  <script src="/assets/i18n.js?v=70" defer></script>
-  <script src="/assets/app.js?v=70" defer></script>
+  <script src="/assets/i18n.js?v=80" defer></script>
+  <script src="/assets/app.js?v=80" defer></script>
+  <script src="/assets/motion.js?v=80" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
@@ -43,7 +45,8 @@
     </div>
   </div>
 
-  <canvas id="ambient" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true" style="--aura: #6fd6ff"></div>
+  <canvas id="field" aria-hidden="true"></canvas>
 
   <header class="wrap topbar">
     <a class="brand" href="/">Molinays<span>.</span></a>
@@ -56,6 +59,9 @@
     </nav>
 
     <div class="top-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" data-i18n-title="motion.title" title="Accendi o spegni le animazioni">
+        <i aria-hidden="true"><b></b></i><span data-i18n="motion.label">Animazioni</span>
+      </button>
       <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
         <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
@@ -90,7 +96,7 @@
 
   <main id="top">
     <div class="wrap not-found" id="contenuto">
-      <h1>404</h1>
+      <div class="hero-name"><h1>404</h1><div class="shape" data-shape="text" data-text="404" aria-hidden="true"></div></div>
       <p data-i18n="e404.text">Questa pagina non esiste, o l’ho smontata. Torna alla home o scegli un progetto.</p>
       <p class="path" id="missing-path"></p>
       <div class="actions"><a class="button" href="/"><span data-i18n="e404.home">Torna alla home</span></a></div>
