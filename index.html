@@ -4,20 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070a12">
+  <title data-i18n="meta.title">Molinays — portfolio</title>
   <meta name="description" data-i18n-content="meta.description" content="Molinays — progetti, server, hardware e video editing.">
-  <title>Molinays — portfolio</title>
+  <link rel="canonical" href="https://molinays.github.io/">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Molinays — portfolio">
+  <meta property="og:description" content="Molinays — progetti, server, hardware e video editing.">
+  <meta property="og:url" content="https://molinays.github.io/">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-  <link rel="stylesheet" href="assets/styles.css?v=63">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=70">
+  <script>try{if(sessionStorage.getItem('molinays-booted')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('skip-boot')}catch(e){}</script>
+  <noscript><style>.boot { display: none }</style></noscript>
 
-  <script src="assets/app.js?v=63" defer></script>
+  <script src="assets/i18n.js?v=70" defer></script>
+  <script src="assets/app.js?v=70" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Molinays", "url": "https://molinays.github.io/"}</script>
 </head>
-
 <body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
   <div class="boot" id="boot" aria-hidden="true">
     <div class="boot-logo">Molinays<span>.</span></div>
     <div class="boot-line"><i id="boot-fill"></i></div>
@@ -27,16 +45,10 @@
     </div>
   </div>
 
-  <noscript>
-    <style>.boot { display: none }</style>
-  </noscript>
-
   <canvas id="ambient" aria-hidden="true"></canvas>
 
   <header class="wrap topbar">
-    <a class="brand" href="#top">
-      Molinays<span>.</span>
-    </a>
+    <a class="brand" href="#top">Molinays<span>.</span></a>
 
     <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
       <a href="#progetti" data-i18n="nav.projects">Progetti</a>
@@ -46,7 +58,7 @@
     </nav>
 
     <div class="top-actions">
-      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all'inglese" title="Passa all'inglese">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
         <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9"/>
           <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
@@ -63,10 +75,8 @@
         <span id="top-status-text">STATUS : ONLINE</span>
       </div>
 
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu" data-i18n-aria-label="nav.menu">
-        <span></span>
-        <span></span>
-        <span></span>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
       </button>
     </div>
 
@@ -82,45 +92,27 @@
 
   <main id="top">
     <!-- HERO -->
-    <section class="wrap hero" data-i18n-aria-label="hero.label" aria-label="Presentazione">
+    <section class="wrap hero" id="contenuto" data-i18n-aria-label="hero.label" aria-label="Presentazione">
       <div class="hero-copy reveal">
-        <div class="mono eyebrow" data-i18n="hero.eyebrow">FullStack Developer ed Editor</div>
-        <h1>Molinays<span class="dot">.</span></h1>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Full-stack developer ed editor</p>
+        <h1><span class="name">Molinays</span><span class="dot">.</span></h1>
         <p class="hero-typed" aria-hidden="true">
           <span class="typed-prompt">~$</span>
-          <span class="typed" id="typed"></span>
+          <span class="typed" id="typed">backend developer.</span>
           <span class="caret">▌</span>
         </p>
-        <p data-i18n-html="hero.desc">
-          Tra <b>codice, server e hardware</b>. 17 y/o Developer ed Editor, adoro usare i computer, quindi perché non farlo?.
-        </p>
+        <p class="hero-desc" data-i18n-html="hero.desc">Tra <b>codice, server e hardware</b>. 17 y/o Developer ed Editor, adoro usare i computer, quindi perché non farlo?</p>
         <div class="hero-ctas">
-          <a class="button" href="#progetti">
-            <span data-i18n="hero.cta">Esplora i progetti</span>
-            <span aria-hidden="true">↘</span>
-          </a>
-          <a class="button ghost" href="https://github.com/Molinays" target="_blank" rel="noreferrer">
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
+          <a class="button" href="#progetti"><span data-i18n="hero.cta">Esplora i progetti</span> <span aria-hidden="true">↘</span></a>
+          <a class="button ghost" href="https://github.com/Molinays" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-foot">
-          <span class="scroll-cue">
-            <i></i>
-            <span data-i18n="hero.scroll">SCORRI PER ESPLORARE</span>
-          </span>
-          <span>·</span>
-          <span
-            id="glitch-trigger"
-            style="cursor: pointer; color: var(--blue2); transition: color 0.2s;"
-            onmouseover="this.style.color='#ff4d5e'"
-            onmouseout="this.style.color='var(--blue2)'"
-            title="Cliccami... se hai coraggio."
-          >[ SYS.ERROR ]</span>
+          <span class="scroll-cue"><i aria-hidden="true"></i><span data-i18n="hero.scroll">Scorri per esplorare</span></span>
+          <button class="sys-error" id="glitch-trigger" type="button" data-i18n-title="glitch.trigger.title" title="Cliccami... se hai coraggio.">[ SYS.ERROR ]</button>
         </div>
       </div>
 
       <div class="profile-wrap reveal" id="profile-target">
-        <div class="profile-orbit" aria-hidden="true"></div>
         <article class="discord-card" data-i18n-aria-label="discord.label" aria-label="Profilo Discord live tramite Lanyard">
           <div class="card-top">
             <div class="discord-word">
@@ -137,7 +129,7 @@
 
           <div class="user">
             <div class="avatar-wrap">
-              <img class="avatar" id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" data-i18n-alt="discord.avatarAlt" alt="Avatar Discord">
+              <img class="avatar" id="discord-avatar" src="https://cdn.discordapp.com/embed/avatars/0.png" width="76" height="76" data-i18n-alt="discord.avatarAlt" alt="Avatar Discord">
               <i class="avatar-dot" id="avatar-dot"></i>
             </div>
             <div>
@@ -155,14 +147,14 @@
             </div>
           </div>
 
-          <div class="card-bottom">
+          <a class="card-bottom" href="https://discord.com/users/958753896346566696" target="_blank" rel="noopener">
             <span data-i18n="discord.cta">Contattami su Discord</span>
             <i class="ping" aria-hidden="true"></i>
-          </div>
+          </a>
         </article>
 
         <div class="profile-caption">
-          <a href="https://discord.com/users/958753896346566696" target="_blank" rel="noreferrer" data-i18n="discord.open">APRI PROFILO ↗</a>
+          <a href="https://discord.com/users/958753896346566696" target="_blank" rel="noopener" data-i18n="discord.open">Apri profilo ↗</a>
         </div>
       </div>
     </section>
@@ -181,24 +173,94 @@
 
     <!-- PROGETTI -->
     <section class="wrap projects" id="progetti" data-i18n-aria-label="projects.label" aria-label="Portfolio progetti">
-      <div class="projects-head">
-        <div>
-          <div class="mono section-index">01 / PORTFOLIO</div>
-          <h2 data-i18n="projects.title">I miei progetti</h2>
-        </div>
-        <div class="projects-count" aria-hidden="true">
-          <strong>All</strong>
-          <i></i>
-        </div>
+      <p class="section-index" data-i18n="projects.index">01 / PORTFOLIO</p>
+      <h2 class="section-title" data-i18n="projects.title">I miei progetti</h2>
+
+      <div class="showcase">
+        <article class="feature">
+          <a class="window" href="progetti/molioptimizer.html" tabindex="-1">
+            <span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span>
+            <img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-720.webp 720w, assets/img/molioptimizer-piano.webp 1240w" sizes="(max-width: 1060px) 92vw, 700px" width="1240" height="800" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC, con punteggio, RAM libera e cache recuperabile" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy">
+          </a>
+          <div class="feature-copy">
+            <p class="kind" data-release="Molinays/MoliOptimizer">Windows / PowerShell, v<span data-release-version>5.2.1</span></p>
+            <div class="feature-name"><img src="assets/img/icon-molioptimizer.webp" width="44" height="44" alt="" loading="lazy"><h3>MoliOptimizer</h3></div>
+            <p data-i18n="project.2.desc1">Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, pulizia memoria, scansione PC e un App Store da 280 app.</p>
+            <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
+            <ul class="tags"><li>PowerShell</li><li>Windows 7 / 10 / 11</li><li>RAM Cleaner</li></ul>
+            <div class="actions">
+              <a class="button" href="progetti/molioptimizer.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
+              <a class="text-link" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <a class="window" href="progetti/molidownloader.html" tabindex="-1">
+            <span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span>
+            <img src="assets/img/molidownloader-download.webp" srcset="assets/img/molidownloader-download-720.webp 720w, assets/img/molidownloader-download.webp 1344w" sizes="(max-width: 1060px) 92vw, 700px" width="1344" height="841" alt="MoliDownloader: la scheda Download con il campo per i link e le opzioni" data-i18n-alt="alt.downloader.download" decoding="async" loading="lazy">
+          </a>
+          <div class="feature-copy">
+            <p class="kind" data-release="Molinays/MoliDownloader"><span data-i18n="project.3.kind">App Windows / Downloader</span>, v<span data-release-version>3.6.1</span></p>
+            <div class="feature-name"><img src="assets/img/icon-molidownloader.webp" width="44" height="44" alt="" loading="lazy"><h3>MoliDownloader</h3></div>
+            <p data-i18n="project.3.desc">App per Windows mirata sul downloading video, da oltre 1000 siti. Con compressioni, fast cutting e velocità mai viste.</p>
+            <ul class="tags"><li>Electron</li><li>yt-dlp</li><li>FFmpeg</li></ul>
+            <div class="actions">
+              <a class="button" href="progetti/molidownloader.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliDownloader</span></a>
+              <a class="text-link" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliDownloader</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <a class="window" href="progetti/molicompressor.html" tabindex="-1">
+            <span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span>
+            <img src="assets/img/molicompressor-compress.webp" srcset="assets/img/molicompressor-compress-720.webp 720w, assets/img/molicompressor-compress.webp 1240w" sizes="(max-width: 1060px) 92vw, 700px" width="1240" height="880" alt="MoliCompressor: scelta del preset e impostazioni avanzate" data-i18n-alt="alt.compressor.compress" decoding="async" loading="lazy">
+          </a>
+          <div class="feature-copy">
+            <p class="kind" data-release="Molinays/MoliCompressor"><span data-i18n="project.compressor.kind">Windows e Linux / Video e foto</span>, v<span data-release-version>1.0.9</span></p>
+            <div class="feature-name"><img src="assets/img/icon-molicompressor.webp" width="44" height="44" alt="" loading="lazy"><h3>MoliCompressor</h3></div>
+            <p data-i18n="project.compressor.desc">Compressore di video e foto in serie: trascini una cartella, scegli un preset e vedi avanzamento, tempo rimasto e peso finale previsto. Usa la GPU quando c'è.</p>
+            <ul class="tags"><li>FFmpeg</li><li>NVENC / QSV / AMF</li><li>Batch</li></ul>
+            <div class="actions">
+              <a class="button" href="progetti/molicompressor.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliCompressor</span></a>
+              <a class="text-link" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliCompressor</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="feature">
+          <a class="window" href="progetti/moliviewer.html" tabindex="-1">
+            <span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/moliviewer</span></span>
+            <span class="screens"><svg viewBox="0 0 400 240" aria-hidden="true">
+              <rect class="fill" x="46" y="26" width="250" height="150" rx="10"/>
+              <path d="M142 204h58M171 176v28"/>
+              <path class="solid" d="M153 76v50l44-25z"/>
+              <path d="M70 154h130"/><circle class="solid" cx="152" cy="154" r="5"/>
+              <rect class="fill" x="276" y="94" width="78" height="128" rx="14"/>
+              <path d="M303 208h24"/>
+              <path class="solid" d="M304 139v30l26-15z"/>
+              <rect x="40" y="190" width="30" height="36" rx="8"/><circle class="solid" cx="55" cy="201" r="4"/>
+            </svg></span>
+          </a>
+          <div class="feature-copy">
+            <p class="kind"><span data-i18n="project.viewer.kind">Windows / Android / TV</span></p>
+            <div class="feature-name"><h3>MoliViewer</h3></div>
+            <p data-i18n="project.viewer.desc">Guarda quello che vuoi, dove vuoi. Un'app per film, serie e anime su PC Windows, telefono Android e TV.</p>
+            <ul class="tags"><li>Windows</li><li>Android</li><li>Android TV</li></ul>
+            <div class="actions">
+              <a class="button" href="progetti/moliviewer.html"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliViewer</span></a>
+              <span class="kind" data-i18n="project.private">Progetto privato</span>
+            </div>
+          </div>
+        </article>
       </div>
 
-      <div class="projects-grid" id="projects-grid">
-        <!-- Progetto 1 -->
-        <article class="project-card" data-project="0">
-          <div class="project-art art-edit" aria-hidden="true">
-            <div class="art-grid"></div>
+      <h3 class="more-title" data-i18n="projects.more">Altri progetti</h3>
+      <div class="projects-grid">
+        <article class="project-card">
+          <div class="project-art" aria-hidden="true">
             <div class="cut-timeline">
-              <div class="cut-label" data-i18n="project.1.cutLabel">TIMELINE / SEQUENZA · 24 FPS</div>
               <div class="cut-track one"></div>
               <div class="cut-track two"></div>
               <div class="cut-track three"></div>
@@ -207,120 +269,31 @@
             <span class="art-caption" data-i18n="project.1.caption">RENDERIZZA IL MEGLIO</span>
           </div>
           <div class="project-copy">
-            <div class="project-meta">
-              <span>01</span>
-              <span>VIDEO / POST-PRODUCTION</span>
-            </div>
-            <h3>Pro Editor.</h3>
+            <p class="kind">Video / Post-production</p>
+            <h4>Pro Editor.</h4>
             <p data-i18n="project.1.desc1">Editing di video gaming long-form o contenuti verticali per YouTube, Instagram, TikTok.</p>
             <p data-i18n="project.1.desc2">Se hai bisogno di un editor, contattami al più presto!</p>
-            <div class="project-tags">
-              <span>LONG-FORM</span>
-              <span>SHORT-FORM</span>
-              <span>GAMING / VLOG</span>
-            </div>
-            <a class="project-link" href="#contatti">
-              <span data-i18n="project.1.link">Contattami adesso.</span>
-              <b>↗</b>
-            </a>
+            <ul class="tags"><li>Long-form</li><li>Short-form</li><li>Gaming / Vlog</li></ul>
+            <a class="text-link" href="#contatti"><span data-i18n="project.1.link">Contattami adesso.</span> <b aria-hidden="true">↘</b></a>
           </div>
         </article>
 
-        <!-- Progetto 2 -->
-        <article class="project-card" data-project="1">
-          <div class="project-art art-optimizer" aria-hidden="true">
-            <div class="art-grid"></div>
-            <div class="art-orbit"><span>MO</span></div>
-            <div class="art-caption" data-i18n="project.2.caption">Più FLUIDO / SYSTEM CONTROL</div>
+        <article class="project-card">
+          <div class="project-art" aria-hidden="true">
+            <div class="archive-stack"><i></i><i></i><i></i></div>
+            <span class="art-caption">PERSONAL SOFTWARE</span>
           </div>
           <div class="project-copy">
-            <div class="project-meta">
-              <span>02</span>
-              <span>WINDOWS / POWERSHELL</span>
-            </div>
-            <h3>MoliOptimizer</h3>
-            <p data-i18n="project.2.desc1">Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, pulizia memoria, scansione PC e oltre 120 app.</p>
-            <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
-            <div class="project-tags">
-              <span>POWERSHELL</span>
-              <span>WINDOWS 10 / 11</span>
-              <span>OPEN SOURCE</span>
-            </div>
-            <a class="project-link" href="https://github.com/Molinays/MoliOptimizer" target="_blank" rel="noreferrer">
-              <span data-i18n="project.openRepo">Apri repository</span>
-              <b>↗</b>
-            </a>
-          </div>
-        </article>
-
-        <!-- Progetto 3 -->
-        <article class="project-card" data-project="2">
-          <div class="project-art art-downloader" aria-hidden="true">
-            <div class="art-grid"></div>
-            <div class="download-mark">
-              <svg viewBox="0 0 120 120" fill="none">
-                <circle class="dl-ring" cx="60" cy="60" r="47"/>
-                <path class="dl-arrow" d="M60 30v42"/>
-                <path class="dl-head" d="M43 57l17 18 17-18"/>
-                <path class="dl-tray" d="M36 92h48"/>
-              </svg>
-              <i class="dl-pulse"></i>
-            </div>
-            <div class="art-caption">Fastest Downloader / 03</div>
-          </div>
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>03</span>
-              <span>WEBAPP / DOWNLOADER</span>
-            </div>
-            <h3>MoliDownloader</h3>
-            <p data-i18n="project.3.desc">WebApp mirata sul downloading video, da qualsiasi sito, anche criptati. Con compressioni, fast cutting e velocità mai viste.</p>
-            <div class="project-tags">
-              <span>WEBAPP</span>
-              <span>HTML / CSS / JS</span>
-              <span>ELECTRON</span>
-            </div>
-            <a class="project-link" href="https://molinays.github.io/MoliDownloader/" target="_blank" rel="noreferrer">
-              <span data-i18n="project.openRepo">Vai al sito ufficiale</span>
-              <b>↗</b>
-            </a>
-          </div>
-        </article>
-
-        <!-- Progetto 4 -->
-        <article class="project-card" data-project="3">
-          <div class="project-art art-archive" aria-hidden="true">
-            <div class="art-grid"></div>
-            <div class="archive-stack">
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
-            <div class="art-caption">PERSONAL SOFTWARE / 03</div>
-          </div>
-          <div class="project-copy">
-            <div class="project-meta">
-              <span>04</span>
-              <span>APP ARCHIVE / PERSONAL</span>
-            </div>
-            <h3>MoliArchive</h3>
+            <p class="kind">App archive / Personal</p>
+            <h4>MoliArchive</h4>
             <p data-i18n="project.4.desc">Il mio archivio personale di versioni modificate di app per esigenze specifiche. Un progetto privato, ospitato sul mio sito.</p>
-            <div class="project-tags">
-              <span>APP ARCHIVE</span>
-              <span>PERSONAL TOOLING</span>
-              <span>PRIVATE</span>
-            </div>
-            <a class="project-link" href="https://moliarchive.ddns.net/" target="_blank" rel="noreferrer">
-              <span data-i18n="project.visitArchive">Visita MoliArchive</span>
-              <b>↗</b>
-            </a>
+            <ul class="tags"><li>App archive</li><li>Personal tooling</li><li>Private</li></ul>
+            <a class="text-link" href="https://moliarchive.ddns.net/" target="_blank" rel="noopener"><span data-i18n="project.visitArchive">Visita MoliArchive</span> <b aria-hidden="true">↗</b></a>
           </div>
         </article>
 
-        <!-- Progetto 5 -->
-        <article class="project-card" data-project="4">
-          <div class="project-art art-pingu" aria-hidden="true">
-            <div class="art-grid"></div>
+        <article class="project-card">
+          <div class="project-art" aria-hidden="true">
             <div class="pingu-icon">
               <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="10" y="16" width="44" height="34" rx="10"/>
@@ -332,24 +305,14 @@
                 <path d="M4 30v8M60 30v8"/>
               </svg>
             </div>
-            <div class="art-caption">POWERFUL BOT / 05</div>
+            <span class="art-caption">POWERFUL BOT</span>
           </div>
           <div class="project-copy">
-            <div class="project-meta">
-              <span>05</span>
-              <span>DISCORD BOT / POWERFUL</span>
-            </div>
-            <h3>Pingu</h3>
+            <p class="kind">Discord bot / Powerful</p>
+            <h4>Pingu</h4>
             <p data-i18n="project.5.desc">Il bot Discord tuttofare: ti serve un bot per qualsiasi cosa? Pingu è perfetto.</p>
-            <div class="project-tags">
-              <span>DISCORD BOT</span>
-              <span>ONLINE DASHBOARD</span>
-              <span>EASY TO USE</span>
-            </div>
-            <a class="project-link" href="https://pingu.bot-keep.xyz/" target="_blank" rel="noreferrer">
-              <span data-i18n="project.5.link">Provalo ora</span>
-              <b>↗</b>
-            </a>
+            <ul class="tags"><li>Discord bot</li><li>Online dashboard</li><li>Easy to use</li></ul>
+            <a class="text-link" href="https://pingu.bot-keep.xyz/" target="_blank" rel="noopener"><span data-i18n="project.5.link">Provalo ora</span> <b aria-hidden="true">↗</b></a>
           </div>
         </article>
       </div>
@@ -357,34 +320,29 @@
 
     <!-- PERCORSO -->
     <section class="wrap journey" id="percorso" data-i18n-aria-label="journey.label" aria-label="Percorso">
-      <div class="journey-head">
-        <div class="mono section-index" data-i18n="journey.index">02 / PERCORSO</div>
-        <h2 class="journey-heading" data-i18n-html="journey.heading">
-          Dalle mod su %appdata%<br>
-          <span>a un piccolo ecosistema.</span>
-        </h2>
-      </div>
+      <p class="section-index" data-i18n="journey.index">02 / PERCORSO</p>
+      <h2 class="section-title" data-i18n-html="journey.heading">Dalle mod su %appdata%<br><span>a un piccolo ecosistema.</span></h2>
       <ol class="timeline" id="timeline">
-        <li class="timeline-item">
-          <i class="timeline-dot"></i>
+        <li class="timeline-item is-on">
+          <i class="timeline-dot" aria-hidden="true"></i>
           <span class="timeline-step">01</span>
           <h3 data-i18n="journey.1.title">Modding e problem solving</h3>
           <p data-i18n="journey.1.text">Sono partito con un semplice microonde spacciato per computer, e da lì ho iniziato a sperimentare.</p>
         </li>
-        <li class="timeline-item">
-          <i class="timeline-dot"></i>
+        <li class="timeline-item is-on">
+          <i class="timeline-dot" aria-hidden="true"></i>
           <span class="timeline-step">02</span>
           <h3 data-i18n="journey.2.title">Strumenti miei</h3>
-          <p data-i18n="journey.2.text">MoliOptimizer e MoliDownloader: tool nati da un'esigenza reale e costruiti da zero.</p>
+          <p data-i18n="journey.2.text">MoliOptimizer, MoliDownloader, MoliCompressor e MoliViewer: tool nati da un'esigenza reale e costruiti da zero.</p>
         </li>
-        <li class="timeline-item">
-          <i class="timeline-dot"></i>
+        <li class="timeline-item is-on">
+          <i class="timeline-dot" aria-hidden="true"></i>
           <span class="timeline-step">03</span>
           <h3 data-i18n="journey.3.title">La mia infrastruttura</h3>
           <p data-i18n="journey.3.text">VPS, SSH e self-hosting: i servizi girano su macchine che controllo io.</p>
         </li>
-        <li class="timeline-item">
-          <i class="timeline-dot"></i>
+        <li class="timeline-item is-on">
+          <i class="timeline-dot" aria-hidden="true"></i>
           <span class="timeline-step">04</span>
           <h3 data-i18n="journey.4.title">Adesso</h3>
           <p data-i18n="journey.4.text">Archivio personale, video editing e la prossima cosa da smontare.</p>
@@ -394,23 +352,20 @@
 
     <!-- OLTRE IL CODICE -->
     <section class="wrap life-section" id="oltre">
-      <div class="mono section-index" data-i18n="beyond.index">03 / OLTRE IL CODICE</div>
-      <h2 class="life-heading" data-i18n-html="beyond.heading">
-        Mi piace capire come funziona.<br>
-        <span>Di solito, smontandolo.</span>
-      </h2>
+      <p class="section-index" data-i18n="beyond.index">03 / OLTRE IL CODICE</p>
+      <h2 class="section-title" data-i18n-html="beyond.heading">Mi piace capire come funziona.<br><span>Di solito, smontandolo.</span></h2>
       <div class="life-grid">
-        <article class="life-card reveal">
+        <article class="life-card">
           <canvas class="particle-icon" id="glitch-canvas" data-shape="terminal" aria-hidden="true"></canvas>
           <h3>VPS &amp; SSH</h3>
           <p data-i18n="beyond.1.text">Gestisco server Linux, lavoro in terminale e mi piace sapere cosa gira sotto al cofano.</p>
         </article>
-        <article class="life-card reveal">
+        <article class="life-card">
           <canvas class="particle-icon" data-shape="house" aria-hidden="true"></canvas>
           <h3>Self-hosting</h3>
           <p data-i18n="beyond.2.text">Servizi miei, server Minecraft e infrastruttura che controllo direttamente.</p>
         </article>
-        <article class="life-card reveal">
+        <article class="life-card">
           <canvas class="particle-icon" data-shape="monitor" aria-hidden="true"></canvas>
           <h3>PC &amp; hardware</h3>
           <p data-i18n="beyond.3.text">Riparazioni, componenti, build e curiosità per tutto quello che è fatto di silicio.</p>
@@ -421,13 +376,13 @@
     <!-- CONTATTI -->
     <section class="wrap contact" id="contatti">
       <div class="contact-copy">
-        <div class="mono section-index" data-i18n="contact.index">04 / CONTATTI</div>
+        <p class="section-index" data-i18n="contact.index">04 / CONTATTI</p>
         <h2 data-i18n="contact.title">Hai un progetto, una build o un video?</h2>
         <p data-i18n="contact.desc">Scrivimi da qui: il messaggio arriva dritto a me. Oppure contattami su discord.</p>
         <div class="contact-links">
-          <a href="https://github.com/Molinays" target="_blank" rel="noreferrer">GITHUB ↗</a>
-          <a href="https://discord.com/users/958753896346566696" target="_blank" rel="noreferrer">DISCORD ↗</a>
-          <a href="https://moliarchive.ddns.net/" target="_blank" rel="noreferrer">ARCHIVE ↗</a>
+          <a href="https://github.com/Molinays" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://discord.com/users/958753896346566696" target="_blank" rel="noopener">Discord ↗</a>
+          <a href="https://moliarchive.ddns.net/" target="_blank" rel="noopener">Archive ↗</a>
         </div>
       </div>
 
@@ -448,10 +403,7 @@
         </label>
         <input class="contact-honey" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="contact-actions">
-          <button class="button contact-send" id="contact-send" type="submit">
-            <span data-i18n="contact.send">Invia messaggio</span>
-            <span aria-hidden="true">↗</span>
-          </button>
+          <button class="button contact-send" id="contact-send" type="submit"><span data-i18n="contact.send">Invia messaggio</span> <span aria-hidden="true">↗</span></button>
           <p class="contact-status" id="contact-status" role="status" aria-live="polite"></p>
         </div>
       </form>
@@ -461,7 +413,7 @@
   <footer class="wrap footer">
     <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
     <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
-    <a href="#top" data-i18n="footer.top">TORNA SU ↑</a>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
   </footer>
 
   <!-- TERMINALE -->
@@ -474,24 +426,22 @@
     </div>
     <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
     <form class="terminal-form" id="terminal-form">
-      <label for="terminal-input">
-        <span>root@molios</span> <b>~</b> $
-      </label>
-      <input id="terminal-input" autocomplete="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
     </form>
   </dialog>
 
   <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
-  <div class="glitch-alert" id="glitch-alert">
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
     <div class="glitch-alert-header">
-      <span>CRITICAL_SYSTEM_FAILURE</span>
-      <button class="glitch-alert-close" id="glitch-alert-close">X</button>
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
     </div>
     <div class="glitch-alert-body">
-      <p class="mrrobot-line">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
-      <p class="mrrobot-line">&gt; I file di sistema e i processi in background sono corrotti.</p>
-      <p class="mrrobot-line">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
-      <button class="glitch-action-btn" id="glitch-open-terminal">Apri Terminale</button>
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
     </div>
   </div>
 </body>

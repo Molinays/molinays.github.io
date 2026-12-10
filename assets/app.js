@@ -1,261 +1,7 @@
 const DISCORD_ID = '958753896346566696';
 const byId = (id) => document.getElementById(id);
-
-/* --- lingua: tutte le stringhe del sito vivono qui (it + en) --- */
-const translations = {
-  it: {
-    'meta.description': 'Molinays — progetti, server, hardware e video editing.',
-    'nav.label': 'Navigazione',
-    'nav.projects': 'Progetti',
-    'nav.journey': 'Percorso',
-    'nav.beyond': 'Oltre il codice',
-    'nav.contact': 'Contatti',
-    'nav.menu': 'Apri menu',
-    'nav.close': 'Chiudi menu',
-    'hero.label': 'Presentazione',
-    'hero.eyebrow': 'Full-stack developer ed editor',
-    'hero.desc': 'Tra <b>codice, server e hardware</b>. 17 y/o Developer ed Editor, adoro usare i computer, quindi perché non farlo?.',
-    'hero.cta': 'Esplora i progetti',
-    'hero.scroll': 'SCORRI PER ESPLORARE',
-    'hero.note': 'I progetti sono animati eh',
-    'discord.label': 'Profilo Discord live tramite Lanyard',
-    'discord.avatarAlt': 'Avatar Discord',
-    'discord.connecting': 'Connessione',
-    'discord.stateConnecting': 'Connessione a Lanyard',
-    'discord.activityTitle': 'Presenza Discord',
-    'discord.activitySub': 'Attività e musica, se condivise',
-    'discord.cta': 'Contattami su Discord',
-    'discord.open': 'APRI PROFILO ↗',
-    'tech.label': 'Puoi chiamarmi per',
-    'projects.label': 'Portfolio progetti',
-    'projects.title': 'I miei progetti',
-    'projects.prev': 'Progetto precedente',
-    'projects.next': 'Progetto successivo',
-    'projects.dots': 'Scegli progetto',
-    'projects.goTo': 'Vai al progetto {n}',
-    'projects.hint': 'SCORRI, TOCCA LE FRECCE O USA ↑ ↓',
-    'project.1.desc1': 'Editing di video gaming long-form o contenuti verticali per YouTube, Instagram, TikTok.',
-    'project.1.desc2': 'Se hai bisogno di un editor, contattami al più presto!',
-    'project.1.link': 'Contattami adesso.',
-    'project.1.cutLabel': 'TIMELINE / SEQUENZA · 24 FPS',
-    'project.1.caption': 'RENDERIZZA IL MEGLIO',
-    'project.2.desc1': 'Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, pulizia memoria, scansione PC e oltre 120 app.',
-    'project.2.desc2': 'Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.',
-    'project.2.caption': 'Più FLUIDO / SYSTEM CONTROL',
-    'project.3.desc': 'WebApp mirata sul downloading video, da qualsiasi sito, anche criptati. Con compressioni, fast cutting e velocità mai viste.',
-    'project.4.desc': 'Il mio archivio personale di versioni modificate di app per esigenze specifiche. Un progetto privato, ospitato sul mio sito.',
-    'project.5.desc': 'Il bot Discord tuttofare: ti serve un bot per qualsiasi cosa? Pingu è perfetto.',
-    'project.5.link': 'Provalo ora',
-    'project.5.caption': 'POWERFUL BOT / 05',
-    'project.openRepo': 'Visita il sito ufficiale',
-    'project.visitArchive': 'Visita MoliArchive',
-    'journey.label': 'Percorso',
-    'journey.index': '02 / PERCORSO',
-    'journey.heading': 'Dalle mod su %appdata%<br><span>a un piccolo ecosistema.</span>',
-    'journey.1.title': 'Modding e problem solving',
-    'journey.1.text': 'Sono partito con un semplice microonde spacciato per computer, e da lì ho iniziato a sperimentare.',
-    'journey.2.title': 'Strumenti miei',
-    'journey.2.text': "MoliOptimizer e MoliDownloader: tool nati da un'esigenza reale e costruiti da zero.",
-    'journey.3.title': 'La mia infrastruttura',
-    'journey.3.text': 'VPS, SSH e self-hosting: i servizi girano su macchine che controllo io.',
-    'journey.4.title': 'Adesso',
-    'journey.4.text': 'Archivio personale, video editing e la prossima cosa da smontare.',
-    'beyond.index': '03 / OLTRE IL CODICE',
-    'beyond.heading': 'Mi piace capire come funziona.<br><span>Di solito, smontandolo.</span>',
-    'beyond.1.text': 'Gestisco server Linux, lavoro in terminale e mi piace sapere cosa gira sotto al cofano.',
-    'beyond.2.text': 'Servizi miei, server Minecraft e infrastruttura che controllo direttamente.',
-    'beyond.3.text': 'Riparazioni, componenti, build e curiosità per tutto quello che è fatto di silicio.',
-    'contact.index': '04 / CONTATTI',
-    'contact.title': 'Hai un progetto, una build o un video?',
-    'contact.desc': 'Scrivimi da qui: il messaggio arriva dritto a me. Oppure contattami su discord.',
-    'contact.name': 'Nome',
-    'contact.message': 'Messaggio',
-    'contact.namePlaceholder': 'Come ti chiami',
-    'contact.emailPlaceholder': 'nome@dominio.it',
-    'contact.messagePlaceholder': 'Raccontami cosa hai in mente',
-    'contact.send': 'Invia messaggio',
-    'contact.mailSubject': 'Messaggio dal sito - {name}',
-    'contact.newSubject': 'Nuovo messaggio dal sito - {name}',
-    'contact.mailOpened': 'Apro il tuo client di posta con il messaggio già scritto.',
-    'contact.checkFields': 'Controlla i campi evidenziati.',
-    'contact.sent': 'Messaggio inviato.',
-    'contact.notConnected': 'Form non ancora collegato: manca la chiave di invio. Scrivimi su Discord o GitHub.',
-    'contact.sending': 'Invio in corso...',
-    'contact.sentReply': 'Messaggio inviato. Ti rispondo il prima possibile.',
-    'contact.tooMany': 'Troppi messaggi in poco tempo: riprova tra un minuto.',
-    'contact.badData': 'Controlla i dati inseriti e riprova.',
-    'contact.failed': 'Invio non riuscito, riprova tra poco.',
-    'contact.network': 'Rete non raggiungibile: riprova o scrivimi su Discord.',
-    'footer.copy': '© 2026 Molinays. Tutti i diritti riservati.',
-    'footer.terminal': '[ apri terminale ]',
-    'footer.top': 'TORNA SU ↑',
-    'terminal.label': 'Terminale Arch interattivo',
-    'terminal.close': 'Chiudi terminale',
-    'terminal.input': 'Comando terminale',
-    'terminal.intro2': 'Digita "help" per vedere i comandi.',
-    'terminal.help.title': 'Comandi disponibili:',
-    'terminal.help.help': 'help                 mostra i comandi',
-    'terminal.help.whoami': 'whoami               presenta il profilo',
-    'terminal.help.projects': 'projects             elenca i progetti',
-    'terminal.help.themes': 'themes               elenca i temi disponibili',
-    'terminal.help.theme': 'sudo theme <colore>  blue, green, purple, red, amber, yellow, pink, cyan, reset',
-    'terminal.help.fix': 'fix                  ripara il sistema da eventuali glitch',
-    'terminal.help.glitch': 'glitch               causa un errore di sistema',
-    'terminal.help.clear': 'clear                pulisce il terminale',
-    'terminal.help.exit': 'exit                 chiude il terminale',
-    'terminal.whoami': 'Molinays — Full-Stack Developer, Server Admin e Video Editor. 17 anni, appassionato di tutto ciò che è smontabile.',
-    'terminal.projects': 'MoliOptimizer (Windows) · MoliDownloader (WebApp) · MoliArchive (Privato) · Pingu (Bot Discord)',
-    'terminal.themeDefault': 'Scaricando tema default...',
-    'terminal.themeNotFound': 'Tema non trovato. Scegli: {list}',
-    'terminal.themeDownloading': 'Scaricando tema {name}...',
-    'terminal.commandNotFound': 'zsh: comando non trovato: {name} (prova "help")',
-    'terminal.downloadingTheme': 'scaricando tema',
-    'terminal.fixing': 'Ripristino integrità sistema...',
-    'terminal.fixed': 'Sistema ripristinato con successo. Nessun errore rilevato.',
-    'terminal.themes': 'Temi disponibili: blue, green, purple, red, amber, yellow, pink, cyan. Usa "sudo theme <colore>"',
-    'presence.online': 'Online',
-    'presence.idle': 'Inattivo',
-    'presence.dnd': 'Non disturbare',
-    'presence.offline': 'Offline',
-    'presence.unavailable': 'Non disponibile',
-    'presence.unreachable': 'Presenza non raggiungibile',
-    'presence.listening': 'In ascolto',
-    'presence.byArtist': 'di {artist}',
-    'presence.activityDiscord': 'Attività Discord',
-    'presence.activityOngoing': 'Attività in corso',
-    'presence.noActivity': 'Nessuna attività condivisa',
-    'presence.nothingNow': 'Niente al momento',
-    'lang.switchToEnglish': "Passa all'inglese",
-    'lang.switchToItalian': "Passa all'italiano",
-    'lang.announce': 'Lingua: italiano'
-  },
-  en: {
-    'meta.description': 'Molinays — projects, servers, hardware and video editing.',
-    'nav.label': 'Navigation',
-    'nav.projects': 'Projects',
-    'nav.journey': 'Journey',
-    'nav.beyond': 'Beyond code',
-    'nav.contact': 'Contact',
-    'nav.menu': 'Open menu',
-    'nav.close': 'Close menu',
-    'hero.label': 'Introduction',
-    'hero.eyebrow': 'Full-stack developer and editor',
-    'hero.desc': 'Somewhere between <b>code, servers and hardware</b>. 17 y/o developer and editor, I love using computers — so why not make it my thing?',
-    'hero.cta': 'Explore the projects',
-    'hero.scroll': 'SCROLL TO EXPLORE',
-    'hero.note': 'The projects are animated, you know',
-    'discord.label': 'Live Discord profile powered by Lanyard',
-    'discord.avatarAlt': 'Discord avatar',
-    'discord.connecting': 'Connecting',
-    'discord.stateConnecting': 'Connecting to Lanyard',
-    'discord.activityTitle': 'Discord presence',
-    'discord.activitySub': 'Activity and music, when shared',
-    'discord.cta': 'Reach me on Discord',
-    'discord.open': 'OPEN PROFILE ↗',
-    'tech.label': 'You can call me for',
-    'projects.label': 'Project portfolio',
-    'projects.title': 'My projects',
-    'projects.prev': 'Previous project',
-    'projects.next': 'Next project',
-    'projects.dots': 'Choose a project',
-    'projects.goTo': 'Go to project {n}',
-    'projects.hint': 'SCROLL, TAP THE ARROWS OR USE ↑ ↓',
-    'project.1.desc1': 'Editing long-form gaming videos or vertical content for YouTube, Instagram, TikTok.',
-    'project.1.desc2': 'If you need an editor, get in touch as soon as you can!',
-    'project.1.link': 'Contact me now.',
-    'project.1.cutLabel': 'TIMELINE / SEQUENCE · 24 FPS',
-    'project.1.caption': 'RENDER YOUR BEST',
-    'project.2.desc1': 'A toolbox to optimize and customize Windows: reversible tweaks with backups, privacy, services, memory cleanup, PC scanning and 120+ apps.',
-    'project.2.desc2': 'I can safely say it is the best <b>RAM cleaner</b> around.',
-    'project.2.caption': 'SMOOTHER / SYSTEM CONTROL',
-    'project.3.desc': 'WebApp targeted on video downloading, from any site, even encrypted. With compression, fast cutting and speed never seen before.',
-    'project.4.desc': 'My personal archive of modified app versions for specific needs. A private project, hosted on my own site.',
-    'project.5.desc': "The all-in-one Discord bot: need a bot for anything? Pingu is perfect.",
-    'project.5.link': 'Try it now',
-    'project.5.caption': 'POWERFUL BOT / 05',
-    'project.openRepo': 'Visit the official website',
-    'project.visitArchive': 'Visit MoliArchive',
-    'journey.label': 'Journey',
-    'journey.index': '02 / JOURNEY',
-    'journey.heading': 'From mods in %appdata%<br><span>to a small ecosystem.</span>',
-    'journey.1.title': 'Modding and problem solving',
-    'journey.1.text': 'I started with a humble microwave pretending to be a computer, and that is where I began experimenting.',
-    'journey.2.title': 'Tools of my own',
-    'journey.2.text': 'MoliOptimizer and MoliDownloader: tools born from a real need and built from scratch.',
-    'journey.3.title': 'My infrastructure',
-    'journey.3.text': 'VPS, SSH and self-hosting: services run on machines I control.',
-    'journey.4.title': 'Now',
-    'journey.4.text': 'A personal archive, video editing and the next thing to take apart.',
-    'beyond.index': '03 / BEYOND CODE',
-    'beyond.heading': 'I like understanding how things work.<br><span>Usually by taking them apart.</span>',
-    'beyond.1.text': 'I run Linux servers, work in the terminal and like knowing what runs under the hood.',
-    'beyond.2.text': 'My own services, Minecraft servers and infrastructure I control directly.',
-    'beyond.3.text': 'Repairs, components, builds and curiosity for everything made of silicon.',
-    'contact.index': '04 / CONTACT',
-    'contact.title': 'Got a project, a build or a video?',
-    'contact.desc': 'Write to me here: your message comes straight to me. Or reach out on Discord.',
-    'contact.name': 'Name',
-    'contact.message': 'Message',
-    'contact.namePlaceholder': "What's your name",
-    'contact.emailPlaceholder': 'name@domain.com',
-    'contact.messagePlaceholder': 'Tell me what you have in mind',
-    'contact.send': 'Send message',
-    'contact.mailSubject': 'Message from the site - {name}',
-    'contact.newSubject': 'New message from the site - {name}',
-    'contact.mailOpened': 'Opening your mail app with the message already written.',
-    'contact.checkFields': 'Check the highlighted fields.',
-    'contact.sent': 'Message sent.',
-    'contact.notConnected': "The form isn't connected yet: the sending key is missing. Message me on Discord or GitHub.",
-    'contact.sending': 'Sending...',
-    'contact.sentReply': "Message sent. I'll reply as soon as I can.",
-    'contact.tooMany': 'Too many messages in a short time: try again in a minute.',
-    'contact.badData': 'Check the details you entered and try again.',
-    'contact.failed': 'Sending failed, please try again soon.',
-    'contact.network': 'Network unreachable: try again or message me on Discord.',
-    'footer.copy': '© 2026 Molinays. All rights reserved.',
-    'footer.terminal': '[ open terminal ]',
-    'footer.top': 'BACK TO TOP ↑',
-    'terminal.label': 'Interactive Arch terminal',
-    'terminal.close': 'Close terminal',
-    'terminal.input': 'Terminal command',
-    'terminal.intro2': 'Type "help" to list the commands.',
-    'terminal.help.title': 'Available commands:',
-    'terminal.help.help': 'help                 show the commands',
-    'terminal.help.whoami': 'whoami               introduce the profile',
-    'terminal.help.projects': 'projects             list the projects',
-    'terminal.help.themes': 'themes               list available themes',
-    'terminal.help.theme': 'sudo theme <color>   blue, green, purple, red, amber, yellow, pink, cyan, reset',
-    'terminal.help.fix': 'fix                  repair system from glitches',
-    'terminal.help.glitch': 'glitch               cause a system error',
-    'terminal.help.clear': 'clear                clear the terminal',
-    'terminal.help.exit': 'exit                 close the terminal',
-    'terminal.whoami': 'Molinays — Full-Stack Developer, Server Admin and Video Editor. 17 y/o, passionate about everything that can be taken apart.',
-    'terminal.projects': 'MoliOptimizer (Windows) · MoliDownloader (WebApp) · MoliArchive (Private) · Pingu (Discord Bot)',
-    'terminal.themeDefault': 'Downloading default theme...',
-    'terminal.themeNotFound': 'Theme not found. Choose: {list}',
-    'terminal.themeDownloading': 'Downloading {name} theme...',
-    'terminal.commandNotFound': 'zsh: command not found: {name} (try "help")',
-    'terminal.downloadingTheme': 'downloading theme',
-    'terminal.fixing': 'Restoring system integrity...',
-    'terminal.fixed': 'System successfully restored. No errors detected.',
-    'terminal.themes': 'Available themes: blue, green, purple, red, amber, yellow, pink, cyan. Use "sudo theme <color>"',
-    'presence.online': 'Online',
-    'presence.idle': 'Idle',
-    'presence.dnd': 'Do not disturb',
-    'presence.offline': 'Offline',
-    'presence.unavailable': 'Unavailable',
-    'presence.unreachable': 'Presence unreachable',
-    'presence.listening': 'Listening to',
-    'presence.byArtist': 'by {artist}',
-    'presence.activityDiscord': 'Discord activity',
-    'presence.activityOngoing': 'Activity in progress',
-    'presence.noActivity': 'No shared activity',
-    'presence.nothingNow': 'Nothing right now',
-    'lang.switchToEnglish': 'Switch to English',
-    'lang.switchToItalian': 'Switch to Italian',
-    'lang.announce': 'Language: English'
-  }
-};
+const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const canHover = window.matchMedia('(hover: hover)');
 
 const LANGUAGE_STORAGE_KEY = 'molinays-language';
 const languageListeners = [];
@@ -288,6 +34,7 @@ function applyTranslations() {
   document.documentElement.lang = currentLanguage;
   document.querySelectorAll('[data-i18n]').forEach((element) => { element.textContent = t(element.dataset.i18n); });
   document.querySelectorAll('[data-i18n-html]').forEach((element) => { element.innerHTML = t(element.dataset.i18nHtml); });
+  document.querySelectorAll('[data-i18n-title]').forEach((element) => { element.setAttribute('title', t(element.dataset.i18nTitle)); });
   document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => { element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel)); });
   document.querySelectorAll('[data-i18n-placeholder]').forEach((element) => { element.setAttribute('placeholder', t(element.dataset.i18nPlaceholder)); });
   document.querySelectorAll('[data-i18n-alt]').forEach((element) => { element.setAttribute('alt', t(element.dataset.i18nAlt)); });
@@ -324,6 +71,11 @@ function setupLanguage() {
   toggle.addEventListener('click', () => {
     if (swapping) return;
     const next = currentLanguage === 'it' ? 'en' : 'it';
+    if (reducedMotion.matches) {
+      setLanguage(next);
+      announceLanguage();
+      return;
+    }
     swapping = true;
     toggle.disabled = true;
     toggle.classList.add('is-switching');
@@ -350,6 +102,7 @@ function playBootSequence({ duration = 780, coverAt = 300, onCover } = {}) {
   }
   const fill = byId('boot-fill');
   const readout = byId('boot-value');
+  document.documentElement.classList.remove('skip-boot');
   boot.style.animation = 'none';
   boot.style.transition = 'none';
   boot.classList.remove('is-done');
@@ -391,6 +144,7 @@ let presenceFailed = false;
 
 function markPresenceUnavailable() {
   presenceFailed = true;
+  if (!byId('presence-text')) return;
   byId('presence-text').textContent = t('presence.unavailable');
   byId('discord-state').textContent = t('presence.unreachable');
   
@@ -451,7 +205,7 @@ function setActivityIcon(iconEl, sources, fallback) {
 }
 
 function renderPresence(presence) {
-  if (!presence?.discord_user) return;
+  if (!presence?.discord_user || !byId('discord-name')) return;
   lastPresence = presence;
   presenceFailed = false;
   const user = presence.discord_user;
@@ -570,7 +324,7 @@ function setupAmbient() {
   }
   readAmbientColors();
   if ('MutationObserver' in window) {
-    new MutationObserver(readAmbientColors).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+    new MutationObserver(() => { readAmbientColors(); if (reducedMotion.matches) start(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
   }
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 1.25);
@@ -602,7 +356,7 @@ function setupAmbient() {
         ctx.strokeStyle=`rgba(${lineRgb.r},${lineRgb.g},${lineRgb.b},${(1-d/135)*.23})`;ctx.lineWidth=.8;ctx.stroke();
       }
     }
-    frameId = requestAnimationFrame(draw);
+    frameId = reducedMotion.matches ? 0 : requestAnimationFrame(draw);
   }
   function start() {
     if (!frameId) {
@@ -616,190 +370,12 @@ function setupAmbient() {
       frameId = 0;
     }
   }
-  addEventListener('resize', resize, {passive:true});
+  addEventListener('resize', () => { resize(); if (reducedMotion.matches) start(); }, {passive:true});
+  reducedMotion.addEventListener?.('change', start);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) stop(); else start();
   });
   resize(); start();
-}
-
-function setupRoad() {
-  const road = document.querySelector('.road');
-  if (!road) return;
-  const stage = road.querySelector('.road-stage');
-  const cards = [...road.querySelectorAll('.road-card')];
-  const counter = byId('road-count');
-  const controls = document.querySelector('.road-controls');
-  const dotsWrap = byId('road-dots');
-  const prevButton = byId('road-prev');
-  const nextButton = byId('road-next');
-  const total = cards.length;
-  byId('road-total').textContent = String(total).padStart(2, '0');
-
-  const jumpers = cards.map((card, i) => {
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'road-jump';
-    button.textContent = String(i + 1).padStart(2, '0');
-    button.addEventListener('click', () => scrollToIndex(i));
-    dotsWrap.append(button);
-    return button;
-  });
-  const labelJumps = () => jumpers.forEach((button, i) => button.setAttribute('aria-label', t('projects.goTo', { n: String(i + 1).padStart(2, '0') })));
-  labelJumps();
-  onLanguageChange(labelJumps);
-
-  const states = cards.map(() => null);
-  const cardStates = cards.map(() => ({ y: '', scale: '', opacity: '', order: '', pointer: '' }));
-  const easeOutCubic = (value) => 1 - Math.pow(1 - value, 3);
-  let index = 0;
-  let position = 0;
-  let target = 0;
-  let tweenId = 0;
-  let stageHeight = innerHeight;
-  let heights = [];
-  let cardStep = 30;
-  let scrollStep = 0;
-  let lastCounter = '';
-  let lastActive = -1;
-
-  function measure() {
-    stageHeight = stage.offsetHeight || innerHeight;
-    heights = cards.map((card) => card.offsetHeight || 440);
-    cardStep = Math.max(22, Math.min(46, stageHeight * .048));
-    scrollStep = Math.max(380, Math.min(Math.round(innerHeight * .85), 760));
-    road.style.height = `${Math.round(stageHeight + scrollStep * (total - 1))}px`;
-  }
-
-  function render(force) {
-    const focusY = stageHeight * .58;
-    const baseHeight = Math.max(...heights, 440);
-    const active = Math.max(0, Math.min(total - 1, Math.round(position)));
-    for (let i = 0; i < total; i++) {
-      const card = cards[i];
-      const state = cardStates[i];
-      const offset = i - position;
-      const ahead = Math.max(0, offset);
-      const behind = Math.max(0, -offset);
-      const height = heights[i] || baseHeight;
-      const scale = offset >= 0 ? Math.max(.5, Math.pow(.9, ahead)) : 1 - Math.min(1.2, behind) * .06;
-      const shift = offset >= 0 ? -ahead * cardStep : Math.min(1.2, behind) * 110;
-      const distance = Math.abs(offset);
-      const opacity = offset >= 0
-        ? Math.max(.3, Math.pow(.82, Math.max(0, ahead - .45)))
-        : Math.max(0, 1 - Math.pow(behind, 2) * 1.6);
-      const center = focusY + shift;
-      const reachable = i === active;
-      const y = `${(center - height / 2).toFixed(1)}px`;
-      const scaleStr = scale.toFixed(3);
-      const opacityStr = opacity.toFixed(3);
-      const orderStr = String(Math.max(1, 120 - Math.round(distance * 12)));
-      const pointer = reachable ? 'auto' : 'none';
-      if (force || state.y !== y) { state.y = y; card.style.setProperty('--card-y', y); }
-      if (force || state.scale !== scaleStr) { state.scale = scaleStr; card.style.setProperty('--card-scale', scaleStr); }
-      if (force || state.opacity !== opacityStr) { state.opacity = opacityStr; card.style.setProperty('--card-opacity', opacityStr); }
-      if (force || state.order !== orderStr) { state.order = orderStr; card.style.setProperty('--card-order', orderStr); }
-      if (force || state.pointer !== pointer) { state.pointer = pointer; card.style.setProperty('--card-pointer', pointer); }
-      if (states[i] !== reachable) {
-        states[i] = reachable;
-        card.inert = !reachable;
-        card.setAttribute('aria-hidden', String(!reachable));
-      }
-    }
-    const countText = String(active + 1).padStart(2, '0');
-    if (countText !== lastCounter) {
-      lastCounter = countText;
-      counter.textContent = countText;
-    }
-    if (active !== lastActive) {
-      lastActive = active;
-      jumpers.forEach((button, i) => {
-        button.classList.toggle('is-active', i === active);
-        button.setAttribute('aria-current', i === active ? 'true' : 'false');
-      });
-      prevButton.disabled = active === 0;
-      nextButton.disabled = active === total - 1;
-    }
-    controls.classList.remove('is-busy');
-    index = active;
-  }
-
-  function tweenTo(next) {
-    if (tweenId) {
-      cancelAnimationFrame(tweenId);
-      tweenId = 0;
-    }
-    const from = position;
-    const duration = Math.max(320, Math.min(550, 300 + Math.abs(next - from) * 150));
-    const started = performance.now();
-    const frame = (now) => {
-      const progress = Math.min(1, (now - started) / duration);
-      position = from + (next - from) * easeOutCubic(progress);
-      render(false);
-      if (progress < 1) {
-        tweenId = requestAnimationFrame(frame);
-        return;
-      }
-      position = next;
-      tweenId = 0;
-      render(true);
-    };
-    tweenId = requestAnimationFrame(frame);
-  }
-
-  function update(force) {
-    if (document.body.classList.contains('is-glitched')) return;
-    const rect = road.getBoundingClientRect();
-    const scrollable = Math.max(1, road.offsetHeight - stageHeight);
-    const raw = Math.max(0, Math.min(1, -rect.top / scrollable)) * (total - 1);
-    const desired = Math.max(0, Math.min(total - 1, Math.round(raw)));
-    if (force) {
-      if (tweenId) {
-        cancelAnimationFrame(tweenId);
-        tweenId = 0;
-      }
-      target = desired;
-      position = desired;
-      render(true);
-      return;
-    }
-    if (desired !== target && Math.abs(raw - position) >= .58) {
-      target = desired;
-      tweenTo(target);
-    }
-  }
-
-  function scrollToIndex(next) {
-    if (document.body.classList.contains('is-glitched')) return;
-    const clamped = Math.max(0, Math.min(total - 1, next));
-    const ratio = total > 1 ? clamped / (total - 1) : 0;
-    const scrollable = Math.max(1, road.offsetHeight - stageHeight);
-    const top = road.getBoundingClientRect().top + scrollY + ratio * scrollable;
-    window.dispatchEvent(new CustomEvent('custom-scroll-to', { detail: { top } }));
-  }
-
-  prevButton.addEventListener('click', () => scrollToIndex(index - 1));
-  nextButton.addEventListener('click', () => scrollToIndex(index + 1));
-
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      ticking = false;
-      update(false);
-    });
-  }, { passive: true });
-  addEventListener('resize', () => { measure(); update(true); }, { passive: true });
-  if ('ResizeObserver' in window) {
-    const observer = new ResizeObserver(() => { measure(); update(true); });
-    observer.observe(stage);
-    cards.forEach((card) => observer.observe(card));
-  }
-  if (document.fonts?.ready) document.fonts.ready.then(() => { measure(); update(true); });
-  addEventListener('load', () => { measure(); update(true); }, { once: true });
-  measure();
-  update(true);
 }
 
 function setupParticleIcons() {
@@ -817,7 +393,10 @@ function setupParticleIcons() {
   }
   readParticleColor();
   if ('MutationObserver' in window) {
-    new MutationObserver(readParticleColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
+    new MutationObserver(() => {
+      readParticleColor();
+      if (reducedMotion.matches) dispatchEvent(new Event('molinays:repaint'));
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'style'] });
   }
 
   function rasterIcon(path, size) {
@@ -873,11 +452,11 @@ function setupParticleIcons() {
 
     function buildTargets() {
       if (!width || !height) return [];
-      const size = Math.round(Math.min(width * .58, height * .52));
+      const size = Math.round(Math.min(width * .58, height * .46));
       if (size < 40) return [];
       const grid = rasterIcon(path, size);
       const originX = (width - size) / 2;
-      const originY = height * .42 - size / 2;
+      const originY = height * .36 - size / 2;
       return grid.map((point) => ({ x: originX + point.x, y: originY + point.y }));
     }
 
@@ -890,7 +469,8 @@ function setupParticleIcons() {
       const stride = particles.length / formingCount;
       for (let i = 0; i < formingCount; i++) free.push(particles[Math.floor(i * stride)]);
       for (let i = 0; i < formingCount; i++) {
-        const target = targets[Math.floor(i * targets.length / formingCount)];
+        // passo aureo: punti distribuiti su tutto il disegno, senza righe di aliasing
+        const target = targets[Math.floor((i * 0.6180339887 % 1) * targets.length)];
         let bestIndex = -1;
         let bestDistance = Infinity;
         for (let k = 0; k < free.length; k++) {
@@ -945,16 +525,36 @@ function setupParticleIcons() {
         };
       });
       if (hovered) assignTargets();
-      paint(performance.now());
+      if (reducedMotion.matches) paintStill();
+      else paint(performance.now());
     }
 
-    card.addEventListener('pointerenter', () => {
+    // movimento ridotto: l'icona è già composta e resta ferma
+    function paintStill() {
+      if (!width || !height) return;
+      if (!targets.length) targets = buildTargets();
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = particleColor;
+      ctx.globalAlpha = .9;
+      for (let i = 0; i < 220 && targets.length; i++) {
+        const point = targets[Math.floor((i * 0.6180339887 % 1) * targets.length)];
+        ctx.beginPath();
+        ctx.arc(point.x, point.y, 1.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    function form() {
       hovered = true;
       if (!targets.length) targets = buildTargets();
       assignTargets();
-    });
+    }
+
+    card.addEventListener('pointerenter', form);
 
     card.addEventListener('pointerleave', () => {
+      if (!canHover.matches) return;
       hovered = false;
       particles.forEach((particle) => { particle.target = null; particle.settled = false; particle.startAt = 0; });
     });
@@ -1037,51 +637,54 @@ function setupParticleIcons() {
       }
     }
 
+    let loopId = 0;
     function draw(time) {
       paint(time);
-      requestAnimationFrame(draw);
+      loopId = requestAnimationFrame(draw);
+    }
+    function run() {
+      const wanted = visible && !document.hidden && !reducedMotion.matches;
+      if (wanted && !loopId) {
+        lastFrame = 0;
+        loopId = requestAnimationFrame(draw);
+      } else if (!wanted && loopId) {
+        cancelAnimationFrame(loopId);
+        loopId = 0;
+      }
+      if (reducedMotion.matches) paintStill();
     }
 
     if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
     else addEventListener('resize', resize, { passive: true });
     if ('IntersectionObserver' in window) {
+      visible = false;
       new IntersectionObserver((entries) => {
-        entries.forEach((entry) => { visible = entry.isIntersecting; });
-      }, { threshold: 0 }).observe(card);
+        entries.forEach((entry) => {
+          visible = entry.isIntersecting;
+          // sul touch non c'è hover: l'icona si compone quando la scheda è in vista
+          if (!canHover.matches && visible && !hovered) form();
+        });
+        run();
+      }, { threshold: .25 }).observe(card);
     }
     canvas.addEventListener('contextlost', (event) => event.preventDefault());
-    canvas.addEventListener('contextrestored', () => { resize(); paint(performance.now()); });
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) paint(performance.now()); });
+    canvas.addEventListener('contextrestored', () => { width = 0; resize(); });
+    document.addEventListener('visibilitychange', run);
+    addEventListener('molinays:repaint', paintStill);
+    reducedMotion.addEventListener?.('change', run);
 
     resize();
-    requestAnimationFrame(draw);
+    run();
   });
-}
-
-function setupReveal() {
-  const items=[...document.querySelectorAll('.reveal,.life-card')];
-  if ('IntersectionObserver' in window) {
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.12,rootMargin:'0px 0px 4% 0px'});
-    items.forEach(item=>observer.observe(item));
-  } else items.forEach(item=>item.classList.add('is-visible'));
-  function ensureVisible(){
-    items.forEach(item=>{
-      if(item.classList.contains('is-visible'))return;
-      const rect=item.getBoundingClientRect();
-      if(rect.top<innerHeight&&rect.bottom>0)item.classList.add('is-visible');
-    });
-  }
-  setTimeout(ensureVisible,600);
-  setTimeout(ensureVisible,1600);
-  addEventListener('scroll',ensureVisible,{passive:true});
-  addEventListener('resize',ensureVisible,{passive:true});
 }
 
 function setupTerminal() {
   const dialog=byId('terminal'),form=byId('terminal-form'),input=byId('terminal-input'),output=byId('terminal-output');
   if(!dialog)return;
   const colors={blue:['#2784ff','#65c7ff','rgba(39,132,255,.3)'],green:['#20bd70','#83f3a5','rgba(32,189,112,.3)'],purple:['#925cff','#d0aaff','rgba(146,92,255,.3)'],red:['#e64b59','#ff9b9b','rgba(230,75,89,.3)'],amber:['#d6921e','#ffd36f','rgba(214,146,30,.3)'],yellow:['#e6c31d','#ffe680','rgba(230,195,29,.3)'],pink:['#df4ca7','#ff9de2','rgba(223,76,167,.3)'],cyan:['#00a6b7','#77f0f4','rgba(0,166,183,.3)']};
-  const initialTheme=[getComputedStyle(document.documentElement).getPropertyValue('--blue').trim(),getComputedStyle(document.documentElement).getPropertyValue('--blue2').trim(),getComputedStyle(document.documentElement).getPropertyValue('--glow').trim()];
+  const initialTheme=['#2784ff','#65c7ff','rgba(39,132,255,.3)'];
+  const THEME_KEY='molinays-theme';
+  const rememberTheme=(name)=>{try{name?sessionStorage.setItem(THEME_KEY,name):sessionStorage.removeItem(THEME_KEY);}catch{}};
   function setThemeAccents(theme){const rgb=theme[0].match(/[\da-f]{2}/gi).map(value=>parseInt(value,16));document.documentElement.style.setProperty('--blue-soft',`rgba(${rgb.join(',')},.14)`);document.documentElement.style.setProperty('--blue-mid',`rgba(${rgb.join(',')},.3)`);document.documentElement.style.setProperty('--blue-strong',`rgba(${rgb.join(',')},.5)`);document.documentElement.style.setProperty('--blue-faint',`rgba(${rgb.join(',')},.07)`);}
   function applySurfaces(accent){
     const root=document.documentElement.style;
@@ -1094,6 +697,7 @@ function setupTerminal() {
   }
   function applyTheme(theme,reset){
     const root=document.documentElement.style;
+    rememberTheme(reset?'':theme);
     if(reset){
       document.documentElement.removeAttribute('data-theme');
       root.setProperty('--blue',initialTheme[0]);
@@ -1111,6 +715,7 @@ function setupTerminal() {
     applySurfaces(colors[theme][0]);
   }
   function runThemeWave(bright,strong,apply){
+    if(reducedMotion.matches){apply();return;}
     const wave=document.createElement('div');
     wave.className='theme-wave';
     wave.style.setProperty('--wave-a',bright);
@@ -1120,6 +725,7 @@ function setupTerminal() {
     setTimeout(()=>wave.remove(),1450);
   }
   function runThemeDownload(label,done){
+    if(reducedMotion.matches){done();return;}
     const popup=document.createElement('div');
     popup.className='theme-download';
     popup.innerHTML=`<div class="theme-download-head"><i></i><span>${t('terminal.downloadingTheme')} <b></b></span><em>0%</em></div><div class="theme-download-bar"><i></i></div><div class="theme-download-meta">theme-pack / <b></b> · 1.2 kb</div>`;
@@ -1203,9 +809,8 @@ function setupTerminal() {
       alertBox.classList.add('is-visible');
     }
 
-    const themes = ['red', 'green', 'purple', 'amber'];
     let themeIndex = 0;
-    const themeInt = setInterval(() => {
+    const themeInt = reducedMotion.matches ? 0 : setInterval(() => {
       if (!document.body.classList.contains('is-glitched')) {
         clearInterval(themeInt);
         return;
@@ -1261,7 +866,21 @@ function setupTerminal() {
     const logContainer = byId('restore-log');
     const progressBar = byId('restore-progress-bar');
     
-    const logs = [
+    const logs = currentLanguage === 'en' ? [
+      "Starting recovery protocol...",
+      "Checking memory integrity... [FAILED]",
+      "Found 14 corrupted sectors.",
+      "Restoring system modules...",
+      "-> kernel_panic.sys [OK]",
+      "-> glitch_daemon.exe [OK]",
+      "-> timeline_render.dll [OK]",
+      "-> discord_overlay.dll [OK]",
+      "-> particle_engine.dll [OK]",
+      "Rebuilding textures...",
+      "Restarting background processes...",
+      "Data sync complete.",
+      "RECOVERY COMPLETED SUCCESSFULLY."
+    ] : [
       "Inizializzazione protocollo di ripristino...",
       "Analisi dell'integrità della memoria... [FAILED]",
       "Trovati 14 settori corrotti.",
@@ -1367,7 +986,11 @@ function setupTerminal() {
     } else print(t('terminal.commandNotFound',{name:args[0]}),'error');
   }
   
-  byId('terminal-launch').addEventListener('click',openTerminal);
+  let savedTheme='';
+  try{savedTheme=sessionStorage.getItem(THEME_KEY)||'';}catch{}
+  if(colors[savedTheme]) applyTheme(savedTheme);
+
+  byId('terminal-launch')?.addEventListener('click',openTerminal);
   byId('terminal-close').addEventListener('click',closeTerminal);
   dialog.addEventListener('click',event=>{if(event.target===dialog)closeTerminal();});
   dialog.addEventListener('cancel',event=>{event.preventDefault();closeTerminal();});
@@ -1439,13 +1062,16 @@ function setupSmoothScroll() {
 
   document.addEventListener('click', (event) => {
     const link = event.target.closest('a[href^="#"]');
-    if (!link) return;
+    if (!link || link.classList.contains('skip-link') || reducedMotion.matches) return;
     const hash = link.getAttribute('href');
     if (!hash || hash.length < 2) return;
     const target = document.querySelector(hash);
     if (!target) return;
     event.preventDefault();
     history.replaceState(null, '', hash);
+    // il focus segue lo scorrimento, per chi naviga da tastiera
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
     
     const contact = document.querySelector('#contatti');
     
@@ -1475,10 +1101,10 @@ function setupSmoothScroll() {
 }
 
 function setupButtonRipples() {
-  const selector = '.button, .project-link, .road-nav, .road-jump, .contact-links a, .contact-send, .footer button, .glitch-action-btn';
+  const selector = '.button, .contact-links a, .footer button, .glitch-action-btn';
   document.addEventListener('pointerdown', (event) => {
     const element = event.target.closest(selector);
-    if (!element) return;
+    if (!element || reducedMotion.matches) return;
     const rect = element.getBoundingClientRect();
     const size = Math.max(54, rect.height * 2.5);
     const layer = document.createElement('span');
@@ -1499,6 +1125,10 @@ function setupTimeline() {
   const timeline = byId('timeline');
   if (!timeline) return;
   const items = [...timeline.querySelectorAll('.timeline-item')];
+  if (reducedMotion.matches) {
+    items.forEach((item) => item.classList.add('is-on'));
+    return;
+  }
   let target = 0;
   let shown = 0;
   let frameId = 0;
@@ -1536,18 +1166,18 @@ function setupTimeline() {
 }
 
 function setupBoot() {
-  const boot=byId('boot');
-  if(!boot)return;
-  const fill=byId('boot-fill'),value=byId('boot-value');
-  const duration=1150;
-  const started=performance.now();
+  const boot = byId('boot');
+  if (!boot || document.documentElement.classList.contains('skip-boot')) return;
+  const fill = byId('boot-fill'), value = byId('boot-value');
+  const duration = 850;
+  const started = performance.now();
+  try { sessionStorage.setItem('molinays-booted', '1'); } catch {}
   function tick(now) {
-    const progress=Math.min(1,(now-started)/duration);
-    fill.style.transform=`scaleX(${progress})`;
-    value.textContent=`${String(Math.round(progress*100)).padStart(3,'0')}%`;
-    if(progress<1){requestAnimationFrame(tick);return;}
+    const progress = Math.min(1, (now - started) / duration);
+    fill.style.transform = `scaleX(${progress})`;
+    value.textContent = `${String(Math.round(progress * 100)).padStart(3, '0')}%`;
+    if (progress < 1) { requestAnimationFrame(tick); return; }
     boot.classList.add('is-done');
-    document.body.classList.add('is-ready');
   }
   requestAnimationFrame(tick);
 }
@@ -1664,14 +1294,14 @@ const TYPED_PHRASES = {
     'backend developer.',
     'frontend developer.',
     'video editor.',
-    'techician.',
+    'technician.',
     'hardware expert.'
   ],
   en: [
     'backend developer.',
     'frontend developer.',
     'video editor.',
-    'techician.',
+    'technician.',
     'hardware expert.'
   ]
 };
@@ -1712,6 +1342,10 @@ function setupTyping() {
     phraseIndex = 0;
     charIndex = 0;
     deleting = false;
+    if (reducedMotion.matches) {
+      el.textContent = (TYPED_PHRASES[currentLanguage] || TYPED_PHRASES.it)[0];
+      return;
+    }
     el.textContent = '';
     step();
   }
@@ -1753,17 +1387,71 @@ function setupMobileNav() {
   setOpen(false);
 }
 
+// pagine progetto: lo screenshot si apre a tutta finestra (senza JS resta un link all'immagine)
+function setupLightbox() {
+  const dialog = byId('lightbox');
+  if (!dialog || !dialog.showModal) return;
+  const image = dialog.querySelector('img');
+  document.querySelectorAll('a[data-zoom]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      image.src = link.href;
+      image.alt = link.querySelector('img')?.alt || '';
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click', () => dialog.close());
+}
+
+// versione e peso presi dall'ultima release pubblica; se GitHub non risponde resta il testo nella pagina
+async function setupReleases() {
+  const boxes = [...document.querySelectorAll('[data-release]')];
+  const repos = [...new Set(boxes.map((box) => box.dataset.release))];
+  await Promise.all(repos.map(async (repo) => {
+    const key = `molinays-release:${repo}`;
+    let release = null;
+    try { release = JSON.parse(sessionStorage.getItem(key)); } catch {}
+    if (!release) {
+      try {
+        const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+        if (!response.ok) return;
+        const data = await response.json();
+        release = { tag: data.tag_name, assets: (data.assets || []).map((asset) => ({ name: asset.name, size: asset.size })) };
+        sessionStorage.setItem(key, JSON.stringify(release));
+      } catch { return; }
+    }
+    if (!release?.tag) return;
+    boxes.filter((box) => box.dataset.release === repo).forEach((box) => {
+      box.querySelectorAll('[data-release-version]').forEach((el) => { el.textContent = release.tag.replace(/^v/, ''); });
+      box.querySelectorAll('[data-asset]').forEach((el) => {
+        const pattern = new RegExp(el.dataset.asset);
+        const asset = release.assets.find((item) => pattern.test(item.name));
+        if (!asset) return;
+        const mb = asset.size / 1048576;
+        el.textContent = mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(asset.size / 1024)} KB`;
+      });
+    });
+  }));
+}
+
 setupLanguage();
 setupMobileNav();
 setupTyping();
-loadPresence();
-connectPresenceSocket();
+if (byId('discord-name')) {
+  loadPresence();
+  connectPresenceSocket();
+}
 setupAmbient();
 setupBoot();
 setupTimeline();
 setupParticleIcons();
-setupReveal();
 setupTerminal();
 setupContactForm();
 setupSmoothScroll();
 setupButtonRipples();
+setupLightbox();
+setupReleases();
+
+// 404: mostra l'indirizzo che non esiste, come farebbe la shell
+if (byId('missing-path')) byId('missing-path').textContent = `zsh: no such file or directory: ${location.pathname}`;

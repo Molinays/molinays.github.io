@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title data-i18n="e404.title">Pagina non trovata — Molinays</title>
+  <meta name="description" data-i18n-content="e404.text" content="Questa pagina non esiste, o l’ho smontata. Torna alla home o scegli un progetto.">
+  <meta name="robots" content="noindex">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Pagina non trovata — Molinays">
+  <meta property="og:description" content="Questa pagina non esiste, o l’ho smontata. Torna alla home o scegli un progetto.">
+  <meta property="og:url" content="https://molinays.github.io/404.html">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/home.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css?v=70">
+  <noscript><style>.boot { display: none }</style></noscript>
+
+  <script src="/assets/i18n.js?v=70" defer></script>
+  <script src="/assets/app.js?v=70" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="wrap topbar">
+    <a class="brand" href="/">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="/#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="/#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="/#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="/#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigazione" data-i18n-aria-label="nav.label" hidden>
+      <a href="/#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="/#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="/#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="/#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <div class="wrap not-found" id="contenuto">
+      <h1>404</h1>
+      <p data-i18n="e404.text">Questa pagina non esiste, o l’ho smontata. Torna alla home o scegli un progetto.</p>
+      <p class="path" id="missing-path"></p>
+      <div class="actions"><a class="button" href="/"><span data-i18n="e404.home">Torna alla home</span></a></div>
+    </div>
+    <div class="wrap"><div class="others"><a href="/progetti/molioptimizer.html"><img src="/assets/img/icon-molioptimizer.webp" width="38" height="38" alt=""><span>MoliOptimizer</span></a><a href="/progetti/molidownloader.html"><img src="/assets/img/icon-molidownloader.webp" width="38" height="38" alt=""><span>MoliDownloader</span></a><a href="/progetti/molicompressor.html"><img src="/assets/img/icon-molicompressor.webp" width="38" height="38" alt=""><span>MoliCompressor</span></a><a href="/progetti/moliviewer.html"><span class="mark" aria-hidden="true">MV</span><span>MoliViewer</span></a></div></div>
+  </main>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
+    <div class="glitch-alert-header">
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
+    </div>
+    <div class="glitch-alert-body">
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
+    </div>
+  </div>
+</body>
+</html>

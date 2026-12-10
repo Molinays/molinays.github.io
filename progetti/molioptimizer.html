@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title data-i18n="mo.title">MoliOptimizer — toolbox per ottimizzare Windows</title>
+  <meta name="description" data-i18n-content="mo.meta" content="MoliOptimizer ottimizza e personalizza Windows: scansione del PC, tweak reversibili con backup, privacy, servizi, pulizia RAM e App Store. Download gratuito.">
+  <link rel="canonical" href="https://molinays.github.io/progetti/molioptimizer.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="MoliOptimizer — toolbox per ottimizzare Windows">
+  <meta property="og:description" content="MoliOptimizer ottimizza e personalizza Windows: scansione del PC, tweak reversibili con backup, privacy, servizi, pulizia RAM e App Store. Download gratuito.">
+  <meta property="og:url" content="https://molinays.github.io/progetti/molioptimizer.html">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molioptimizer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=70">
+  <noscript><style>.boot { display: none }</style></noscript>
+
+  <script src="../assets/i18n.js?v=70" defer></script>
+  <script src="../assets/app.js?v=70" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MoliOptimizer", "operatingSystem": "Windows 7, Windows 8.1, Windows 10, Windows 11", "applicationCategory": "UtilitiesApplication", "url": "https://molinays.github.io/progetti/molioptimizer.html", "downloadUrl": "https://github.com/Molinays/MoliOptimizer/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Molinays", "url": "https://molinays.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigazione" data-i18n-aria-label="nav.label" hidden>
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <nav class="wrap breadcrumb" data-i18n-aria-label="page.breadcrumb" aria-label="Percorso della pagina">
+      <a href="../index.html">~</a> / <a href="../index.html#progetti">progetti</a> / <span aria-current="page">molioptimizer</span>
+    </nav>
+
+    <div class="wrap page-head" id="contenuto" data-release="Molinays/MoliOptimizer">
+      <div>
+        <h1>MoliOptimizer<span>.</span></h1>
+        <p class="lead" data-i18n="mo.lead">Una toolbox per ottimizzare e personalizzare Windows. Scansiona il PC, applichi solo quello che scegli, fai il backup e se serve ripristini.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span> <span aria-hidden="true">↓</span></a>
+<a class="button ghost" href="https://github.com/Molinays/MoliOptimizer" target="_blank" rel="noopener"><span data-i18n="page.repo">Repository GitHub</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="facts"><div><dt data-i18n="page.version">Versione</dt><dd><span data-release-version>5.2.1</span></dd></div><div><dt data-i18n="page.platform">Piattaforma</dt><dd>Windows 7, 8.1, 10, 11</dd></div><div><dt data-i18n="page.license">Licenza</dt><dd><span data-i18n="page.proprietary">Proprietaria, gratuita</span></dd></div></dl>
+    </div>
+
+    <div class="wrap">
+      <figure class="hero-shot" style="margin:0"><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molioptimizer-piano.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="../assets/img/molioptimizer-piano.webp" srcset="../assets/img/molioptimizer-piano-720.webp 720w, ../assets/img/molioptimizer-piano.webp 1240w" sizes="(max-width: 1300px) 92vw, 1240px" width="1240" height="800" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC, con punteggio, RAM libera e cache recuperabile" data-i18n-alt="alt.optimizer.plan" decoding="async" fetchpriority="high"></a></figure>
+    </div>
+
+    <section class="wrap page-section" aria-labelledby="h-features">
+      <h2 id="h-features" data-i18n="page.features">Cosa fa</h2>
+      <dl class="features">
+        <div><dt data-i18n="mo.f1.t">Piano su misura</dt><dd data-i18n="mo.f1.d">La scansione iniziale è in sola lettura: legge hardware, dischi, app, servizi e cache e propone un piano.</dd></div>
+        <div><dt data-i18n="mo.f2.t">Niente senza conferma</dt><dd data-i18n="mo.f2.d">Debloat, privacy, prestazioni, servizi, avvio e pulizia. Ogni voce dice cosa fa e il risultato viene verificato.</dd></div>
+        <div><dt data-i18n="mo.f3.t">Backup e ripristino</dt><dd data-i18n="mo.f3.d">Torni allo stato salvato o ai valori di Windows; quando possibile crea anche un punto di ripristino. Le app rimosse col Debloat non tornano da sole.</dd></div>
+        <div><dt data-i18n="mo.f4.t">Pulizia della RAM</dt><dd data-i18n="mo.f4.d">Profilo Gaming, che non rallenta il PC dopo, oppure Deep clean. Si può ripetere a intervalli.</dd></div>
+        <div><dt data-i18n="mo.f5.t">App Store da 280 app</dt><dd data-i18n="mo.f5.d">Selezioni i programmi e li installa winget dalle fonti ufficiali.</dd></div>
+        <div><dt data-i18n="mo.f6.t">ISO e Playbook</dt><dd data-i18n="mo.f6.d">Link ai download ufficiali di Windows, Linux e strumenti di recupero, più una raccolta di guide della community.</dd></div>
+        <div><dt data-i18n="mo.f7.t">Script e attivazione</dt><dd data-i18n="mo.f7.d">Anteprima prima di eseguire uno script PowerShell; stato della licenza letto con gli strumenti di Microsoft.</dd></div>
+        <div><dt data-i18n="mo.f8.t">Due edizioni</dt><dd data-i18n="mo.f8.d">Interfaccia web per PC moderni, edizione Fast classica in italiano o inglese per quelli vecchi.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-screens">
+      <h2 id="h-screens" data-i18n="page.screens">Schermate</h2>
+      <div class="gallery">
+        <figure><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molioptimizer-pericolosa.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="../assets/img/molioptimizer-pericolosa.webp" srcset="../assets/img/molioptimizer-pericolosa-720.webp 720w, ../assets/img/molioptimizer-pericolosa.webp 1240w" sizes="(max-width: 640px) 92vw, 600px" width="1240" height="800" alt="MoliOptimizer: la sezione Dangerous con i profili di Windows Update" data-i18n-alt="alt.optimizer.danger" decoding="async" loading="lazy"></a><figcaption data-i18n="mo.s2">La zona pericolosa, con i profili di Windows Update</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap page-section" id="download" aria-labelledby="h-download" data-release="Molinays/MoliOptimizer">
+      <h2 id="h-download" data-i18n="page.download">Download</h2>
+      <ul class="downloads">
+        <li>
+          <div><strong data-i18n="mo.d.web">Edizione web (consigliata)</strong><small data-i18n="mo.d.web.n">Windows 10 e 11 a 64 bit, usa WebView2</small></div>
+          <span class="size" data-asset="^MoliOptimizer\.exe$">1.0 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: MoliOptimizer.exe</span><span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="mo.d.it">Fast, italiano</strong><small data-i18n="mo.d.fast.n">Windows 7, 8.1, 10 e 11, PowerShell 5.1</small></div>
+          <span class="size" data-asset="Fast-IT\.exe$">275 KB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: MoliOptimizerFast-IT.exe</span><span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="mo.d.en">Fast, inglese</strong><small data-i18n="mo.d.fast.n">Windows 7, 8.1, 10 e 11, PowerShell 5.1</small></div>
+          <span class="size" data-asset="Fast-EN\.exe$">308 KB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: MoliOptimizerFast-EN.exe</span><span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <p class="releases-link"><a class="text-link" href="https://github.com/Molinays/MoliOptimizer/releases" target="_blank" rel="noopener"><span data-i18n="page.releases">Tutte le versioni</span> <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-req">
+      <h2 id="h-req" data-i18n="page.requirements">Requisiti e licenza</h2>
+      <p class="note" data-i18n="mo.req">Software proprietario di Molinays, utilizzabile per uso personale o interno. L’eseguibile non è firmato digitalmente, quindi Windows può mostrare un avviso: scaricalo solo da qui. Le ottimizzazioni cambiano registro, servizi e risparmio energetico: usale su un PC che gestisci tu, a tuo rischio.</p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-others">
+      <h2 id="h-others" data-i18n="page.others">Altri progetti</h2>
+      <div class="others">
+        <a href="molidownloader.html"><img src="../assets/img/icon-molidownloader.webp" width="38" height="38" alt="" loading="lazy"><span>MoliDownloader</span></a>
+<a href="molicompressor.html"><img src="../assets/img/icon-molicompressor.webp" width="38" height="38" alt="" loading="lazy"><span>MoliCompressor</span></a>
+<a href="moliviewer.html"><span class="mark" aria-hidden="true">MV</span><span>MoliViewer</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" data-i18n-aria-label="page.screens" aria-label="Schermate">
+    <img alt="">
+    <button type="button" data-i18n="page.closeImage">Chiudi immagine</button>
+  </dialog>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
+    <div class="glitch-alert-header">
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
+    </div>
+    <div class="glitch-alert-body">
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title data-i18n="md.title">MoliDownloader — scarica, monta e comprimi video</title>
+  <meta name="description" data-i18n-content="md.meta" content="MoliDownloader è un’app Windows che scarica video da oltre 1000 siti, li taglia e monta e li comprime con la GPU. Installer e portable gratuiti.">
+  <link rel="canonical" href="https://molinays.github.io/progetti/molidownloader.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="MoliDownloader — scarica, monta e comprimi video">
+  <meta property="og:description" content="MoliDownloader è un’app Windows che scarica video da oltre 1000 siti, li taglia e monta e li comprime con la GPU. Installer e portable gratuiti.">
+  <meta property="og:url" content="https://molinays.github.io/progetti/molidownloader.html">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molidownloader.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=70">
+  <noscript><style>.boot { display: none }</style></noscript>
+
+  <script src="../assets/i18n.js?v=70" defer></script>
+  <script src="../assets/app.js?v=70" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MoliDownloader", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "MultimediaApplication", "url": "https://molinays.github.io/progetti/molidownloader.html", "downloadUrl": "https://github.com/Molinays/MoliDownloader/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Molinays", "url": "https://molinays.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigazione" data-i18n-aria-label="nav.label" hidden>
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <nav class="wrap breadcrumb" data-i18n-aria-label="page.breadcrumb" aria-label="Percorso della pagina">
+      <a href="../index.html">~</a> / <a href="../index.html#progetti">progetti</a> / <span aria-current="page">molidownloader</span>
+    </nav>
+
+    <div class="wrap page-head" id="contenuto" data-release="Molinays/MoliDownloader">
+      <div>
+        <h1>MoliDownloader<span>.</span></h1>
+        <p class="lead" data-i18n="md.lead">Scarica, monta e comprimi dalla stessa finestra. Un’app per Windows basata su yt-dlp e FFmpeg, tutta in locale sul tuo PC.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span> <span aria-hidden="true">↓</span></a>
+<a class="button ghost" href="https://molinays.github.io/MoliDownloader/" target="_blank" rel="noopener"><span data-i18n="page.website">Sito ufficiale</span> <span aria-hidden="true">↗</span></a>
+<a class="button ghost" href="https://github.com/Molinays/MoliDownloader" target="_blank" rel="noopener"><span data-i18n="page.repo">Repository GitHub</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="facts"><div><dt data-i18n="page.version">Versione</dt><dd><span data-release-version>3.6.1</span></dd></div><div><dt data-i18n="page.platform">Piattaforma</dt><dd>Windows 10, 11 (x64)</dd></div><div><dt data-i18n="page.license">Licenza</dt><dd>MIT</dd></div></dl>
+    </div>
+
+    <div class="wrap">
+      <figure class="hero-shot" style="margin:0"><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molidownloader-download.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="../assets/img/molidownloader-download.webp" srcset="../assets/img/molidownloader-download-720.webp 720w, ../assets/img/molidownloader-download.webp 1344w" sizes="(max-width: 1300px) 92vw, 1240px" width="1344" height="841" alt="MoliDownloader: la scheda Download con il campo per i link e le opzioni" data-i18n-alt="alt.downloader.download" decoding="async" fetchpriority="high"></a></figure>
+    </div>
+
+    <section class="wrap page-section" aria-labelledby="h-features">
+      <h2 id="h-features" data-i18n="page.features">Cosa fa</h2>
+      <dl class="features">
+        <div><dt data-i18n="md.f1.t">Oltre 1000 siti</dt><dd data-i18n="md.f1.d">YouTube, TikTok, Instagram, X, Twitch e altri, fino a 4K. Audio in MP3, M4A, Opus, FLAC o WAV.</dd></div>
+        <div><dt data-i18n="md.f2.t">Opzioni di download</dt><dd data-i18n="md.f2.d">Playlist, sottotitoli, copertine e metadati, SponsorBlock, proxy, limite di velocità e cookie dal browser.</dd></div>
+        <div><dt data-i18n="md.f3.t">Editor con timeline</dt><dd data-i18n="md.f3.d">Taglia, dividi e riordina le clip, cambia velocità e volume, dissolvenze e musica. Esporta anche in 9:16.</dd></div>
+        <div><dt data-i18n="md.f4.t">Compressore</dt><dd data-i18n="md.f4.d">x264, x265, VP9, AV1 e accelerazione NVENC, QSV o AMF. CRF, bitrate, due passate o peso obiettivo.</dd></div>
+        <div><dt data-i18n="md.f5.t">Tutto in locale</dt><dd data-i18n="md.f5.d">Nessun upload su cloud e nessun limite di dimensione.</dd></div>
+        <div><dt data-i18n="md.f6.t">Niente da configurare</dt><dd data-i18n="md.f6.d">FFmpeg, ffprobe e yt-dlp sono inclusi. L’installer si aggiorna da solo.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-screens">
+      <h2 id="h-screens" data-i18n="page.screens">Schermate</h2>
+      <div class="gallery">
+        <figure><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molidownloader-editor.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="../assets/img/molidownloader-editor.webp" srcset="../assets/img/molidownloader-editor-720.webp 720w, ../assets/img/molidownloader-editor.webp 1344w" sizes="(max-width: 640px) 92vw, 600px" width="1344" height="841" alt="MoliDownloader: l’editor con anteprima, clip e regolazioni colore" data-i18n-alt="alt.downloader.editor" decoding="async" loading="lazy"></a><figcaption data-i18n="md.s2">Editor video</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap page-section" id="download" aria-labelledby="h-download" data-release="Molinays/MoliDownloader">
+      <h2 id="h-download" data-i18n="page.download">Download</h2>
+      <ul class="downloads">
+        <li>
+          <div><strong data-i18n="md.d.setup">Installer</strong><small data-i18n="md.d.setup.n">Con aggiornamento automatico</small></div>
+          <span class="size" data-asset="Setup-[\d.]+\.exe$">179.9 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: Setup</span><span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="md.d.portable">Portable</strong><small data-i18n="md.d.portable.n">Non serve installarlo</small></div>
+          <span class="size" data-asset="^(?!.*Setup).*\.exe$">166.6 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: Portable</span><span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <p class="releases-link"><a class="text-link" href="https://github.com/Molinays/MoliDownloader/releases" target="_blank" rel="noopener"><span data-i18n="page.releases">Tutte le versioni</span> <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-req">
+      <h2 id="h-req" data-i18n="page.requirements">Requisiti e licenza</h2>
+      <p class="note" data-i18n="md.req">Windows 10 o 11 a 64 bit, nessuna dipendenza da installare. Per la compressione accelerata è consigliata una GPU NVIDIA, AMD o Intel. Licenza MIT; yt-dlp, FFmpeg ed Electron mantengono le loro.</p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-others">
+      <h2 id="h-others" data-i18n="page.others">Altri progetti</h2>
+      <div class="others">
+        <a href="molioptimizer.html"><img src="../assets/img/icon-molioptimizer.webp" width="38" height="38" alt="" loading="lazy"><span>MoliOptimizer</span></a>
+<a href="molicompressor.html"><img src="../assets/img/icon-molicompressor.webp" width="38" height="38" alt="" loading="lazy"><span>MoliCompressor</span></a>
+<a href="moliviewer.html"><span class="mark" aria-hidden="true">MV</span><span>MoliViewer</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" data-i18n-aria-label="page.screens" aria-label="Schermate">
+    <img alt="">
+    <button type="button" data-i18n="page.closeImage">Chiudi immagine</button>
+  </dialog>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
+    <div class="glitch-alert-header">
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
+    </div>
+    <div class="glitch-alert-body">
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
+    </div>
+  </div>
+</body>
+</html>

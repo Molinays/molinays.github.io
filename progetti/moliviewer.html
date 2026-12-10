@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title data-i18n="mv.title">MoliViewer — film, serie e anime</title>
+  <meta name="description" data-i18n-content="mv.meta" content="MoliViewer è il progetto privato di Molinays per guardare film, serie e anime su Windows, Android e TV.">
+  <link rel="canonical" href="https://molinays.github.io/progetti/moliviewer.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="MoliViewer — film, serie e anime">
+  <meta property="og:description" content="MoliViewer è il progetto privato di Molinays per guardare film, serie e anime su Windows, Android e TV.">
+  <meta property="og:url" content="https://molinays.github.io/progetti/moliviewer.html">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/moliviewer.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=70">
+  <noscript><style>.boot { display: none }</style></noscript>
+
+  <script src="../assets/i18n.js?v=70" defer></script>
+  <script src="../assets/app.js?v=70" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigazione" data-i18n-aria-label="nav.label" hidden>
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <nav class="wrap breadcrumb" data-i18n-aria-label="page.breadcrumb" aria-label="Percorso della pagina">
+      <a href="../index.html">~</a> / <a href="../index.html#progetti">progetti</a> / <span aria-current="page">moliviewer</span>
+    </nav>
+
+    <div class="wrap page-head" id="contenuto">
+      <div>
+        <h1>MoliViewer<span>.</span></h1>
+        <p class="lead" data-i18n="mv.lead">Guarda quello che vuoi, dove vuoi: un’app per film, serie e anime pensata per il PC, il telefono e la TV.</p>
+      </div>
+      <dl class="facts"><div><dt data-i18n="page.platform">Piattaforma</dt><dd>Windows, Android, Android TV</dd></div></dl>
+    </div>
+
+    <div class="wrap">
+      <div class="window page-art">
+        <span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/moliviewer</span></span>
+        <div class="screens"><svg viewBox="0 0 400 240" aria-hidden="true">
+              <rect class="fill" x="46" y="26" width="250" height="150" rx="10"/>
+              <path d="M142 204h58M171 176v28"/>
+              <path class="solid" d="M153 76v50l44-25z"/>
+              <path d="M70 154h130"/><circle class="solid" cx="152" cy="154" r="5"/>
+              <rect class="fill" x="276" y="94" width="78" height="128" rx="14"/>
+              <path d="M303 208h24"/>
+              <path class="solid" d="M304 139v30l26-15z"/>
+              <rect x="40" y="190" width="30" height="36" rx="8"/><circle class="solid" cx="55" cy="201" r="4"/>
+            </svg></div>
+      </div>
+    </div>
+
+    <section class="wrap page-section" aria-labelledby="h-where">
+      <h2 id="h-where" data-i18n="mv.where">Dove gira</h2>
+      <dl class="features three">
+        <div><dt data-i18n="mv.d1.t">PC</dt><dd data-i18n="mv.d1.d">Windows, con mouse e tastiera.</dd></div>
+        <div><dt data-i18n="mv.d2.t">Telefono e tablet</dt><dd data-i18n="mv.d2.d">Android, al tocco.</dd></div>
+        <div><dt data-i18n="mv.d3.t">TV</dt><dd data-i18n="mv.d3.d">Android TV, col telecomando.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap page-section">
+      <div class="viewer-note">
+        <h2 data-i18n="mv.p.t">Un progetto privato</h2>
+        <p data-i18n="mv.p.d">Il codice non è pubblico e al momento non c’è un download aperto a tutti. Se vuoi saperne di più, scrivimi.</p>
+        <a class="button" href="../index.html#contatti"><span data-i18n="page.ask">Scrivimi</span></a>
+      </div>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-others">
+      <h2 id="h-others" data-i18n="page.others">Altri progetti</h2>
+      <div class="others">
+        <a href="molioptimizer.html"><img src="../assets/img/icon-molioptimizer.webp" width="38" height="38" alt="" loading="lazy"><span>MoliOptimizer</span></a>
+<a href="molidownloader.html"><img src="../assets/img/icon-molidownloader.webp" width="38" height="38" alt="" loading="lazy"><span>MoliDownloader</span></a>
+<a href="molicompressor.html"><img src="../assets/img/icon-molicompressor.webp" width="38" height="38" alt="" loading="lazy"><span>MoliCompressor</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
+    <div class="glitch-alert-header">
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
+    </div>
+    <div class="glitch-alert-body">
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
+    </div>
+  </div>
+</body>
+</html>

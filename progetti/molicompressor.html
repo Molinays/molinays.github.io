@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070a12">
+  <title data-i18n="mc.title">MoliCompressor — compressore batch di video e foto</title>
+  <meta name="description" data-i18n-content="mc.meta" content="MoliCompressor comprime video e foto in serie su Windows e Linux: preset, GPU NVENC/QSV/AMF, coda con ETA e peso previsto. Download gratuito.">
+  <link rel="canonical" href="https://molinays.github.io/progetti/molicompressor.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="MoliCompressor — compressore batch di video e foto">
+  <meta property="og:description" content="MoliCompressor comprime video e foto in serie su Windows e Linux: preset, GPU NVENC/QSV/AMF, coda con ETA e peso previsto. Download gratuito.">
+  <meta property="og:url" content="https://molinays.github.io/progetti/molicompressor.html">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molicompressor.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=70">
+  <noscript><style>.boot { display: none }</style></noscript>
+
+  <script src="../assets/i18n.js?v=70" defer></script>
+  <script src="../assets/app.js?v=70" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MoliCompressor", "operatingSystem": "Windows, Linux", "applicationCategory": "MultimediaApplication", "url": "https://molinays.github.io/progetti/molicompressor.html", "downloadUrl": "https://github.com/Molinays/MoliCompressor/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Molinays", "url": "https://molinays.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <canvas id="ambient" aria-hidden="true"></canvas>
+
+  <header class="wrap topbar">
+    <a class="brand" href="../index.html">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all&#x27;inglese" title="Passa all&#x27;inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Navigazione" data-i18n-aria-label="nav.label" hidden>
+      <a href="../index.html#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="../index.html#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="../index.html#oltre" data-i18n="nav.beyond">Oltre il codice</a>
+      <a href="../index.html#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <nav class="wrap breadcrumb" data-i18n-aria-label="page.breadcrumb" aria-label="Percorso della pagina">
+      <a href="../index.html">~</a> / <a href="../index.html#progetti">progetti</a> / <span aria-current="page">molicompressor</span>
+    </nav>
+
+    <div class="wrap page-head" id="contenuto" data-release="Molinays/MoliCompressor">
+      <div>
+        <h1>MoliCompressor<span>.</span></h1>
+        <p class="lead" data-i18n="mc.lead">Compressore di video e foto in serie. Trascini una cartella, scegli un preset e ogni file viene codificato uno alla volta, con barra di avanzamento, tempo rimasto e peso finale previsto.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span> <span aria-hidden="true">↓</span></a>
+<a class="button ghost" href="https://molinays.github.io/MoliCompressor/" target="_blank" rel="noopener"><span data-i18n="page.website">Sito ufficiale</span> <span aria-hidden="true">↗</span></a>
+<a class="button ghost" href="https://github.com/Molinays/MoliCompressor" target="_blank" rel="noopener"><span data-i18n="page.repo">Repository GitHub</span> <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <dl class="facts"><div><dt data-i18n="page.version">Versione</dt><dd><span data-release-version>1.0.9</span></dd></div><div><dt data-i18n="page.platform">Piattaforma</dt><dd>Windows, Linux</dd></div><div><dt data-i18n="page.license">Licenza</dt><dd><span data-i18n="page.proprietary">Proprietaria, gratuita</span></dd></div></dl>
+    </div>
+
+    <div class="wrap">
+      <figure class="hero-shot" style="margin:0"><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molicompressor-compress.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="../assets/img/molicompressor-compress.webp" srcset="../assets/img/molicompressor-compress-720.webp 720w, ../assets/img/molicompressor-compress.webp 1240w" sizes="(max-width: 1300px) 92vw, 1240px" width="1240" height="880" alt="MoliCompressor: scelta del preset e impostazioni avanzate" data-i18n-alt="alt.compressor.compress" decoding="async" fetchpriority="high"></a></figure>
+    </div>
+
+    <section class="wrap page-section" aria-labelledby="h-features">
+      <h2 id="h-features" data-i18n="page.features">Cosa fa</h2>
+      <dl class="features">
+        <div><dt data-i18n="mc.f1.t">11 preset pronti</dt><dd data-i18n="mc.f1.d">Da Max Compression a Master 4K. I file originali non vengono toccati e puoi cambiare ogni impostazione.</dd></div>
+        <div><dt data-i18n="mc.f2.t">Prima la GPU</dt><dd data-i18n="mc.f2.d">NVENC, QSV o AMF quando ci sono. Se la decodifica su GPU fallisce su un file, viene ritentato in software.</dd></div>
+        <div><dt data-i18n="mc.f3.t">Coda sotto controllo</dt><dd data-i18n="mc.f3.d">Avanzamento ed ETA per file e per tutta la coda, annulla un file o tutto, riprova gli errori, cartelle mantenute.</dd></div>
+        <div><dt data-i18n="mc.f4.t">Riparte dopo un blocco</dt><dd data-i18n="mc.f4.d">La coda è salvata su disco: dopo un crash o un blackout i file finiti restano finiti.</dd></div>
+        <div><dt data-i18n="mc.f5.t">Audio e sottotitoli</dt><dd data-i18n="mc.f5.d">Traccia principale, tutte, tutte unite in una o solo quelle che scegli. Più sottotitoli, metadati e deinterlacciamento.</dd></div>
+        <div><dt data-i18n="mc.f6.t">Anche le foto</dt><dd data-i18n="mc.f6.d">JPEG, PNG e WebP con controllo di qualità e lato massimo.</dd></div>
+        <div><dt data-i18n="mc.f7.t">Console quando serve</dt><dd data-i18n="mc.f7.d">Un pulsante mostra il comando FFmpeg esatto, il suo output e l’errore che ha fatto fallire un file.</dd></div>
+        <div><dt data-i18n="mc.f8.t">Si aggiorna da solo</dt><dd data-i18n="mc.f8.d">Release firmate da GitHub: controlla all’avvio e installa solo se clicchi.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-screens">
+      <h2 id="h-screens" data-i18n="page.screens">Schermate</h2>
+      <div class="gallery">
+        <figure><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molicompressor-queue.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="../assets/img/molicompressor-queue.webp" srcset="../assets/img/molicompressor-queue-720.webp 720w, ../assets/img/molicompressor-queue.webp 1240w" sizes="(max-width: 640px) 92vw, 600px" width="1240" height="880" alt="MoliCompressor: la coda con avanzamento, tempo rimasto e peso previsto" data-i18n-alt="alt.compressor.queue" decoding="async" loading="lazy"></a><figcaption data-i18n="mc.s2">Coda con peso previsto</figcaption></figure>
+        <figure><a class="window" data-zoom title="Ingrandisci" data-i18n-title="page.zoom" href="../assets/img/molicompressor-console.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="../assets/img/molicompressor-console.webp" srcset="../assets/img/molicompressor-console-720.webp 720w, ../assets/img/molicompressor-console.webp 1240w" sizes="(max-width: 640px) 92vw, 600px" width="1240" height="880" alt="MoliCompressor: la console con il comando FFmpeg e il suo output" data-i18n-alt="alt.compressor.console" decoding="async" loading="lazy"></a><figcaption data-i18n="mc.s3">Console di FFmpeg</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap page-section" id="download" aria-labelledby="h-download" data-release="Molinays/MoliCompressor">
+      <h2 id="h-download" data-i18n="page.download">Download</h2>
+      <ul class="downloads">
+        <li>
+          <div><strong data-i18n="mc.d.setup">Installer (consigliato)</strong><small data-i18n="mc.d.setup.n">Installazione per utente, senza permessi di amministratore</small></div>
+          <span class="size" data-asset="x64-setup\.exe$">58.6 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: x64-setup.exe</span><span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="mc.d.portable">Portable</strong><small data-i18n="mc.d.portable.n">Un solo .exe, non si installa</small></div>
+          <span class="size" data-asset="portable\.exe$">65.3 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span> <span class="sr-only">: portable.exe</span><span aria-hidden="true">↗</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="mc.d.linux">Linux AppImage</strong><small data-i18n="mc.d.linux.n">Ferma alla 1.0.8: le versioni successive sono solo per Windows</small></div>
+          <span class="size"></span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliCompressor/releases/tag/v1.0.8" target="_blank" rel="noopener"><span data-i18n="mc.d.linux.cta">Release 1.0.8</span> <span class="sr-only">: AppImage</span><span aria-hidden="true">↗</span></a>
+        </li>
+      </ul>
+      <p class="releases-link"><a class="text-link" href="https://github.com/Molinays/MoliCompressor/releases" target="_blank" rel="noopener"><span data-i18n="page.releases">Tutte le versioni</span> <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-req">
+      <h2 id="h-req" data-i18n="page.requirements">Requisiti e licenza</h2>
+      <p class="note" data-i18n="mc.req">Windows o Linux. FFmpeg e FFprobe sono inclusi. Software proprietario: si può scaricare e usare gratis, non copiare, modificare o ridistribuire. FFmpeg ha la sua licenza (LGPL/GPL).</p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-others">
+      <h2 id="h-others" data-i18n="page.others">Altri progetti</h2>
+      <div class="others">
+        <a href="molioptimizer.html"><img src="../assets/img/icon-molioptimizer.webp" width="38" height="38" alt="" loading="lazy"><span>MoliOptimizer</span></a>
+<a href="molidownloader.html"><img src="../assets/img/icon-molidownloader.webp" width="38" height="38" alt="" loading="lazy"><span>MoliDownloader</span></a>
+<a href="moliviewer.html"><span class="mark" aria-hidden="true">MV</span><span>MoliViewer</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" data-i18n-aria-label="page.screens" aria-label="Schermate">
+    <img alt="">
+    <button type="button" data-i18n="page.closeImage">Chiudi immagine</button>
+  </dialog>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- POPUP ERRORE GLITCH (Mr. Robot Style) -->
+  <div class="glitch-alert" id="glitch-alert" role="alertdialog" aria-labelledby="glitch-title">
+    <div class="glitch-alert-header">
+      <span id="glitch-title">CRITICAL_SYSTEM_FAILURE</span>
+      <button class="glitch-alert-close" id="glitch-alert-close" type="button" data-i18n-aria-label="glitch.close" aria-label="Chiudi avviso">X</button>
+    </div>
+    <div class="glitch-alert-body">
+      <p class="mrrobot-line" data-i18n="glitch.line1">&gt; ERRORE CRITICO RILEVATO. L'integrità del sistema è compromessa.</p>
+      <p class="mrrobot-line" data-i18n="glitch.line2">&gt; I file di sistema e i processi in background sono corrotti.</p>
+      <p class="mrrobot-line" data-i18n-html="glitch.line3">&gt; Trova il terminale in fondo alla pagina e digita <code class="mrrobot-code">fix</code> per ripristinare, oppure usa il pulsante qui sotto.</p>
+      <button class="glitch-action-btn" id="glitch-open-terminal" type="button" data-i18n="glitch.open">Apri Terminale</button>
+    </div>
+  </div>
+</body>
+</html>
