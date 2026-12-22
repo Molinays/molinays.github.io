@@ -134,7 +134,9 @@
     clearTimeout(burst);
     if (dialog.open) dialog.close();
     strip.classList.add('is-working');
-    scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+    // lo scorrimento lo fa il sito: quello del browser è istantaneo se Windows ha le animazioni spente
+    if (reducedMotion.matches) scrollTo({ top: 0, behavior: 'instant' });
+    else dispatchEvent(new CustomEvent('custom-scroll-to', { detail: { top: 0 } }));
     const report = async (key, pause) => { stripText.textContent = t(key); await wait(pause); };
 
     await report('crash.fix1', 800);

@@ -15,24 +15,25 @@
   <meta property="og:title" content="Molinays, portfolio">
   <meta property="og:description" content="Molinays: app per Windows, server, hardware e video editing.">
   <meta property="og:url" content="https://molinays.github.io/">
-  <meta property="og:image" content="https://molinays.github.io/assets/img/og/home.png?v=4">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/home.png?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=141">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=141">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=191">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=191">
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/styles.css?v=141">
-  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');if(sessionStorage.getItem('molinays-booted'))d.classList.add('skip-boot')}catch(e){}</script>
+  <link rel="stylesheet" href="assets/styles.css?v=191">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');if(sessionStorage.getItem('molinays-booted'))d.classList.add('skip-boot')}catch(e){}
+  addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var c=document.documentElement.classList;if(c.contains('motion-off'))e.viewTransition.skipTransition();else c.add('came-from')})</script>
   <noscript><style>.boot, .puzzle { display: none }</style></noscript>
 
-  <script src="assets/i18n.js?v=141" defer></script>
-  <script src="assets/app.js?v=141" defer></script>
-  <script src="assets/puzzle.js?v=141" defer></script>
-  <script src="assets/motion.js?v=141" defer></script>
-  <script src="assets/light.js?v=141" defer></script>
-  <script src="assets/crash.js?v=141" defer></script>
+  <script src="assets/i18n.js?v=191" defer></script>
+  <script src="assets/app.js?v=191" defer></script>
+  <script src="assets/puzzle.js?v=191" defer></script>
+  <script src="assets/motion.js?v=191" defer></script>
+  <script src="assets/machine.js?v=191" defer></script>
+  <script src="assets/crash.js?v=191" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Molinays", "url": "https://molinays.github.io/"}</script>
 </head>
 <body>
@@ -163,6 +164,19 @@
     <section class="wrap projects" id="progetti" data-i18n-aria-label="projects.label" aria-label="Portfolio progetti">
       <h2 data-reveal class="section-title" data-i18n="projects.title">I miei progetti</h2>
       <div class="apps" id="apps">
+        <article class="app" data-release="Molinays/MoliOptimizer">
+          <h3><button class="app-head" id="app-molioptimizer" type="button" aria-expanded="true" aria-controls="app-molioptimizer-body"><img src="assets/img/icon-molioptimizer.webp" width="36" height="36" alt=""><span>MoliOptimizer</span><small data-release-version>5.3.0</small></button></h3>
+          <div class="app-inner" id="app-molioptimizer-body"><div class="app-body"><div>
+              <p data-i18n="project.2.desc1">Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, profili per i giochi e un App Store da 280 app.</p>
+              <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
+              <p class="app-news" data-news-version="5.3.0"><time datetime="2026-12-10T23:39:58Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.optimizer.news">33 profili gioco, backup e ripristino corretti, pulizia RAM più sicura.</span></p>
+              <div class="actions">
+                <a class="button" href="progetti/molioptimizer"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
+                <a class="button ghost" href="progetti/molioptimizer#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
+              </div>
+          </div></div></div>
+          <div class="app-stage"><a class="window" data-tilt href="progetti/molioptimizer" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-800.webp 800w, assets/img/molioptimizer-piano.webp 1600w" sizes="(max-width: 1000px) 94vw, 800px" width="1600" height="1000" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC, con punteggio, RAM libera e cache recuperabile" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy"></a></div>
+        </article>
         <article class="app" data-release="Molinays/MoliChess">
           <h3><button class="app-head" id="app-molichess" type="button" aria-expanded="true" aria-controls="app-molichess-body"><img src="assets/img/icon-molichess.svg" width="36" height="36" alt=""><span>MoliChess</span><small data-release-version>1.2.13</small></button></h3>
           <div class="app-inner" id="app-molichess-body"><div class="app-body"><div>
@@ -189,19 +203,6 @@
             </div>
             <noscript><img src="assets/img/molichess-revisione.webp" srcset="assets/img/molichess-revisione-800.webp 800w, assets/img/molichess-revisione.webp 1600w" sizes="94vw" width="1600" height="1000" alt="MoliChess: la revisione di una partita, con una mossa brillante spiegata dal coach" data-i18n-alt="alt.chess.review" decoding="async" loading="lazy"></noscript>
           </div></div>
-        </article>
-        <article class="app" data-release="Molinays/MoliOptimizer">
-          <h3><button class="app-head" id="app-molioptimizer" type="button" aria-expanded="true" aria-controls="app-molioptimizer-body"><img src="assets/img/icon-molioptimizer.webp" width="36" height="36" alt=""><span>MoliOptimizer</span><small data-release-version>5.3.0</small></button></h3>
-          <div class="app-inner" id="app-molioptimizer-body"><div class="app-body"><div>
-              <p data-i18n="project.2.desc1">Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, profili per i giochi e un App Store da 280 app.</p>
-              <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
-              <p class="app-news" data-news-version="5.3.0"><time datetime="2026-12-10T23:39:58Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.optimizer.news">33 profili gioco, backup e ripristino corretti, pulizia RAM più sicura.</span></p>
-              <div class="actions">
-                <a class="button" href="progetti/molioptimizer"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
-                <a class="button ghost" href="progetti/molioptimizer#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
-              </div>
-          </div></div></div>
-          <div class="app-stage"><a class="window" data-tilt href="progetti/molioptimizer" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-800.webp 800w, assets/img/molioptimizer-piano.webp 1600w" sizes="(max-width: 1000px) 94vw, 800px" width="1600" height="1000" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC, con punteggio, RAM libera e cache recuperabile" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy"></a></div>
         </article>
         <article class="app" data-release="Molinays/MoliDownloader">
           <h3><button class="app-head" id="app-molidownloader" type="button" aria-expanded="true" aria-controls="app-molidownloader-body"><img src="assets/img/icon-molidownloader.webp" width="36" height="36" alt=""><span>MoliDownloader</span><small data-release-version>5.0.1</small></button></h3>
@@ -234,13 +235,13 @@
     <section class="wrap works-section" id="lavori">
       <h2 data-reveal class="section-title" data-i18n="works.title">Altri lavori</h2>
       <ul class="works">
-        <li class="work" data-reveal>
+        <li class="work">
           <div class="work-art" aria-hidden="true"><div class="cut-timeline"><div class="cut-track one"></div><div class="cut-track two"></div><div class="cut-track three"></div><i class="cut-playhead"></i></div></div>
           <h3 data-i18n="works.video">Montaggio video</h3>
           <p data-i18n="project.1.desc1">Video gaming long-form e contenuti verticali per YouTube, Instagram e TikTok. Se hai bisogno di un editor, contattami al più presto!</p>
           <a class="text-link" href="#contatti"><span data-i18n="project.1.link">Contattami</span></a>
         </li>
-        <li class="work" data-reveal>
+        <li class="work">
           <div class="work-art" aria-hidden="true"><div class="pingu-icon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="10" y="16" width="44" height="34" rx="10"/>
                 <circle cx="24" cy="32" r="3.2" fill="currentColor" stroke="none"/>
@@ -254,7 +255,7 @@
           <p data-i18n="project.5.desc">Il bot Discord tuttofare: ti serve un bot per qualsiasi cosa? Pingu è perfetto.</p>
           <a class="text-link" href="https://pingu.bot-keep.xyz/" target="_blank" rel="noopener"><span data-i18n="project.5.link">Provalo ora</span></a>
         </li>
-        <li class="work" data-reveal>
+        <li class="work">
           <div class="work-art" aria-hidden="true"><div class="archive-stack"><i></i><i></i><i></i></div></div>
           <h3>MoliArchive</h3>
           <p data-i18n="project.4.desc">Il mio archivio personale di versioni modificate di app, per esigenze specifiche.</p>

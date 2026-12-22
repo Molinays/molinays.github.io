@@ -314,8 +314,8 @@ function mixRgb(from, to, weight) {
 function setupTerminal() {
   const dialog=byId('terminal'),form=byId('terminal-form'),input=byId('terminal-input'),output=byId('terminal-output');
   if(!dialog)return;
-  const colors={blue:['#1463ff','#4aa8ff'],green:['#20bd70','#83f3a5'],purple:['#925cff','#d0aaff'],red:['#e64b59','#ff9b9b'],amber:['#d6921e','#ffd36f'],yellow:['#e6c31d','#ffe680'],pink:['#df4ca7','#ff9de2'],cyan:['#00a6b7','#77f0f4']};
-  const initialTheme=['#1463ff','#4aa8ff'];
+  const colors={blue:['#3f6fd8','#5b8def'],green:['#20bd70','#83f3a5'],purple:['#925cff','#d0aaff'],red:['#e64b59','#ff9b9b'],amber:['#d6921e','#ffd36f'],yellow:['#e6c31d','#ffe680'],pink:['#df4ca7','#ff9de2'],cyan:['#00a6b7','#77f0f4']};
+  const initialTheme=['#3f6fd8','#5b8def'];
   const THEME_KEY='molinays-theme';
   const rememberTheme=(name)=>{try{name?sessionStorage.setItem(THEME_KEY,name):sessionStorage.removeItem(THEME_KEY);}catch{}};
   function setThemeAccents(theme){const rgb=theme[0].match(/[\da-f]{2}/gi).map(value=>parseInt(value,16));document.documentElement.style.setProperty('--blue-soft',`rgba(${rgb.join(',')},.14)`);document.documentElement.style.setProperty('--blue-mid',`rgba(${rgb.join(',')},.3)`);document.documentElement.style.setProperty('--blue-strong',`rgba(${rgb.join(',')},.5)`);document.documentElement.style.setProperty('--blue-faint',`rgba(${rgb.join(',')},.07)`);}
@@ -855,7 +855,7 @@ function renderRelease(box, release) {
   heading.removeAttribute('data-i18n');
   heading.textContent = t('page.news', { v: version });
   const list = news.querySelector('ul');
-  list.className = `news is-in${notes.length && notes.length < 4 ? ' three' : ''}`;
+  list.className = `news rows is-in${notes.length && notes.length < 4 ? ' three' : ''}`;
   list.replaceChildren(...(notes.length ? notes : [{ title: '', text: t('news.updated') }]).map(({ title, text }) => {
     const item = document.createElement('li');
     if (title) {

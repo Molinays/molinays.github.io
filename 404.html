@@ -7,18 +7,19 @@
   <title data-i18n="e404.title">Pagina non trovata, Molinays</title>
   <meta name="description" data-i18n-content="e404.text" content="Questa pagina non esiste, o l’ho smontata. Torna alla home o scegli un progetto.">
   <meta name="robots" content="noindex">
-  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=141">
-  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=141">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg?v=191">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png?v=191">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/styles.css?v=141">
-  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/styles.css?v=191">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');}catch(e){}
+  addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var c=document.documentElement.classList;if(c.contains('motion-off'))e.viewTransition.skipTransition();else c.add('came-from')})</script>
   <noscript><style>.boot, .puzzle { display: none }</style></noscript>
 
-  <script src="/assets/i18n.js?v=141" defer></script>
-  <script src="/assets/app.js?v=141" defer></script>
-  <script src="/assets/motion.js?v=141" defer></script>
-  <script src="/assets/light.js?v=141" defer></script>
-  <script src="/assets/crash.js?v=141" defer></script>
+  <script src="/assets/i18n.js?v=191" defer></script>
+  <script src="/assets/app.js?v=191" defer></script>
+  <script src="/assets/motion.js?v=191" defer></script>
+  <script src="/assets/machine.js?v=191" defer></script>
+  <script src="/assets/crash.js?v=191" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
@@ -86,8 +87,8 @@
       <a class="button" href="/"><span data-i18n="e404.home">Torna alla home</span></a>
     </div>
     <div class="wrap"><div class="others four">
-        <a href="/progetti/molichess"><img src="/assets/img/icon-molichess.svg" width="38" height="38" alt=""><span>MoliChess</span></a>
         <a href="/progetti/molioptimizer"><img src="/assets/img/icon-molioptimizer.webp" width="38" height="38" alt=""><span>MoliOptimizer</span></a>
+        <a href="/progetti/molichess"><img src="/assets/img/icon-molichess.svg" width="38" height="38" alt=""><span>MoliChess</span></a>
         <a href="/progetti/molidownloader"><img src="/assets/img/icon-molidownloader.webp" width="38" height="38" alt=""><span>MoliDownloader</span></a>
         <a href="/progetti/molicompressor"><img src="/assets/img/icon-molicompressor.webp" width="38" height="38" alt=""><span>MoliCompressor</span></a>
       </div></div>

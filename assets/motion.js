@@ -158,6 +158,25 @@
     items.forEach((el) => observer.observe(el));
   }
 
+  // righe di elenchi e tabelle: ognuna entra quando arriva, una dopo l'altra
+  function setupRows() {
+    const items = $$('.works, .features, .downloads, .news').flatMap((list) => {
+      list.classList.add('rows');
+      return [...list.children];
+    });
+    const show = (el, i = 0) => { el.style.setProperty('--i', i); el.classList.add('is-in'); };
+    if (!('IntersectionObserver' in window)) { items.forEach((el) => show(el)); return; }
+    const observer = new IntersectionObserver((entries) => {
+      entries.filter((entry) => entry.isIntersecting).forEach((entry, i) => {
+        show(entry.target, i);
+        observer.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    items.forEach((el) => observer.observe(el));
+    // le novità possono essere riscritte quando esce una versione nuova
+    $$('.news').forEach((list) => new MutationObserver(() => [...list.children].forEach((el, i) => show(el, i))).observe(list, { childList: true }));
+  }
+
   function setupTilt() {
     if (!finePointer.matches) return;
     $$('[data-tilt]').forEach((el) => {
@@ -197,4 +216,5 @@
   setupRise();
   setupTilt();
   setupIcons();
+  setupRows();
 })();

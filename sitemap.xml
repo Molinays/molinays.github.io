@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://molinays.github.io/</loc></url>
-  <url><loc>https://molinays.github.io/progetti/molichess</loc></url>
   <url><loc>https://molinays.github.io/progetti/molioptimizer</loc></url>
+  <url><loc>https://molinays.github.io/progetti/molichess</loc></url>
   <url><loc>https://molinays.github.io/progetti/molidownloader</loc></url>
   <url><loc>https://molinays.github.io/progetti/molicompressor</loc></url>
 </urlset>

@@ -15,23 +15,24 @@
   <meta property="og:title" content="MoliChess, scacchi per Windows in italiano">
   <meta property="og:description" content="MoliChess è un’app di scacchi gratuita per Windows, in italiano: bot da 100 a 3200 Elo, partite online, revisione delle mosse, 560 puzzle e percorso di studio.">
   <meta property="og:url" content="https://molinays.github.io/progetti/molichess">
-  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molichess.png?v=4">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molichess.png?v=5">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=141">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=141">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=191">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=191">
   <link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../assets/styles.css?v=141">
-  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');}catch(e){}</script>
+  <link rel="stylesheet" href="../assets/styles.css?v=191">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');}catch(e){}
+  addEventListener('pagereveal',function(e){if(!e.viewTransition)return;var c=document.documentElement.classList;if(c.contains('motion-off'))e.viewTransition.skipTransition();else c.add('came-from')})</script>
   <noscript><style>.boot, .puzzle { display: none }</style></noscript>
 
-  <script src="../assets/i18n.js?v=141" defer></script>
-  <script src="../assets/app.js?v=141" defer></script>
-  <script src="../assets/motion.js?v=141" defer></script>
-  <script src="../assets/light.js?v=141" defer></script>
-  <script src="../assets/crash.js?v=141" defer></script>
+  <script src="../assets/i18n.js?v=191" defer></script>
+  <script src="../assets/app.js?v=191" defer></script>
+  <script src="../assets/motion.js?v=191" defer></script>
+  <script src="../assets/machine.js?v=191" defer></script>
+  <script src="../assets/crash.js?v=191" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MoliChess", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "url": "https://molinays.github.io/progetti/molichess", "downloadUrl": "https://github.com/Molinays/MoliChess/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Molinays", "url": "https://molinays.github.io/"}}</script>
 </head>
 <body>
@@ -113,7 +114,7 @@
 
     <section class="wrap page-section" aria-labelledby="h-news" data-release="Molinays/MoliChess"><div data-news-version="1.2.13">
       <h2 id="h-news" data-i18n="h.news">Novità della 1.2.13</h2>
-      <ul class="news" data-reveal>
+      <ul class="news">
         <li><b data-i18n="h.n1.t">Online più robusto</b><span data-i18n="h.n1.d">I messaggi di abbinamento persi vengono ripetuti e due giocatori non si invitano più a vuoto.</span></li>
         <li><b data-i18n="h.n2.t">10 relay invece di 5</b><span data-i18n="h.n2.d">Trovarsi tra reti diverse è più facile, anche con l’orologio del PC sbagliato.</span></li>
         <li><b data-i18n="h.n3.t">Codice privato</b><span data-i18n="h.n3.d">Scrivete lo stesso codice e vi abbinate solo tra voi, senza limiti di Elo.</span></li>
