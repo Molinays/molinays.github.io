@@ -20,21 +20,19 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=133">
-  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=133">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/styles.css?v=133">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=141">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=141">
+  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/styles.css?v=141">
   <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');if(sessionStorage.getItem('molinays-booted'))d.classList.add('skip-boot')}catch(e){}</script>
   <noscript><style>.boot, .puzzle { display: none }</style></noscript>
 
-  <script src="assets/i18n.js?v=133" defer></script>
-  <script src="assets/app.js?v=133" defer></script>
-  <script src="assets/puzzle.js?v=133" defer></script>
-  <script src="assets/motion.js?v=133" defer></script>
-  <script src="assets/light.js?v=133" defer></script>
-  <script src="assets/crash.js?v=133" defer></script>
+  <script src="assets/i18n.js?v=141" defer></script>
+  <script src="assets/app.js?v=141" defer></script>
+  <script src="assets/puzzle.js?v=141" defer></script>
+  <script src="assets/motion.js?v=141" defer></script>
+  <script src="assets/light.js?v=141" defer></script>
+  <script src="assets/crash.js?v=141" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Molinays", "url": "https://molinays.github.io/"}</script>
 </head>
 <body>
@@ -169,10 +167,10 @@
           <h3><button class="app-head" id="app-molichess" type="button" aria-expanded="true" aria-controls="app-molichess-body"><img src="assets/img/icon-molichess.svg" width="36" height="36" alt=""><span>MoliChess</span><small data-release-version>1.2.13</small></button></h3>
           <div class="app-inner" id="app-molichess-body"><div class="app-body"><div>
               <p data-i18n="app.chess.desc">Scacchi per Windows, in italiano: 17 bot da 100 a 3200 Elo, partite online, revisione delle mosse, puzzle e un percorso di studio.</p>
-              <p class="app-news"><time datetime="2026-12-20T16:19:08Z" data-date data-release-date>20 dicembre 2026</time><span data-i18n="app.chess.news">Online più affidabile tra reti diverse, e un codice per giocare in privato con un amico.</span></p>
+              <p class="app-news" data-news-version="1.2.13"><time datetime="2026-12-20T16:19:08Z" data-date data-release-date>20 dicembre 2026</time><span data-i18n="app.chess.news">Online più affidabile tra reti diverse, e un codice per giocare in privato con un amico.</span></p>
               <div class="actions">
                 <a class="button" href="progetti/molichess"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliChess</span></a>
-                <a class="button ghost" href="https://github.com/Molinays/MoliChess/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliChess</span></a>
+                <a class="button ghost" href="progetti/molichess#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliChess</span></a>
               </div>
           </div></div></div>
           <div class="app-stage"><div class="window">
@@ -181,10 +179,10 @@
               <div class="puzzle-board" id="puzzle-board" role="group" data-i18n-aria-label="puzzle.label" aria-label="Scacchiera con un puzzle da risolvere"></div>
               <div class="puzzle-side">
                 <h4 data-i18n="puzzle.title">Matto in 2. Muove il Bianco.</h4>
-                <p data-i18n="puzzle.story">Parigi, 1858: Paul Morphy chiude così la sua partita più famosa.</p>
+                <p id="puzzle-story">Parigi, 1858: Paul Morphy chiude così la sua partita più famosa.</p>
                 <p class="puzzle-status" id="puzzle-status" role="status"></p>
                 <div class="actions">
-                  <button class="button ghost" id="puzzle-hint" type="button" data-i18n="puzzle.hint">Aiutino</button>
+                  <button class="button ghost" id="puzzle-hint" type="button">Aiutino</button>
                   <button class="button ghost" id="puzzle-reset" type="button" data-i18n="puzzle.reset">Ricomincia</button>
                 </div>
               </div>
@@ -197,10 +195,10 @@
           <div class="app-inner" id="app-molioptimizer-body"><div class="app-body"><div>
               <p data-i18n="project.2.desc1">Una toolbox per ottimizzare e personalizzare Windows: tweak reversibili con backup, privacy, servizi, profili per i giochi e un App Store da 280 app.</p>
               <p data-i18n-html="project.2.desc2">Posso affermare che sia il miglior <b>Ram Cleaner</b> in circolazione.</p>
-              <p class="app-news"><time datetime="2026-12-10T23:39:58Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.optimizer.news">33 profili gioco, backup e ripristino corretti, pulizia RAM più sicura.</span></p>
+              <p class="app-news" data-news-version="5.3.0"><time datetime="2026-12-10T23:39:58Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.optimizer.news">33 profili gioco, backup e ripristino corretti, pulizia RAM più sicura.</span></p>
               <div class="actions">
                 <a class="button" href="progetti/molioptimizer"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliOptimizer</span></a>
-                <a class="button ghost" href="https://github.com/Molinays/MoliOptimizer/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
+                <a class="button ghost" href="progetti/molioptimizer#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliOptimizer</span></a>
               </div>
           </div></div></div>
           <div class="app-stage"><a class="window" data-tilt href="progetti/molioptimizer" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molioptimizer</span></span><img src="assets/img/molioptimizer-piano.webp" srcset="assets/img/molioptimizer-piano-800.webp 800w, assets/img/molioptimizer-piano.webp 1600w" sizes="(max-width: 1000px) 94vw, 800px" width="1600" height="1000" alt="MoliOptimizer: il piano di ottimizzazioni consigliato per il PC, con punteggio, RAM libera e cache recuperabile" data-i18n-alt="alt.optimizer.plan" decoding="async" loading="lazy"></a></div>
@@ -209,10 +207,10 @@
           <h3><button class="app-head" id="app-molidownloader" type="button" aria-expanded="true" aria-controls="app-molidownloader-body"><img src="assets/img/icon-molidownloader.webp" width="36" height="36" alt=""><span>MoliDownloader</span><small data-release-version>5.0.1</small></button></h3>
           <div class="app-inner" id="app-molidownloader-body"><div class="app-body"><div>
               <p data-i18n="project.3.desc">App per Windows mirata sul downloading video, da oltre 1000 siti. Con compressioni, fast cutting e velocità mai viste.</p>
-              <p class="app-news"><time datetime="2026-12-14T00:19:53Z" data-date data-release-date>14 dicembre 2026</time><span data-i18n="app.downloader.news">TikTok con il login del browser, motore più veloce e interfaccia in italiano.</span></p>
+              <p class="app-news" data-news-version="5.0.1"><time datetime="2026-12-14T00:19:53Z" data-date data-release-date>14 dicembre 2026</time><span data-i18n="app.downloader.news">TikTok con il login del browser, motore più veloce e interfaccia in italiano.</span></p>
               <div class="actions">
                 <a class="button" href="progetti/molidownloader"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliDownloader</span></a>
-                <a class="button ghost" href="https://github.com/Molinays/MoliDownloader/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliDownloader</span></a>
+                <a class="button ghost" href="progetti/molidownloader#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliDownloader</span></a>
               </div>
           </div></div></div>
           <div class="app-stage"><a class="window" data-tilt href="progetti/molidownloader" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molidownloader</span></span><img src="assets/img/molidownloader-download.webp" srcset="assets/img/molidownloader-download-800.webp 800w, assets/img/molidownloader-download.webp 1600w" sizes="(max-width: 1000px) 94vw, 800px" width="1600" height="1000" alt="MoliDownloader: il campo per il link, la scelta tra video e audio e la coda dei download" data-i18n-alt="alt.downloader.download" decoding="async" loading="lazy"></a></div>
@@ -221,10 +219,10 @@
           <h3><button class="app-head" id="app-molicompressor" type="button" aria-expanded="true" aria-controls="app-molicompressor-body"><img src="assets/img/icon-molicompressor.webp" width="36" height="36" alt=""><span>MoliCompressor</span><small data-release-version>1.1.0</small></button></h3>
           <div class="app-inner" id="app-molicompressor-body"><div class="app-body"><div>
               <p data-i18n="project.compressor.desc">Compressore di video e foto in serie: trascini una cartella, scegli un preset e vedi avanzamento, tempo rimasto e peso finale previsto. Usa la GPU quando c’è.</p>
-              <p class="app-news"><time datetime="2026-12-10T23:38:12Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.compressor.news">WebM, 10 bit e sottotitoli; le foto si comprimono più alla volta.</span></p>
+              <p class="app-news" data-news-version="1.1.0"><time datetime="2026-12-10T23:38:12Z" data-date data-release-date>11 dicembre 2026</time><span data-i18n="app.compressor.news">WebM, 10 bit e sottotitoli; le foto si comprimono più alla volta.</span></p>
               <div class="actions">
                 <a class="button" href="progetti/molicompressor"><span data-i18n="project.view">Scopri il progetto</span><span class="sr-only"> MoliCompressor</span></a>
-                <a class="button ghost" href="https://github.com/Molinays/MoliCompressor/releases/latest" target="_blank" rel="noopener"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliCompressor</span></a>
+                <a class="button ghost" href="progetti/molicompressor#download"><span data-i18n="project.download">Scarica</span><span class="sr-only"> MoliCompressor</span></a>
               </div>
           </div></div></div>
           <div class="app-stage"><a class="window" data-tilt href="progetti/molicompressor" tabindex="-1"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molicompressor</span></span><img src="assets/img/molicompressor-queue.webp" srcset="assets/img/molicompressor-queue-800.webp 800w, assets/img/molicompressor-queue.webp 1600w" sizes="(max-width: 1000px) 94vw, 800px" width="1600" height="1000" alt="MoliCompressor: la coda con avanzamento, tempo rimasto e peso previsto" data-i18n-alt="alt.compressor.queue" decoding="async" loading="lazy"></a></div>

@@ -230,7 +230,7 @@ function renderPresence(presence) {
   if (avatarDot) avatarDot.className = `avatar-dot ${normalizedStatus}`;
 
   if (user.avatar) {
-    const ext = user.avatar.startsWith('a_') ? 'gif' : 'png';
+    const ext = user.avatar.startsWith('a_') ? 'gif' : 'webp';
     byId('discord-avatar').src = `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${ext}?size=128`;
   }
 
@@ -797,39 +797,131 @@ function renderDates() {
   });
 }
 
-// versione, data e peso presi dall'ultima release pubblica; se GitHub non risponde resta il testo nella pagina
+// Versione, data, novità e file dell'ultima release di ogni app.
+// 1) assets/releases.json, che un workflow aggiorna da solo a ogni nuova versione;
+// 2) ogni tanto una domanda diretta a GitHub, così una release appena uscita si vede subito.
+const RELEASE_CHECK_KEY = 'molinays-release-check';
+const releases = {};
+
+// le stesse regole di .github/scripts/releases.mjs
+function releaseNotes(body) {
+  const plain = (text) => text.replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]+)\]\([^)]*\)/g, '$1').replace(/<[^>]+>/g, '').replace(/[*_`]+/g, '').replace(/\s+/g, ' ').trim();
+  const notes = [];
+  for (const line of String(body || '').split(/\r?\n/)) {
+    if (/^[#*\s]*(file|files|download|downloads|checksum|checksums|sha-?256)[*:\s]*$/i.test(line)) break;
+    const item = line.match(/^[-*+]\s+(.+)$/);
+    if (!item || /\.(exe|appimage|zip|msi|apk)\b/i.test(item[1])) continue;
+    const bold = item[1].match(/^\*\*(.+?)\*\*[\s.:,-]*(.*)$/);
+    const title = bold ? plain(bold[1]).replace(/[.:]$/, '') : '';
+    const text = plain(bold ? bold[2] : item[1]).replace(/^\p{Ll}/u, (letter) => letter.toUpperCase());
+    if (!text.endsWith(':') && (title || text)) notes.push({ title, text });
+  }
+  return notes.slice(0, 4);
+}
+
+function renderRelease(box, release) {
+  const version = release.tag.replace(/^v/, '');
+  box.querySelectorAll('[data-release-version]').forEach((el) => { el.textContent = version; });
+  box.querySelectorAll('time[data-release-date]').forEach((el) => { if (release.date) el.dateTime = release.date; });
+  box.querySelectorAll('[data-asset]').forEach((el) => {
+    const pattern = new RegExp(el.dataset.asset);
+    const asset = (release.assets || []).find((item) => pattern.test(item.name));
+    if (!asset) return;
+    const mb = asset.size / 1048576;
+    el.textContent = mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(asset.size / 1024)} KB`;
+    // il pulsante accanto scarica direttamente quel file
+    const button = el.parentElement.querySelector('a.button');
+    if (button && /^https:\/\/github\.com\/Molinays\//.test(asset.url || '')) {
+      button.href = asset.url;
+      button.removeAttribute('target');
+      const label = button.querySelector('[data-i18n]');
+      label.dataset.i18n = 'project.download';
+      label.textContent = t('project.download');
+    }
+  });
+
+  // le novità scritte a mano valgono per la loro versione: dopo parlano le note della release
+  const news = box.querySelector('[data-news-version]');
+  if (!news || news.dataset.newsVersion === version) return;
+  const notes = release.notes || [];
+  if (news.matches('.app-news')) {
+    const line = news.querySelector('span');
+    line.removeAttribute('data-i18n');
+    line.textContent = notes.slice(0, 2).map((note) => note.title || note.text).map((text) => text.replace(/[.;]$/, '')).join('. ') || t('news.updated');
+    if (!line.textContent.endsWith('.')) line.textContent += '.';
+    return;
+  }
+  const heading = news.querySelector('h2');
+  heading.removeAttribute('data-i18n');
+  heading.textContent = t('page.news', { v: version });
+  const list = news.querySelector('ul');
+  list.className = `news is-in${notes.length && notes.length < 4 ? ' three' : ''}`;
+  list.replaceChildren(...(notes.length ? notes : [{ title: '', text: t('news.updated') }]).map(({ title, text }) => {
+    const item = document.createElement('li');
+    if (title) {
+      const strong = document.createElement('b');
+      strong.textContent = title;
+      item.append(strong);
+    }
+    item.append(text);
+    return item;
+  }));
+}
+
+function applyReleases() {
+  document.querySelectorAll('[data-release]').forEach((box) => {
+    const release = releases[box.dataset.release.split('/')[1]];
+    if (release?.tag) renderRelease(box, release);
+  });
+  renderDates();
+}
+
+// una sola serie di richieste ogni quarto d'ora per browser; se GitHub dice basta, si aspetta un'ora
+async function askGitHub() {
+  const now = Date.now();
+  let next = 0;
+  try { next = Number(localStorage.getItem(RELEASE_CHECK_KEY)) || 0; } catch {}
+  if (now < next) return;
+  let pause = 15 * 60000;
+  const apps = [...new Set([...document.querySelectorAll('[data-release]')].map((box) => box.dataset.release.split('/')[1]))];
+  await Promise.all(apps.map(async (app) => {
+    try {
+      const response = await fetch(`https://api.github.com/repos/Molinays/${app}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
+      if (!response.ok) { pause = 60 * 60000; return; }
+      const data = await response.json();
+      if (releases[app] && new Date(data.published_at) <= new Date(releases[app].date)) return;
+      releases[app] = {
+        tag: data.tag_name,
+        date: data.published_at,
+        notes: releaseNotes(data.body),
+        assets: (data.assets || []).map((asset) => ({ name: asset.name, size: asset.size, url: asset.browser_download_url }))
+      };
+    } catch {}
+  }));
+  try {
+    localStorage.setItem(RELEASE_CHECK_KEY, String(now + pause));
+    sessionStorage.setItem('molinays-releases', JSON.stringify(releases));
+  } catch {}
+  applyReleases();
+}
+
 async function setupReleases() {
   renderDates();
-  onLanguageChange(renderDates);
-  const boxes = [...document.querySelectorAll('[data-release]')];
-  const repos = [...new Set(boxes.map((box) => box.dataset.release))];
-  await Promise.all(repos.map(async (repo) => {
-    const key = `molinays-release-2:${repo}`;
-    let release = null;
-    try { release = JSON.parse(sessionStorage.getItem(key)); } catch {}
-    if (!release) {
-      try {
-        const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
-        if (!response.ok) return;
-        const data = await response.json();
-        release = { tag: data.tag_name, date: data.published_at, assets: (data.assets || []).map((asset) => ({ name: asset.name, size: asset.size })) };
-        sessionStorage.setItem(key, JSON.stringify(release));
-      } catch { if (!release) return; }
+  if (!document.querySelector('[data-release]')) return;
+  onLanguageChange(applyReleases);
+  const root = document.querySelector('script[src*="assets/app.js"]').src.replace(/assets\/app\.js.*$/, '');
+  try {
+    const response = await fetch(`${root}assets/releases.json`, { cache: 'no-cache' });
+    if (response.ok) Object.assign(releases, await response.json());
+  } catch {}
+  // quello che GitHub ha già detto in questa visita, se è più recente del file
+  try {
+    for (const [app, release] of Object.entries(JSON.parse(sessionStorage.getItem('molinays-releases')) || {})) {
+      if (!releases[app] || new Date(release.date) > new Date(releases[app].date)) releases[app] = release;
     }
-    if (!release?.tag) return;
-    boxes.filter((box) => box.dataset.release === repo).forEach((box) => {
-      box.querySelectorAll('[data-release-version]').forEach((el) => { el.textContent = release.tag.replace(/^v/, ''); });
-      box.querySelectorAll('time[data-release-date]').forEach((el) => { if (release.date) el.dateTime = release.date; });
-      box.querySelectorAll('[data-asset]').forEach((el) => {
-        const pattern = new RegExp(el.dataset.asset);
-        const asset = release.assets.find((item) => pattern.test(item.name));
-        if (!asset) return;
-        const mb = asset.size / 1048576;
-        el.textContent = mb >= 1 ? `${mb.toFixed(1)} MB` : `${Math.round(asset.size / 1024)} KB`;
-      });
-    });
-  }));
-  renderDates();
+  } catch {}
+  applyReleases();
+  askGitHub();
 }
 
 // le app: ne resta aperta una sola, e la sua schermata prende il posto di quella di prima

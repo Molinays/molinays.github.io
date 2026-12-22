@@ -1,0 +1,37 @@
+# Tiene aggiornato assets/releases.json: versione, data, novità e file dell'ultima release di ogni app.
+# Fa un commit solo quando esce qualcosa di nuovo. Si può anche lanciare a mano da Actions.
+name: Aggiorna le release
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: releases
+
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GIT_AUTHOR_NAME: Molinays
+      GIT_AUTHOR_EMAIL: 143821050+Molinays@users.noreply.github.com
+      GIT_COMMITTER_NAME: Molinays
+      GIT_COMMITTER_EMAIL: 143821050+Molinays@users.noreply.github.com
+    steps:
+      - uses: actions/checkout@v4
+      - run: node .github/scripts/releases.mjs
+      - name: Pubblica solo se è cambiato qualcosa
+        run: |
+          git add assets/releases.json
+          if git diff --cached --quiet; then echo "Nessuna novità"; exit 0; fi
+          git commit -m "$(cat "$RUNNER_TEMP/messaggio.txt")"
+          git push
+          # i commit fatti da un workflow non fanno ripartire Pages da soli
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

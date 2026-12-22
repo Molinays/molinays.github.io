@@ -7,6 +7,12 @@
    con "sudo theme <colore>".
    ========================================================= */
 
+@font-face { font-family: 'Archivo'; src: url(fonts/archivo.woff2) format('woff2'); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: 'DM Mono'; src: url(fonts/dm-mono-400.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'DM Mono'; src: url(fonts/dm-mono-500.woff2) format('woff2'); font-weight: 500; font-display: swap; }
+/* finché Archivo non arriva, Arial con le stesse misure: niente salti */
+@font-face { font-family: 'Archivo prima'; src: local('Arial Black'), local('Arial'); font-weight: 800 900; size-adjust: 104%; }
+
 :root {
   color-scheme: dark;
   --bg: #050506;
@@ -23,7 +29,7 @@
   --blue-strong: rgba(20, 99, 255, .5);
   --blue-faint: rgba(20, 99, 255, .07);
   --on-accent: #050506;
-  --sans: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --sans: 'Archivo', 'Archivo prima', 'Segoe UI', system-ui, sans-serif;
   --mono: 'DM Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
   --section: clamp(64px, 7vw, 104px);
   --header: 68px;
@@ -496,7 +502,7 @@ a.window:hover, .app-stage .window:hover { border-color: var(--blue2); }
 .fx-ready:not(.motion-off) .hero-shot { animation: wipe 1s var(--spring) both; }
 
 .page-section { padding-top: clamp(56px, 6vw, 88px); }
-.page-section > h2 { margin: 0 0 24px; font-size: clamp(27px, 3vw, 42px); font-weight: 900; font-stretch: 120%; letter-spacing: -.04em; }
+.page-section h2 { margin: 0 0 24px; font-size: clamp(27px, 3vw, 42px); font-weight: 900; font-stretch: 120%; letter-spacing: -.04em; }
 
 .news { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0 28px; margin: 0; padding: 0; list-style: none; }
 .news.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -512,6 +518,8 @@ a.window:hover, .app-stage .window:hover { border-color: var(--blue2); }
 .gallery figure { margin: 0; min-width: 0; }
 .gallery figcaption { margin-top: 10px; font-size: 15px; color: var(--muted); }
 .gallery a.window { cursor: zoom-in; }
+.gallery figure:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: end; gap: 32px; }
+.gallery figure:only-child figcaption { margin: 0; padding-top: 14px; border-top: 1px solid var(--blue2); color: var(--ink); font-size: 20px; font-weight: 700; }
 
 .downloads { margin: 0; padding: 0; list-style: none; }
 .downloads li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 8px 28px; padding: 18px 0; border-top: 1px solid var(--line); }
@@ -699,7 +707,8 @@ a.window:hover, .app-stage .window:hover { border-color: var(--blue2); }
   --blur: blur(18px) saturate(1.5);
 }
 
-.voltage { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.voltage { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity 1.2s ease; }
+.voltage.is-on { opacity: 1; }
 html:not(.has-light) body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: radial-gradient(60vmax 40vmax at 85% 10%, color-mix(in srgb, var(--blue) 30%, transparent), transparent 70%), radial-gradient(50vmax 40vmax at 10% 90%, color-mix(in srgb, var(--blue) 18%, transparent), transparent 70%); }
 
 .topbar::before { background: var(--glass); border-bottom-color: var(--edge); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); }
@@ -890,6 +899,8 @@ html.is-down, html.is-down[data-theme] { --blue: #b3122a !important; --blue2: #f
   .wrap { width: calc(100% - 36px); }
   .features, .gallery, .others, .others.four, .field-row, .timeline, .news, .news.three { grid-template-columns: minmax(0, 1fr); }
   .timeline { gap: 24px; }
+  .gallery figure:only-child { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .gallery figure:only-child figcaption { padding: 0; border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
   .others a + a { border-left: 0; border-top: 1px solid var(--line); }
   .motion-toggle { min-width: 40px; padding-inline: 12px; }
   .lang-globe { display: none; }

@@ -1,11 +1,21 @@
-/* Il puzzle di MoliChess in home: il finale di Morphy contro il duca Karl e il conte Isouard
-   (Parigi, 1858). Matto in due: si gioca con un clic, trascinando i pezzi o da tastiera. */
+/* I puzzle di MoliChess in home. Si comincia dal finale di Morphy contro il duca Karl e il conte
+   Isouard (Parigi, 1858), poi altri cinque dal database dell'app, sempre più difficili.
+   Tutti matti in due col Bianco: si gioca con un clic, trascinando i pezzi o da tastiera. */
 (() => {
   const root = byId('puzzle');
   if (!root) return;
 
-  const START = '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4';
-  const LINE = [['b3', 'b8'], ['d7', 'b8'], ['d1', 'd8']];
+  const PUZZLES = [
+    { fen: '4kb1r/p2n1ppp/4q3/4p1B1/4P3/1Q6/PPP2PPP/2KR4', line: 'b3b8 d7b8 d1d8' },
+    { level: 1090, fen: 'r3kb1r/pp1b1ppp/4P3/3P3Q/1np2p2/2P1B3/PP1N1PPP/R3KB1R', line: 'h5f7 e8d8 f7d7' },
+    { level: 1500, fen: '5b1r/1Q2p3/6pp/5k2/3pN3/5K1n/PP5P/7R', line: 'b7d5 e7e5 d5d7' },
+    { level: 1800, fen: '3Q1r2/5Nkp/4B1p1/8/8/2K1p3/5n1P/4R3', line: 'd8d4 g7g8 d4h8' },
+    { level: 2030, fen: 'r2qkbnr/ppp2ppp/2np4/4N3/2B1P1b1/2N5/PPPP1PPP/R1BbK2R', line: 'c4f7 e8e7 c3d5' },
+    { level: 2210, fen: '8/pp2p2k/3p3p/5P2/1p2P1R1/2r1Q1P1/q3N1K1/3R4', line: 'e3h6 h7h6 d1h1' }
+  ];
+  const lineOf = (puzzle) => puzzle.line.split(' ').map((move) => [move.slice(0, 2), move.slice(2, 4)]);
+  let number = 0;
+  let LINE = lineOf(PUZZLES[0]);
   const FILES = 'abcdefgh';
   const index = (name) => (8 - Number(name[1])) * 8 + FILES.indexOf(name[0]);
   const nameOf = (i) => FILES[i % 8] + (8 - Math.floor(i / 8));
@@ -13,11 +23,12 @@
   const boardEl = byId('puzzle-board');
   const statusEl = byId('puzzle-status');
   const hintButton = byId('puzzle-hint');
+  const storyEl = byId('puzzle-story');
 
   let board = [];
   let step = 0;
   let selected = -1;
-  let cursor = index('b3');
+  let cursor = 0;
   let busy = false;
   let solved = false;
   let last = [];
@@ -100,6 +111,13 @@
     });
   }
 
+  // matto: re sotto scacco e nessuna mossa che lo salvi
+  function isMate(cells) {
+    const king = cells.indexOf('k');
+    const attacked = cells.some((piece, i) => piece && isWhite(piece) && reach(cells, i, true).includes(king));
+    return attacked && !cells.some((piece, i) => piece && !isWhite(piece) && legal(cells, i).length);
+  }
+
   /* ---------- disegno ---------- */
 
   const squares = Array.from({ length: 64 }, (_, i) => {
@@ -133,7 +151,11 @@
     });
     statusEl.textContent = t(message);
     root.classList.toggle('is-solved', solved);
-    hintButton.disabled = solved;
+    // risolto uno, il pulsante dell'aiutino porta al prossimo
+    hintButton.textContent = t(solved ? 'puzzle.another' : 'puzzle.hint');
+    hintButton.classList.toggle('ghost', !solved);
+    const { level } = PUZZLES[number];
+    storyEl.textContent = level ? t('puzzle.from', { n: number + 1, total: PUZZLES.length, level }) : t('puzzle.story');
   }
 
   function say(key) {
@@ -179,7 +201,9 @@
     busy = true;
     hinted = false;
     cursor = to;
-    if (from !== goodFrom || to !== goodTo) {
+    // l'ultima mossa può averne di equivalenti: vale qualunque matto
+    const good = (from === goodFrom && to === goodTo) || (step === LINE.length - 1 && isMate(moved(board, from, to)));
+    if (!good) {
       const before = board;
       const lastBefore = last;
       play(from, to, slide);
@@ -197,7 +221,7 @@
     step += 1;
     if (step === LINE.length) {
       solved = true;
-      message = 'puzzle.solved';
+      message = number ? 'puzzle.mate' : 'puzzle.solved';
       paint();
       busy = false;
       // l'onda parte quando la torre è arrivata
@@ -227,12 +251,13 @@
 
   function reset() {
     run += 1;
-    board = parse(START);
+    LINE = lineOf(PUZZLES[number]);
+    board = parse(PUZZLES[number].fen);
     step = 0;
     selected = -1;
     last = [];
     busy = solved = hinted = false;
-    cursor = index('b3');
+    cursor = index(LINE[0][0]);
     message = 'puzzle.start';
     paint();
   }
@@ -302,10 +327,15 @@
 
   byId('puzzle-reset').addEventListener('click', reset);
   hintButton.addEventListener('click', () => {
-    if (busy || solved) return;
+    if (busy) return;
+    if (solved) {
+      number = (number + 1) % PUZZLES.length;
+      reset();
+      return;
+    }
     hinted = true;
     selected = -1;
-    message = step ? 'puzzle.hint2' : 'puzzle.hint1';
+    message = number ? 'puzzle.hintAny' : (step ? 'puzzle.hint2' : 'puzzle.hint1');
     paint();
   });
   onLanguageChange(paint);

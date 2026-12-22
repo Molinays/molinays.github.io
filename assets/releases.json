@@ -1,0 +1,147 @@
+{
+ "MoliChess": {
+  "tag": "v1.2.13",
+  "date": "2026-12-20T16:19:08Z",
+  "notes": [
+   {
+    "title": "",
+    "text": "I messaggi di abbinamento vengono ripetuti se si perdono per strada"
+   },
+   {
+    "title": "",
+    "text": "Corretto il caso in cui i due giocatori si invitavano a vicenda e continuavano a ricominciare la ricerca"
+   },
+   {
+    "title": "",
+    "text": "Se un tentativo fallisce, la schermata di ricerca ne scrive il motivo"
+   }
+  ],
+  "assets": [
+   {
+    "name": "MoliChess-1.2.13-portable.exe",
+    "size": 10179072,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.2.13/MoliChess-1.2.13-portable.exe"
+   },
+   {
+    "name": "MoliChess_1.2.13_x64-setup.exe",
+    "size": 7619453,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.2.13/MoliChess_1.2.13_x64-setup.exe"
+   }
+  ]
+ },
+ "MoliOptimizer": {
+  "tag": "v5.3.0",
+  "date": "2026-12-10T23:39:58Z",
+  "notes": [
+   {
+    "title": "",
+    "text": "Fixed backup and restore"
+   },
+   {
+    "title": "",
+    "text": "33 game profiles"
+   },
+   {
+    "title": "",
+    "text": "Safer RAM Gaming cleanup (anti-cheat, games and streaming apps are left alone)"
+   }
+  ],
+  "assets": [
+   {
+    "name": "MoliOptimizer.exe",
+    "size": 1168384,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizer.exe"
+   },
+   {
+    "name": "MoliOptimizerFast-EN.exe",
+    "size": 390656,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizerFast-EN.exe"
+   },
+   {
+    "name": "MoliOptimizerFast-IT.exe",
+    "size": 336384,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizerFast-IT.exe"
+   }
+  ]
+ },
+ "MoliDownloader": {
+  "tag": "v5.0.1",
+  "date": "2026-12-14T00:19:53Z",
+  "notes": [
+   {
+    "title": "Torna l'interfaccia di prima",
+    "text": "Con la modalità semplice e quella avanzata. Ora è più scura, con angoli vivi e il blu di sempre."
+   },
+   {
+    "title": "Tutto in italiano",
+    "text": ""
+   }
+  ],
+  "assets": [
+   {
+    "name": "latest.yml",
+    "size": 355,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/latest.yml"
+   },
+   {
+    "name": "MoliDowloader-5.0.1.exe",
+    "size": 170789248,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-5.0.1.exe"
+   },
+   {
+    "name": "MoliDowloader-Setup-5.0.1.exe",
+    "size": 186153479,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-Setup-5.0.1.exe"
+   },
+   {
+    "name": "MoliDowloader-Setup-5.0.1.exe.blockmap",
+    "size": 194876,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-Setup-5.0.1.exe.blockmap"
+   }
+  ]
+ },
+ "MoliCompressor": {
+  "tag": "v1.1.0",
+  "date": "2026-12-10T23:38:12Z",
+  "notes": [
+   {
+    "title": "",
+    "text": "Vertical photos and videos keep the right orientation"
+   },
+   {
+    "title": "",
+    "text": "New outputs and options: WebM, subtitles, 10-bit video, Opus 5.1"
+   },
+   {
+    "title": "",
+    "text": "Photo EXIF data is handled"
+   },
+   {
+    "title": "",
+    "text": "Faster queue, with photos processed in parallel"
+   }
+  ],
+  "assets": [
+   {
+    "name": "latest.json",
+    "size": 735,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/latest.json"
+   },
+   {
+    "name": "MoliCompressor_1.1.0_portable.exe",
+    "size": 68446720,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_portable.exe"
+   },
+   {
+    "name": "MoliCompressor_1.1.0_x64-setup.exe",
+    "size": 61446844,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_x64-setup.exe"
+   },
+   {
+    "name": "MoliCompressor_1.1.0_x64-setup.exe.sig",
+    "size": 444,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_x64-setup.exe.sig"
+   }
+  ]
+ }
+}

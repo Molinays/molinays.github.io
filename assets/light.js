@@ -66,7 +66,8 @@
   document.body.prepend(canvas);
   document.documentElement.classList.add('has-light');
 
-  let quality = .5;
+  const small = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+  let quality = small ? .3 : .5;
   let deep = [0, 0, 0];
   let bright = [0, 0, 0];
   let deepTo = null;
@@ -109,7 +110,7 @@
   function tick(now) {
     frame = requestAnimationFrame(tick);
     const gap = now - last;
-    if (gap < 30) return; // trenta fotogrammi al secondo bastano, e il resto della pagina respira
+    if (gap < (small ? 46 : 30)) return; // trenta fotogrammi al secondo bastano (venti sul telefono), e il resto della pagina respira
     last = now;
     // se il PC fatica si disegna più piccolo, invece di rallentare la pagina
     slow = gap > 55 && gap < 400 ? slow + 1 : Math.max(0, slow - .5);
@@ -146,5 +147,9 @@
   new MutationObserver(() => { if (!frame) { readColors(); draw(0); } }).observe(document.documentElement, { attributes: true, attributeFilter: ['style', 'class'] });
   canvas.addEventListener('webglcontextlost', () => { cancelAnimationFrame(frame); canvas.remove(); document.documentElement.classList.remove('has-light'); });
   resize();
-  run();
+  // prima la pagina, poi la luce: sale in dissolvenza quando il browser è libero
+  const begin = () => { run(); canvas.classList.add('is-on'); };
+  const soon = () => ('requestIdleCallback' in window ? requestIdleCallback(begin, { timeout: 900 }) : setTimeout(begin, 200));
+  if (document.readyState === 'complete') soon();
+  else addEventListener('load', soon, { once: true });
 })();
