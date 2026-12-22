@@ -1,6 +1,5 @@
 /* Movimento del sito: le lettere del titolo che si staccano e tornano al loro posto,
-   le comparse delle sezioni e l'inclinazione di card e schermate.
-   Quando nessuno tocca niente, non si muove niente. */
+   le comparse delle sezioni, la luce che corre nelle icone. */
 (() => {
   const root = document.documentElement;
   const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
@@ -41,7 +40,7 @@
       const damp = Math.pow(.78, dt);
       let moving = false;
       for (const letter of letters) {
-        let tx = 0, ty = 0, tr = 0;
+        let tx = 0, ty = 0, tr = 0, near = 0;
         if (held && held.letter === letter) {
           tx = held.dx;
           ty = held.dy;
@@ -50,6 +49,7 @@
           const away = homeOf(letter) - pointerX;
           const pull = Math.max(0, 1 - Math.abs(away) / 150);
           ty = -26 * pull * pull;
+          near = pull;
           tr = clamp(away / 12, -7, 7) * pull;
         }
         letter.vx = (letter.vx + (tx - letter.x) * .11 * dt) * damp;
@@ -68,9 +68,10 @@
         }
         letter.el.style.translate = `${letter.x.toFixed(2)}px ${letter.y.toFixed(2)}px`;
         letter.el.style.rotate = `${letter.r.toFixed(2)}deg`;
-        letter.el.classList.toggle('is-loose', Math.hypot(letter.x, letter.y) > 7);
+        letter.el.classList.toggle('is-loose', held?.letter === letter);
+        letter.el.style.setProperty('--heat', (near * .8).toFixed(2));
       }
-      frame = moving ? requestAnimationFrame(step) : 0;
+      frame = moving || held ? requestAnimationFrame(step) : 0;
     }
 
     function wake() {
@@ -87,6 +88,7 @@
       for (const letter of letters) {
         letter.x = letter.y = letter.r = letter.vx = letter.vy = letter.vr = 0;
         letter.el.style.translate = letter.el.style.rotate = '';
+        letter.el.style.removeProperty('--heat');
         letter.el.classList.remove('is-loose');
       }
     }
@@ -132,6 +134,11 @@
           [{ transform: `translateY(-.45em) rotate(${i % 2 ? 12 : -12}deg)`, opacity: 0 }, { transform: 'none', opacity: 1 }],
           { duration: 650, delay: start + i * 55, easing: 'cubic-bezier(.2, 1.35, .4, 1)', fill: 'backwards' }
         );
+        // e si accendono come un'insegna al neon
+        letter.el.animate(
+          [{ '--heat': 1, filter: 'brightness(.25)' }, { filter: 'brightness(1.5)', offset: .15 }, { filter: 'brightness(.3)', offset: .25 }, { filter: 'brightness(1.4)', offset: .4 }, { filter: 'brightness(.6)', offset: .5 }, { filter: 'none' }],
+          { duration: 750, delay: start + 250 + i * 70, fill: 'backwards' }
+        );
       });
     }
   }
@@ -171,8 +178,23 @@
     });
   }
 
+  // le icone restano disegnate: sopra corre una luce, che entra ed esce in dissolvenza
+  function setupIcons() {
+    $$('.life-icon').forEach((icon) => {
+      const spark = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      spark.setAttribute('class', 'spark');
+      spark.append(...$$('path', icon).map((path) => {
+        const copy = path.cloneNode();
+        copy.removeAttribute('class');
+        return copy;
+      }));
+      icon.append(spark);
+    });
+  }
+
   root.classList.add('fx-ready');
   $$('[data-loose]').forEach(setupLoose);
   setupRise();
   setupTilt();
+  setupIcons();
 })();

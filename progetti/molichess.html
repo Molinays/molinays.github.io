@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="it" class="skip-boot">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050506">
+  <title data-i18n="h.title">MoliChess, scacchi per Windows in italiano</title>
+  <meta name="description" data-i18n-content="h.meta" content="MoliChess è un’app di scacchi gratuita per Windows, in italiano: bot da 100 a 3200 Elo, partite online, revisione delle mosse, 560 puzzle e percorso di studio.">
+  <link rel="canonical" href="https://molinays.github.io/progetti/molichess">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Molinays">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="MoliChess, scacchi per Windows in italiano">
+  <meta property="og:description" content="MoliChess è un’app di scacchi gratuita per Windows, in italiano: bot da 100 a 3200 Elo, partite online, revisione delle mosse, 560 puzzle e percorso di studio.">
+  <meta property="og:url" content="https://molinays.github.io/progetti/molichess">
+  <meta property="og:image" content="https://molinays.github.io/assets/img/og/molichess.png?v=4">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=133">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=133">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css?v=133">
+  <script>try{var d=document.documentElement;if(localStorage.getItem('molinays-motion')==='off')d.classList.add('motion-off','skip-boot');}catch(e){}</script>
+  <noscript><style>.boot, .puzzle { display: none }</style></noscript>
+
+  <script src="../assets/i18n.js?v=133" defer></script>
+  <script src="../assets/app.js?v=133" defer></script>
+  <script src="../assets/motion.js?v=133" defer></script>
+  <script src="../assets/light.js?v=133" defer></script>
+  <script src="../assets/crash.js?v=133" defer></script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MoliChess", "operatingSystem": "Windows 10, Windows 11", "applicationCategory": "GameApplication", "url": "https://molinays.github.io/progetti/molichess", "downloadUrl": "https://github.com/Molinays/MoliChess/releases/latest", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "author": {"@type": "Person", "name": "Molinays", "url": "https://molinays.github.io/"}}</script>
+</head>
+<body>
+  <a class="skip-link" href="#contenuto" data-i18n="skip">Salta al contenuto</a>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-logo">Molinays<span>.</span></div>
+    <div class="boot-line"><i id="boot-fill"></i></div>
+    <div class="boot-meta">
+      <span>Dossando ItzCrih</span>
+      <span id="boot-value">000%</span>
+    </div>
+  </div>
+
+  <header class="wrap topbar">
+    <a class="brand" href="/">Molinays<span>.</span></a>
+
+    <nav class="nav" data-i18n-aria-label="nav.label" aria-label="Navigazione">
+      <a href="/#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="/#lavori" data-i18n="nav.works">Altri lavori</a>
+      <a href="/#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="/#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+
+    <div class="top-actions">
+      <button class="motion-toggle" id="motion-toggle" type="button" aria-pressed="true" data-i18n-aria-label="motion.label" aria-label="Animazioni" data-i18n-title="motion.title" title="Accendi o spegni le animazioni">
+        <i aria-hidden="true"><b></b></i><span data-i18n="motion.label">Animazioni</span>
+      </button>
+      <button class="lang-toggle" id="lang-toggle" type="button" aria-label="Passa all’inglese" title="Passa all’inglese">
+        <svg class="lang-globe" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18M12 3c2.6 2.5 4 5.6 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.6-4-9s1.4-6.5 4-9Z"/>
+        </svg>
+        <span class="lang-pair" aria-hidden="true">
+          <b id="lang-current">IT</b>
+          <i>⇄</i>
+          <span id="lang-next">EN</span>
+        </span>
+      </button>
+
+      <div class="top-status">
+        <i class="online" id="top-status-dot"></i>
+        <span id="top-status-text">STATUS : ONLINE</span>
+      </div>
+
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Apri menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" data-i18n-aria-label="nav.label" aria-label="Navigazione" hidden>
+      <a href="/#progetti" data-i18n="nav.projects">Progetti</a>
+      <a href="/#lavori" data-i18n="nav.works">Altri lavori</a>
+      <a href="/#percorso" data-i18n="nav.journey">Percorso</a>
+      <a href="/#contatti" data-i18n="nav.contact">Contatti</a>
+    </nav>
+  </header>
+
+  <span class="sr-only" id="lang-status" role="status" aria-live="polite"></span>
+
+  <main id="top">
+    <nav class="wrap breadcrumb" data-i18n-aria-label="page.breadcrumb" aria-label="Percorso della pagina">
+      <a href="/">~</a> / <a href="/#progetti">progetti</a> / <span aria-current="page">molichess</span>
+    </nav>
+
+    <div class="wrap page-head" id="contenuto" data-release="Molinays/MoliChess">
+      <div>
+        <img class="page-icon" src="../assets/img/icon-molichess.svg" width="52" height="52" alt="">
+        <h1>MoliChess<span>.</span></h1>
+        <p class="lead" data-i18n="h.lead">Giochi contro 17 bot o contro un amico, poi il coach ti spiega dove hai sbagliato. Tutto in italiano e sul tuo PC.</p>
+        <div class="actions">
+          <a class="button" href="#download"><span data-i18n="project.download">Scarica</span></a>
+          <a class="button ghost" href="https://github.com/Molinays/MoliChess" target="_blank" rel="noopener">GitHub</a>
+        </div>
+        <dl class="facts"><div><dt data-i18n="page.version">Versione</dt><dd data-release-version>1.2.13</dd></div><div><dt data-i18n="page.platform">Piattaforma</dt><dd>Windows 10, 11 (x64)</dd></div><div><dt data-i18n="page.lang">Lingua</dt><dd><span data-i18n="page.italian">Italiano</span></dd></div></dl>
+      </div>
+      <figure class="hero-shot"><a class="window" data-tilt data-zoom data-i18n-title="page.zoom" title="Ingrandisci" href="../assets/img/molichess-revisione.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molichess</span></span><img src="../assets/img/molichess-revisione.webp" srcset="../assets/img/molichess-revisione-800.webp 800w, ../assets/img/molichess-revisione.webp 1600w" sizes="(max-width: 1000px) 94vw, 730px" width="1600" height="1000" alt="MoliChess: la revisione di una partita, con una mossa brillante spiegata dal coach" data-i18n-alt="alt.chess.review" decoding="async" fetchpriority="high"></a></figure>
+    </div>
+
+    <section class="wrap page-section" aria-labelledby="h-news">
+      <h2 id="h-news" data-i18n="h.news">Novità della 1.2.13</h2>
+      <ul class="news" data-reveal>
+        <li><b data-i18n="h.n1.t">Online più robusto</b><span data-i18n="h.n1.d">I messaggi di abbinamento persi vengono ripetuti e due giocatori non si invitano più a vuoto.</span></li>
+        <li><b data-i18n="h.n2.t">10 relay invece di 5</b><span data-i18n="h.n2.d">Trovarsi tra reti diverse è più facile, anche con l’orologio del PC sbagliato.</span></li>
+        <li><b data-i18n="h.n3.t">Codice privato</b><span data-i18n="h.n3.d">Scrivete lo stesso codice e vi abbinate solo tra voi, senza limiti di Elo.</span></li>
+        <li><b data-i18n="h.n4.t">Errori spiegati</b><span data-i18n="h.n4.d">Se un tentativo di abbinamento fallisce, la schermata ne scrive il motivo.</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-features">
+      <h2 id="h-features" data-i18n="page.features">Cosa fa</h2>
+      <dl class="features">
+        <div><dt data-i18n="h.f1.t">17 bot</dt><dd data-i18n="h.f1.d">Da Ciuffo (100 Elo) a Nucleo (3200), ognuno col suo carattere. Oppure scegli tu la forza.</dd></div>
+        <div><dt data-i18n="h.f2.t">Revisione delle mosse</dt><dd data-i18n="h.f2.d">Stockfish analizza la partita e il coach commenta le mosse: brillanti, errori e momenti chiave.</dd></div>
+        <div><dt data-i18n="h.f3.t">560 puzzle</dt><dd data-i18n="h.f3.d">Dal livello 400 al 2800, verificati con Stockfish. C’è anche il Puzzle Rush da 3 minuti.</dd></div>
+        <div><dt data-i18n="h.f4.t">Percorso da 100 a 2500</dt><dd data-i18n="h.f4.d">56 lezioni con esercizi, finali da giocare e abitudini di allenamento per ogni livello.</dd></div>
+        <div><dt data-i18n="h.f5.t">249 linee di apertura</dt><dd data-i18n="h.f5.d">Con idee e piani, da studiare e allenare mossa per mossa.</dd></div>
+        <div><dt data-i18n="h.f6.t">Online da PC a PC</dt><dd data-i18n="h.f6.d">In rete locale o via internet. Se l’app si chiude, hai 30 secondi per rientrare in partita.</dd></div>
+      </dl>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-screens">
+      <h2 id="h-screens" data-i18n="page.screens">Schermate</h2>
+      <div class="gallery" data-reveal>
+        <figure><a class="window" data-zoom data-i18n-title="page.zoom" title="Ingrandisci" href="../assets/img/molichess-puzzle.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molichess</span></span><img src="../assets/img/molichess-puzzle.webp" srcset="../assets/img/molichess-puzzle-800.webp 800w, ../assets/img/molichess-puzzle.webp 1600w" sizes="(max-width: 640px) 94vw, 628px" width="1600" height="1000" alt="MoliChess: i puzzle divisi per tema" data-i18n-alt="alt.chess.puzzle" decoding="async" loading="lazy"></a><figcaption data-i18n="h.s2">Puzzle per tema</figcaption></figure>
+        <figure><a class="window" data-zoom data-i18n-title="page.zoom" title="Ingrandisci" href="../assets/img/molichess-percorso.webp"><span class="window-bar"><i aria-hidden="true"></i><span>~/progetti/molichess</span></span><img src="../assets/img/molichess-percorso.webp" srcset="../assets/img/molichess-percorso-800.webp 800w, ../assets/img/molichess-percorso.webp 1600w" sizes="(max-width: 640px) 94vw, 628px" width="1600" height="1000" alt="MoliChess: il percorso di studio da 100 a 2500 Elo" data-i18n-alt="alt.chess.learn" decoding="async" loading="lazy"></a><figcaption data-i18n="h.s3">Percorso di studio</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="wrap page-section" id="download" aria-labelledby="h-download" data-release="Molinays/MoliChess">
+      <h2 id="h-download" data-i18n="page.download">Download</h2>
+      <ul class="downloads">
+        <li>
+          <div><strong data-i18n="md.d.setup">Installer</strong><small data-i18n="h.d.setup.n">Si installa sul PC</small></div>
+          <span class="size" data-asset="setup\.exe$">7.3 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliChess/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span><span class="sr-only">: Installer</span></a>
+        </li>
+        <li>
+          <div><strong data-i18n="md.d.portable">Portable</strong><small data-i18n="h.d.portable.n">Si avvia senza installare, i dati restano accanto al file</small></div>
+          <span class="size" data-asset="portable\.exe$">9.7 MB</span>
+          <a class="button ghost" href="https://github.com/Molinays/MoliChess/releases/latest" target="_blank" rel="noopener"><span data-i18n="page.get">Scarica da GitHub</span><span class="sr-only">: Portable</span></a>
+        </li>
+      </ul>
+      <p class="releases-link"><a class="text-link" href="https://github.com/Molinays/MoliChess/releases" target="_blank" rel="noopener"><span data-i18n="page.releases">Tutte le versioni</span></a></p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-req">
+      <h2 id="h-req" data-i18n="page.requirements">Requisiti e licenza</h2>
+      <p class="note" data-i18n="h.req">Windows 10 o 11 a 64 bit con WebView2, già presente sui sistemi aggiornati. Per giocare online serve la stessa versione su entrambi i PC; con la connessione diretta l’avversario può vedere il tuo indirizzo IP. L’app non è firmata: Windows può chiedere conferma al primo avvio. Stockfish è distribuito con licenza GPLv3, i pezzi sono il set cburnett (CC BY-SA 3.0 / GPL). MoliChess non è affiliato a chess.com.</p>
+    </section>
+
+    <section class="wrap page-section" aria-labelledby="h-others">
+      <h2 id="h-others" data-i18n="page.others">Altri progetti</h2>
+      <div class="others">
+        <a href="molioptimizer"><img src="../assets/img/icon-molioptimizer.webp" width="38" height="38" alt=""><span>MoliOptimizer</span></a>
+        <a href="molidownloader"><img src="../assets/img/icon-molidownloader.webp" width="38" height="38" alt=""><span>MoliDownloader</span></a>
+        <a href="molicompressor"><img src="../assets/img/icon-molicompressor.webp" width="38" height="38" alt=""><span>MoliCompressor</span></a>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" data-i18n-aria-label="page.screens" aria-label="Schermate">
+    <img alt="">
+    <button type="button" data-i18n="page.closeImage">Chiudi immagine</button>
+  </dialog>
+
+  <footer class="wrap footer">
+    <span data-i18n="footer.copy">© 2026 Molinays. Tutti i diritti riservati.</span>
+    <button id="terminal-launch" type="button" data-i18n="footer.terminal">[ apri terminale ]</button>
+    <a href="#top" data-i18n="footer.top">Torna su ↑</a>
+  </footer>
+
+  <!-- TERMINALE -->
+  <dialog class="terminal" id="terminal" data-i18n-aria-label="terminal.label" aria-label="Terminale Arch interattivo">
+    <div class="terminal-bar">
+      <button class="terminal-close" id="terminal-close" type="button" data-i18n-aria-label="terminal.close" aria-label="Chiudi terminale">
+        <span aria-hidden="true"></span>
+      </button>
+      <span class="terminal-title">root@molios: ~</span>
+    </div>
+    <div class="terminal-output" id="terminal-output" aria-live="polite"></div>
+    <form class="terminal-form" id="terminal-form">
+      <label for="terminal-input"><span>root@molios</span> <b>~</b> $</label>
+      <input id="terminal-input" autocomplete="off" autocapitalize="off" spellcheck="false" data-i18n-aria-label="terminal.input" aria-label="Comando terminale">
+    </form>
+  </dialog>
+
+  <!-- SYS.ERROR -->
+  <dialog class="crash" id="crash" aria-labelledby="crash-title">
+    <div>
+      <h2 id="crash-title">Kernel panic</h2>
+      <p data-i18n="crash.text">Te l’avevo detto di non cliccare. È saltata la corrente e l’insegna sta perdendo i pezzi.</p>
+      <ol id="crash-log"></ol>
+      <div class="actions">
+        <button class="button" id="crash-repair" type="button" data-i18n="crash.repair">Ripara</button>
+        <button class="button ghost" id="crash-terminal" type="button" data-i18n="crash.terminal">Apri il terminale</button>
+      </div>
+      <button class="crash-close" id="crash-close" type="button" data-i18n-aria-label="crash.close" aria-label="Chiudi e guarda i danni"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2 2 16"/></svg></button>
+    </div>
+  </dialog>
+  <div class="crash-strip" id="crash-strip" hidden>
+    <span id="crash-strip-text" role="status"></span>
+    <button class="button" id="crash-strip-repair" type="button" data-i18n="crash.repair">Ripara</button>
+  </div>
+</body>
+</html>

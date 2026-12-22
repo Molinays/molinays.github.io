@@ -154,7 +154,6 @@ function markPresenceUnavailable() {
   presenceFailed = true;
   if (!byId('presence-text')) return;
   byId('presence-text').textContent = t('presence.unavailable');
-  byId('discord-state').textContent = t('presence.unreachable');
   
   const presenceDot = byId('presence-dot');
   const avatarDot = byId('avatar-dot');
@@ -222,7 +221,6 @@ function renderPresence(presence) {
   
   byId('discord-name').textContent = user.global_name || user.username || 'Molinays';
   byId('discord-handle').textContent = `@${user.username || 'molinays'}`;
-  byId('discord-state').textContent = statusLabel(normalizedStatus);
   byId('presence-text').textContent = statusLabel(normalizedStatus);
   
   const presenceDot = byId('presence-dot');
@@ -316,19 +314,19 @@ function mixRgb(from, to, weight) {
 function setupTerminal() {
   const dialog=byId('terminal'),form=byId('terminal-form'),input=byId('terminal-input'),output=byId('terminal-output');
   if(!dialog)return;
-  const colors={blue:['#2784ff','#65c7ff','rgba(39,132,255,.3)'],green:['#20bd70','#83f3a5','rgba(32,189,112,.3)'],purple:['#925cff','#d0aaff','rgba(146,92,255,.3)'],red:['#e64b59','#ff9b9b','rgba(230,75,89,.3)'],amber:['#d6921e','#ffd36f','rgba(214,146,30,.3)'],yellow:['#e6c31d','#ffe680','rgba(230,195,29,.3)'],pink:['#df4ca7','#ff9de2','rgba(223,76,167,.3)'],cyan:['#00a6b7','#77f0f4','rgba(0,166,183,.3)']};
-  const initialTheme=['#2784ff','#65c7ff','rgba(39,132,255,.3)'];
+  const colors={blue:['#1463ff','#4aa8ff'],green:['#20bd70','#83f3a5'],purple:['#925cff','#d0aaff'],red:['#e64b59','#ff9b9b'],amber:['#d6921e','#ffd36f'],yellow:['#e6c31d','#ffe680'],pink:['#df4ca7','#ff9de2'],cyan:['#00a6b7','#77f0f4']};
+  const initialTheme=['#1463ff','#4aa8ff'];
   const THEME_KEY='molinays-theme';
   const rememberTheme=(name)=>{try{name?sessionStorage.setItem(THEME_KEY,name):sessionStorage.removeItem(THEME_KEY);}catch{}};
   function setThemeAccents(theme){const rgb=theme[0].match(/[\da-f]{2}/gi).map(value=>parseInt(value,16));document.documentElement.style.setProperty('--blue-soft',`rgba(${rgb.join(',')},.14)`);document.documentElement.style.setProperty('--blue-mid',`rgba(${rgb.join(',')},.3)`);document.documentElement.style.setProperty('--blue-strong',`rgba(${rgb.join(',')},.5)`);document.documentElement.style.setProperty('--blue-faint',`rgba(${rgb.join(',')},.07)`);}
   function applySurfaces(accent){
     const root=document.documentElement.style;
     const base=hexToRgb(accent);
-    const bg=mixRgb(hexToRgb('#070a12'),base,.17);
-    const line=mixRgb(base,{r:255,g:255,b:255},.55);
-    root.setProperty('--bg',`rgb(${bg.r}, ${bg.g}, ${bg.b})`);
-    root.setProperty('--bg-soft',`rgb(${mixRgb(hexToRgb('#0a1220'),base,.15).r}, ${mixRgb(hexToRgb('#0a1220'),base,.15).g}, ${mixRgb(hexToRgb('#0a1220'),base,.15).b})`);
-    root.setProperty('--line',`rgba(${line.r}, ${line.g}, ${line.b}, .17)`);
+    const tint=(name,hex,weight)=>{const c=mixRgb(hexToRgb(hex),base,weight);root.setProperty(name,`rgb(${c.r}, ${c.g}, ${c.b})`);};
+    tint('--bg','#050506',.09);
+    tint('--surface','#0b0c0f',.12);
+    tint('--raised','#12141a',.15);
+    tint('--line','#21242d',.24);
   }
   function applyTheme(theme,reset){
     const root=document.documentElement.style;
@@ -337,15 +335,13 @@ function setupTerminal() {
       document.documentElement.removeAttribute('data-theme');
       root.setProperty('--blue',initialTheme[0]);
       root.setProperty('--blue2',initialTheme[1]);
-      root.setProperty('--glow',initialTheme[2]);
-      ['--bg','--bg-soft','--line'].forEach((name)=>root.removeProperty(name));
+      ['--bg','--surface','--raised','--line'].forEach((name)=>root.removeProperty(name));
       setThemeAccents(initialTheme);
       return;
     }
     document.documentElement.dataset.theme=theme;
     root.setProperty('--blue',colors[theme][0]);
     root.setProperty('--blue2',colors[theme][1]);
-    root.setProperty('--glow',colors[theme][2]);
     setThemeAccents(colors[theme]);
     applySurfaces(colors[theme][0]);
   }
@@ -420,167 +416,6 @@ function setupTerminal() {
     print(t('terminal.help.exit'));
   }
 
-  function triggerGlitch() {
-    document.body.classList.add('is-glitched');
-    
-    const topStatusText = byId('top-status-text');
-    const topStatusDot = byId('top-status-dot');
-    if(topStatusText) topStatusText.textContent = 'STATUS : ERROR';
-    if(topStatusDot) {
-      topStatusDot.className = '';
-      topStatusDot.style.background = '#ff4d5e';
-      topStatusDot.style.boxShadow = '0 0 13px #ff4d5e';
-    }
-
-    if(!document.getElementById('glitch-overlay')) {
-      const overlay = document.createElement('div');
-      overlay.id = 'glitch-overlay';
-      overlay.className = 'glitch-overlay';
-      document.body.appendChild(overlay);
-    }
-    
-    const alertBox = byId('glitch-alert');
-    if (alertBox) {
-      alertBox.classList.add('is-visible');
-    }
-
-    let themeIndex = 0;
-    const themeInt = reducedMotion.matches ? 0 : setInterval(() => {
-      if (!document.body.classList.contains('is-glitched')) {
-        clearInterval(themeInt);
-        return;
-      }
-      document.documentElement.style.setProperty('--blue', ['#e64b59', '#20bd70', '#925cff', '#d6921e'][themeIndex % 4]);
-      document.documentElement.style.setProperty('--blue2', ['#ff9b9b', '#83f3a5', '#d0aaff', '#ffd36f'][themeIndex % 4]);
-      themeIndex++;
-    }, 800);
-
-    const emailInput = byId('contact-message');
-    if (emailInput) {
-      emailInput.value = '';
-      const bugText = "ERRORE_SISTEMA_CRITICO_0x0000F4\nImpossibile inviare il messaggio.\nRiprova più tardi o contatta l'amministratore di sistema.\n\n";
-      let charIdx = 0;
-      const typeInt = setInterval(() => {
-        if (!document.body.classList.contains('is-glitched')) {
-          clearInterval(typeInt);
-          return;
-        }
-        emailInput.value = bugText.substring(0, charIdx) + Array.from({length: Math.random() * 5 | 0}, () => String.fromCharCode(33 + Math.random() * 90 | 0)).join('');
-        charIdx += 2;
-        if (charIdx > bugText.length + 20) charIdx = 0;
-      }, 100);
-
-      emailInput.addEventListener('keydown', (e) => {
-        if (document.body.classList.contains('is-glitched') && e.key !== 'Tab') {
-          e.preventDefault();
-        }
-      });
-    }
-  }
-
-  function fixSystem() {
-    const restoreOverlay = document.createElement('div');
-    restoreOverlay.className = 'restore-system';
-    restoreOverlay.innerHTML = `
-      <div class="restore-header">
-        <span>SYSTEM_RESTORE_UTILITY_v4.0</span>
-        <span class="blink">_</span>
-      </div>
-      <div class="restore-log" id="restore-log"></div>
-      <div class="restore-progress"><div class="restore-progress-bar" id="restore-progress-bar"></div></div>
-    `;
-    document.body.appendChild(restoreOverlay);
-    
-    window.scrollTo(0, 0);
-    
-    void restoreOverlay.offsetWidth;
-    restoreOverlay.classList.add('is-active');
-
-    document.body.classList.remove('is-glitched');
-    
-    const logContainer = byId('restore-log');
-    const progressBar = byId('restore-progress-bar');
-    
-    const logs = currentLanguage === 'en' ? [
-      "Starting recovery protocol...",
-      "Checking memory integrity... [FAILED]",
-      "Found 14 corrupted sectors.",
-      "Restoring system modules...",
-      "-> kernel_panic.sys [OK]",
-      "-> glitch_daemon.exe [OK]",
-      "-> timeline_render.dll [OK]",
-      "-> discord_overlay.dll [OK]",
-      "-> name_letters.dll [OK]",
-      "Rebuilding textures...",
-      "Restarting background processes...",
-      "Data sync complete.",
-      "RECOVERY COMPLETED SUCCESSFULLY."
-    ] : [
-      "Inizializzazione protocollo di ripristino...",
-      "Analisi dell'integrità della memoria... [FAILED]",
-      "Trovati 14 settori corrotti.",
-      "Ripristino moduli di sistema...",
-      "-> kernel_panic.sys [OK]",
-      "-> glitch_daemon.exe [OK]",
-      "-> timeline_render.dll [OK]",
-      "-> discord_overlay.dll [OK]",
-      "-> name_letters.dll [OK]",
-      "Ricostruzione delle texture in corso...",
-      "Riavvio dei processi in background...",
-      "Sincronizzazione dati completata.",
-      "RIPRISTINO COMPLETATO CON SUCCESSO."
-    ];
-
-    let logIndex = 0;
-    let progress = 0;
-    
-    const logInterval = setInterval(() => {
-      if (logIndex < logs.length) {
-        const p = document.createElement('p');
-        p.className = 'restore-line';
-        if (logs[logIndex].includes('[FAILED]')) p.classList.add('err');
-        else if (logs[logIndex].includes('[OK]')) p.classList.add('ok');
-        p.textContent = `> ${logs[logIndex]}`;
-        logContainer.appendChild(p);
-        logContainer.scrollTop = logContainer.scrollHeight;
-        logIndex++;
-        progress = (logIndex / logs.length) * 100;
-        progressBar.style.width = `${progress}%`;
-      } else {
-        clearInterval(logInterval);
-        
-        setTimeout(() => {
-          const topStatusText = byId('top-status-text');
-          const topStatusDot = byId('top-status-dot');
-          if(topStatusText) topStatusText.textContent = 'STATUS : ONLINE';
-          if(topStatusDot) {
-            topStatusDot.className = 'online';
-            topStatusDot.style.background = '';
-            topStatusDot.style.boxShadow = '';
-          }
-
-          const alertBox = byId('glitch-alert');
-          if (alertBox) alertBox.classList.remove('is-visible');
-
-          const overlay = document.getElementById('glitch-overlay');
-          if (overlay) overlay.remove();
-          
-          applyTheme(null, true);
-
-          const emailInput = byId('contact-message');
-          if (emailInput) emailInput.value = '';
-          
-          window.dispatchEvent(new Event('resize'));
-
-          restoreOverlay.classList.remove('is-active');
-          setTimeout(() => restoreOverlay.remove(), 400);
-
-          print(t('terminal.fixed'), 'success');
-        }, 800);
-      }
-    }, 200);
-  }
-
   function run(raw){
     const command=raw.trim();
     if(!command)return;
@@ -592,13 +427,13 @@ function setupTerminal() {
     else if(args[0]==='projects') print(t('terminal.projects'));
     else if(args[0]==='themes') print(t('terminal.themes'));
     else if(args[0]==='fix') {
-      print(t('terminal.fixing'));
-      closeTerminal();
-      setTimeout(fixSystem, 400);
+      if (!window.crash?.isDown) { print(t('terminal.nothingToFix')); return; }
+      print(t('terminal.fixing'), 'success');
+      setTimeout(() => { closeTerminal(); setTimeout(window.crash.repair, 320); }, 420);
     }
     else if(args[0]==='glitch') {
       print('Kernel panic - not syncing: Fatal exception', 'error');
-      setTimeout(triggerGlitch, 200);
+      setTimeout(() => { closeTerminal(); setTimeout(() => window.crash?.start(), 340); }, 420);
     }
     else if(args[0]==='clear') output.replaceChildren();
     else if(args[0]==='exit') closeTerminal();
@@ -634,27 +469,8 @@ function setupTerminal() {
   });
   form.addEventListener('submit',event=>{event.preventDefault();run(input.value);input.value='';});
 
-  const glitchTrigger = byId('glitch-trigger');
-  if (glitchTrigger) {
-    glitchTrigger.addEventListener('click', () => {
-      triggerGlitch();
-    });
-  }
-
-  const alertClose = byId('glitch-alert-close');
-  if(alertClose) {
-    alertClose.addEventListener('click', () => {
-      byId('glitch-alert').classList.remove('is-visible');
-    });
-  }
-
-  const alertOpenTerminal = byId('glitch-open-terminal');
-  if(alertOpenTerminal) {
-    alertOpenTerminal.addEventListener('click', () => {
-      byId('glitch-alert').classList.remove('is-visible');
-      openTerminal();
-    });
-  }
+  window.openTerminal = openTerminal;
+  window.themeWave = (bright, strong) => runThemeWave(bright, strong, () => {});
 }
 
 function setupSmoothScroll() {
@@ -714,7 +530,7 @@ function setupSmoothScroll() {
 }
 
 function setupButtonRipples() {
-  const selector = '.button, .contact-links a, .footer button, .glitch-action-btn';
+  const selector = '.button, .footer button';
   document.addEventListener('pointerdown', (event) => {
     const element = event.target.closest(selector);
     if (!element || reducedMotion.matches) return;
@@ -803,7 +619,6 @@ function setupContactForm() {
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
-    if (document.body.classList.contains('is-glitched')) return;
     if (!validate()) {
       say('contact.checkFields', 'error');
       return;
@@ -973,12 +788,23 @@ function setupLightbox() {
   dialog.addEventListener('click', () => dialog.close());
 }
 
-// versione e peso presi dall'ultima release pubblica; se GitHub non risponde resta il testo nella pagina
+// le date si scrivono nella lingua scelta
+function renderDates() {
+  const format = new Intl.DateTimeFormat(currentLanguage === 'en' ? 'en-GB' : 'it-IT', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Rome' });
+  document.querySelectorAll('time[data-date]').forEach((el) => {
+    const date = new Date(el.dateTime);
+    if (!Number.isNaN(date.getTime())) el.textContent = format.format(date);
+  });
+}
+
+// versione, data e peso presi dall'ultima release pubblica; se GitHub non risponde resta il testo nella pagina
 async function setupReleases() {
+  renderDates();
+  onLanguageChange(renderDates);
   const boxes = [...document.querySelectorAll('[data-release]')];
   const repos = [...new Set(boxes.map((box) => box.dataset.release))];
   await Promise.all(repos.map(async (repo) => {
-    const key = `molinays-release:${repo}`;
+    const key = `molinays-release-2:${repo}`;
     let release = null;
     try { release = JSON.parse(sessionStorage.getItem(key)); } catch {}
     if (!release) {
@@ -986,13 +812,14 @@ async function setupReleases() {
         const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, { headers: { Accept: 'application/vnd.github+json' } });
         if (!response.ok) return;
         const data = await response.json();
-        release = { tag: data.tag_name, assets: (data.assets || []).map((asset) => ({ name: asset.name, size: asset.size })) };
+        release = { tag: data.tag_name, date: data.published_at, assets: (data.assets || []).map((asset) => ({ name: asset.name, size: asset.size })) };
         sessionStorage.setItem(key, JSON.stringify(release));
-      } catch { return; }
+      } catch { if (!release) return; }
     }
     if (!release?.tag) return;
     boxes.filter((box) => box.dataset.release === repo).forEach((box) => {
       box.querySelectorAll('[data-release-version]').forEach((el) => { el.textContent = release.tag.replace(/^v/, ''); });
+      box.querySelectorAll('time[data-release-date]').forEach((el) => { if (release.date) el.dateTime = release.date; });
       box.querySelectorAll('[data-asset]').forEach((el) => {
         const pattern = new RegExp(el.dataset.asset);
         const asset = release.assets.find((item) => pattern.test(item.name));
@@ -1002,33 +829,35 @@ async function setupReleases() {
       });
     });
   }));
+  renderDates();
 }
 
-// i progetti si sfogliano con le schede: una schermata sola
-function setupTabs() {
-  const box = byId('showcase');
-  if (!box) return;
-  const tabs = [...box.querySelectorAll('[role="tab"]')];
-  const select = (tab, focus = false) => {
-    tabs.forEach((item) => {
-      const on = item === tab;
-      item.setAttribute('aria-selected', String(on));
-      item.tabIndex = on ? 0 : -1;
-      byId(item.getAttribute('aria-controls')).classList.toggle('is-active', on);
+// le app: ne resta aperta una sola, e la sua schermata prende il posto di quella di prima
+function setupApps() {
+  const list = byId('apps');
+  if (!list) return;
+  const apps = [...list.querySelectorAll('.app')];
+  const open = (app) => {
+    apps.forEach((item) => {
+      const on = item === app;
+      item.classList.toggle('is-open', on);
+      item.querySelector('.app-head').setAttribute('aria-expanded', String(on));
     });
-    if (focus) tab.focus();
   };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => select(tab));
-    tab.addEventListener('keydown', (event) => {
-      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
-      if (next === undefined) return;
-      event.preventDefault();
-      select(tabs[(next + tabs.length) % tabs.length], true);
+  apps.forEach((app) => {
+    app.querySelector('.app-head').addEventListener('click', (event) => {
+      if (app.classList.contains('is-open')) return;
+      const head = event.currentTarget;
+      const before = head.getBoundingClientRect().top;
+      list.classList.add('was-used');
+      open(app);
+      // su telefono quella sopra si chiude: la riga toccata resta sotto il dito
+      const shift = head.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) scrollBy({ top: shift, behavior: 'instant' });
     });
   });
-  box.classList.add('has-tabs');
-  select(tabs[0]);
+  open(apps[0]);
+  list.classList.add('is-ready');
 }
 
 // la testata segue la pagina e segna la sezione in cui ti trovi
@@ -1078,7 +907,7 @@ setupCleanAddress();
 setupMotionToggle();
 setupLanguage();
 setupMobileNav();
-setupTabs();
+setupApps();
 setupHeader();
 setupTyping();
 if (byId('discord-name')) {
