@@ -65,36 +65,24 @@
   ]
  },
  "MoliDriver": {
-  "tag": "v1.1.2",
-  "date": "2026-12-23T04:23:10Z",
+  "tag": "v1.1.3",
+  "date": "2026-12-23T04:42:24Z",
   "notes": [
    {
-    "title": "Mai driver di altre marche",
-    "text": "Per i componenti interni accetta solo driver di chi ha fatto il chip, della marca del PC o di Microsoft. Prima, su un ASUS, poteva arrivare il driver del touchpad dei ThinkPad"
-   },
-   {
-    "title": "Toglie quelli sbagliati",
-    "text": "Se trova un driver di un'altra marca già installato lo segnala, con il tasto Rimuovi. Windows rimette poi quello adatto"
-   },
-   {
-    "title": "Portatili ASUS fino al 2019",
-    "text": "Trova ATK Package per i tasti Fn e la luce della tastiera, e Smart Gesture per i gesti del touchpad"
-   },
-   {
-    "title": "Touchpad ELAN e Synaptics",
-    "text": "Propone il driver della marca del PC anche quando ha un numero di versione più basso di quello generico"
+    "title": "Riepilogo più chiaro",
+    "text": "A fine installazione distingue i driver installati, quelli rimossi e quelli che Windows ha preferito lasciare com'erano"
    }
   ],
   "assets": [
    {
     "name": "MoliDriver-Portable.exe",
-    "size": 328704,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.2/MoliDriver-Portable.exe"
+    "size": 331776,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.3/MoliDriver-Portable.exe"
    },
    {
     "name": "MoliDriver-Setup.exe",
-    "size": 355840,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.2/MoliDriver-Setup.exe"
+    "size": 358912,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.3/MoliDriver-Setup.exe"
    }
   ]
  },
