@@ -78,24 +78,36 @@
   ]
  },
  "MoliDriver": {
-  "tag": "v1.1.3",
-  "date": "2026-12-23T04:42:24Z",
+  "tag": "v1.1.4",
+  "date": "2026-12-23T17:23:55Z",
   "notes": [
    {
-    "title": "Riepilogo più chiaro",
-    "text": "A fine installazione distingue i driver installati, quelli rimossi e quelli che Windows ha preferito lasciare com'erano"
+    "title": "Fa tutto da solo",
+    "text": "I pacchetti di AMD e Intel si scaricano e si installano senza finestre da completare, quando il produttore lo permette"
+   },
+   {
+    "title": "Una sola conferma",
+    "text": "La prima volta accetti le licenze dei produttori in un'unica finestra, poi non te lo chiede più"
+   },
+   {
+    "title": "App dei portatili",
+    "text": "Lenovo Vantage e OMEN Gaming Hub si installano dal Microsoft Store con un clic, Armoury Crate si scarica da solo"
+   },
+   {
+    "title": "Meno finestre",
+    "text": "Se lo stesso driver esiste in una versione che si installa da sola, MoliDriver sceglie quella"
    }
   ],
   "assets": [
    {
     "name": "MoliDriver-Portable.exe",
-    "size": 331776,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.3/MoliDriver-Portable.exe"
+    "size": 361472,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.4/MoliDriver-Portable.exe"
    },
    {
     "name": "MoliDriver-Setup.exe",
-    "size": 358912,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.3/MoliDriver-Setup.exe"
+    "size": 390656,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.4/MoliDriver-Setup.exe"
    }
   ]
  },
