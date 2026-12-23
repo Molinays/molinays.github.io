@@ -4,7 +4,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OWNER = 'Molinays';
-const APPS = ['MoliChess', 'MoliOptimizer', 'MoliDownloader', 'MoliCompressor'];
+const APPS = ['MoliChess', 'MoliOptimizer', 'MoliDriver', 'MoliDownloader', 'MoliCompressor'];
 const FILE = 'assets/releases.json';
 
 const plain = (text) => text

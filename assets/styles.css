@@ -534,6 +534,8 @@ a.window:hover, .app-stage .window:hover { border-color: var(--blue2); }
 
 .others { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); margin-bottom: clamp(56px, 6vw, 88px); }
 .others.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.others.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.others.five a { padding: 20px 14px; gap: 11px; font-size: 16px; }
 .others a { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 20px; font-size: 18px; font-weight: 800; letter-spacing: -.02em; transition: background .2s, color .2s; }
 .others a + a { border-left: 1px solid var(--line); }
 .others a:hover { background: var(--blue2); color: var(--on-accent); }
@@ -840,7 +842,7 @@ html.is-down, html.is-down[data-theme] { --blue: #b3122a !important; --blue2: #f
   .hero-bottom { gap: 28px; }
   .discord-card { height: auto; }
   .is-ready .app-inner { transition: none; }
-  .timeline, .news, .news.three, .others.four { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .timeline, .news, .news.three, .others.four, .others.five { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .timeline::before, .timeline::after, .stop::before { display: none; }
   .timeline { padding-top: 0; }
   .stop { padding-left: 14px; border-left: 2px solid var(--blue2); }
@@ -852,8 +854,8 @@ html.is-down, html.is-down[data-theme] { --blue: #b3122a !important; --blue2: #f
   .work h3 { align-self: end; }
   .work p { grid-column: 2; align-self: start; }
   .work > :last-child { grid-column: 3; grid-row: 1 / span 2; }
-  .others.four a:nth-child(3) { border-left: 0; }
-  .others.four a:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .others.four a:nth-child(3), .others.five a:nth-child(odd) { border-left: 0; }
+  .others.four a:nth-child(n+3), .others.five a:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 
 @media (max-width: 760px) {
@@ -868,7 +870,7 @@ html.is-down, html.is-down[data-theme] { --blue: #b3122a !important; --blue2: #f
 
 @media (max-width: 640px) {
   .wrap { width: calc(100% - 36px); }
-  .features, .gallery, .others, .others.four, .field-row, .timeline, .news, .news.three { grid-template-columns: minmax(0, 1fr); }
+  .features, .gallery, .others, .others.four, .others.five, .field-row, .timeline, .news, .news.three { grid-template-columns: minmax(0, 1fr); }
   .timeline { gap: 24px; }
   .gallery figure:only-child { grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .gallery figure:only-child figcaption { padding: 0; border: 0; font-size: 15px; font-weight: 400; color: var(--muted); }
