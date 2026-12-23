@@ -30,37 +30,37 @@
   ]
  },
  "MoliOptimizer": {
-  "tag": "v5.3.0",
-  "date": "2026-12-10T23:39:58Z",
+  "tag": "v5.4.2",
+  "date": "2026-12-22T23:46:55Z",
   "notes": [
    {
     "title": "",
-    "text": "Fixed backup and restore"
+    "text": "If winget is missing, as on a freshly installed Windows, both editions now install it automatically at startup. The download (about 300 MB) comes from Microsoft's official repository, its signature is checked, and the app stays usable meanwhile. Requires Windows 10 1809 or later."
    },
    {
     "title": "",
-    "text": "33 game profiles"
+    "text": "The App Store page of the web edition shows the progress and an Install winget button to retry."
    },
    {
     "title": "",
-    "text": "Safer RAM Gaming cleanup (anti-cheat, games and streaming apps are left alone)"
+    "text": "The classic edition could report winget as installed when Windows only had an old App Installer without it."
    }
   ],
   "assets": [
    {
     "name": "MoliOptimizer.exe",
-    "size": 1168384,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizer.exe"
+    "size": 1206272,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizer.exe"
    },
    {
     "name": "MoliOptimizerFast-EN.exe",
-    "size": 390656,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizerFast-EN.exe"
+    "size": 428544,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizerFast-EN.exe"
    },
    {
     "name": "MoliOptimizerFast-IT.exe",
-    "size": 336384,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.3.0/MoliOptimizerFast-IT.exe"
+    "size": 365056,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizerFast-IT.exe"
    }
   ]
  },
