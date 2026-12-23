@@ -1,75 +1,79 @@
 {
  "MoliChess": {
-  "tag": "v1.2.13",
-  "date": "2026-12-20T16:19:08Z",
+  "tag": "v1.3.0",
+  "date": "2026-12-23T16:44:24Z",
   "notes": [
    {
-    "title": "",
-    "text": "I messaggi di abbinamento vengono ripetuti se si perdono per strada"
+    "title": "Online più sicuro",
+    "text": "L'app controlla ogni messaggio dell'avversario: non può più inventare patte, tempi scaduti o mosse, né annullare una partita che sta perdendo."
    },
    {
-    "title": "",
-    "text": "Corretto il caso in cui i due giocatori si invitavano a vicenda e continuavano a ricominciare la ricerca"
+    "title": "Tempo scaduto online",
+    "text": "Se l'avversario finisce il tempo, la partita si chiude sempre."
    },
    {
-    "title": "",
-    "text": "Se un tentativo fallisce, la schermata di ricerca ne scrive il motivo"
+    "title": "Chi abbandona perde",
+    "text": "Se esci da una partita online e non rientri entro 30 secondi, vale come sconfitta."
+   },
+   {
+    "title": "Niente più schermata nera",
+    "text": "Dati salvati rovinati o un backup sbagliato non bloccano più l'app."
    }
   ],
   "assets": [
    {
-    "name": "MoliChess-1.2.13-portable.exe",
-    "size": 10179072,
-    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.2.13/MoliChess-1.2.13-portable.exe"
+    "name": "MoliChess-1.3.0-portable.exe",
+    "size": 10183168,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.0/MoliChess-1.3.0-portable.exe"
    },
    {
-    "name": "MoliChess_1.2.13_x64-setup.exe",
-    "size": 7619453,
-    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.2.13/MoliChess_1.2.13_x64-setup.exe"
+    "name": "MoliChess_1.3.0_x64-setup.exe",
+    "size": 7622526,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.0/MoliChess_1.3.0_x64-setup.exe"
    }
   ]
  },
  "MoliOptimizer": {
-  "tag": "v5.4.4",
-  "date": "2026-12-23T05:24:57Z",
+  "tag": "v5.4.5",
+  "date": "2026-12-23T16:17:34Z",
   "notes": [
    {
-    "title": "",
-    "text": "Web edition: the first screen asks for administrator permissions, then the scan starts. The administrator button and status are no longer in the top bar."
+    "title": "Ripristino più sicuro",
+    "text": "Con due finestre aperte i valori originali non si perdono più, e core parking e CPU boost tornano com'erano su ogni piano energetico modificato."
    },
    {
-    "title": "",
-    "text": "The app removes the files left behind by its own previous versions."
+    "title": "Permessi di amministratore protetti",
+    "text": "Un altro programma non può più infilare comandi nella sessione di amministratore, e \"Esegui script\" esegue solo il codice visto nell'anteprima."
    },
    {
-    "title": "",
-    "text": "The PC scan is much faster: folder sizes are read in parallel, with identical results. This also applies to the Fast editions."
+    "title": "Conferma prima di agire",
+    "text": "Nella versione classica le voci consigliate, la pulizia e l'installazione delle app mostrano prima l'elenco."
    },
    {
-    "title": "",
-    "text": "At startup only the scan runs. License and antivirus checks start when you open their pages."
+    "title": "Seleziona tutto rispetta la ricerca",
+    "text": "Nella classica prende solo le app visibili, nella web non perde le scelte già fatte."
    }
   ],
   "assets": [
    {
     "name": "MoliOptimizer.exe",
-    "size": 1227776,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizer.exe"
+    "size": 1231872,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizer.exe"
    },
    {
     "name": "MoliOptimizerFast-EN.exe",
-    "size": 441856,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizerFast-EN.exe"
+    "size": 446464,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizerFast-EN.exe"
    },
    {
     "name": "MoliOptimizerFast-IT.exe",
-    "size": 375296,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizerFast-IT.exe"
+    "size": 378880,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizerFast-IT.exe"
    },
    {
     "name": "SHA256SUMS.txt",
     "size": 285,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/SHA256SUMS.txt"
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/SHA256SUMS.txt"
    }
   ]
  },
@@ -96,82 +100,90 @@
   ]
  },
  "MoliDownloader": {
-  "tag": "v5.0.1",
-  "date": "2026-12-14T00:19:53Z",
+  "tag": "v5.1.0",
+  "date": "2026-12-23T16:26:48Z",
   "notes": [
    {
-    "title": "Torna l'interfaccia di prima",
-    "text": "Con la modalità semplice e quella avanzata. Ora è più scura, con angoli vivi e il blu di sempre."
+    "title": "I tuoi video restano al loro posto",
+    "text": "Scaricare l'audio di un titolo che avevi già come video cancellava il video. Non succede più."
    },
    {
-    "title": "Tutto in italiano",
-    "text": ""
+    "title": "Playlist complete",
+    "text": "Con playlist e album dal nome lungo ogni brano ha il suo file: prima alcuni si sovrascrivevano."
+   },
+   {
+    "title": "Annulla tutti",
+    "text": "Un solo pulsante per fermare una playlist o un album Spotify."
+   },
+   {
+    "title": "File già presenti",
+    "text": "Se un file con lo stesso nome c'era già, la scheda te lo dice."
    }
   ],
   "assets": [
    {
     "name": "latest.yml",
     "size": 355,
-    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/latest.yml"
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.1.0/latest.yml"
    },
    {
-    "name": "MoliDowloader-5.0.1.exe",
-    "size": 170789248,
-    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-5.0.1.exe"
+    "name": "MoliDowloader-5.1.0.exe",
+    "size": 170789743,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.1.0/MoliDowloader-5.1.0.exe"
    },
    {
-    "name": "MoliDowloader-Setup-5.0.1.exe",
-    "size": 186153479,
-    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-Setup-5.0.1.exe"
+    "name": "MoliDowloader-Setup-5.1.0.exe",
+    "size": 186158415,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.1.0/MoliDowloader-Setup-5.1.0.exe"
    },
    {
-    "name": "MoliDowloader-Setup-5.0.1.exe.blockmap",
-    "size": 194876,
-    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.0.1/MoliDowloader-Setup-5.0.1.exe.blockmap"
+    "name": "MoliDowloader-Setup-5.1.0.exe.blockmap",
+    "size": 194857,
+    "url": "https://github.com/Molinays/MoliDownloader/releases/download/v5.1.0/MoliDowloader-Setup-5.1.0.exe.blockmap"
    }
   ]
  },
  "MoliCompressor": {
-  "tag": "v1.1.0",
-  "date": "2026-12-10T23:38:12Z",
+  "tag": "v1.2.0",
+  "date": "2026-12-23T16:39:46Z",
   "notes": [
    {
-    "title": "",
-    "text": "Vertical photos and videos keep the right orientation"
+    "title": "I tuoi file sono più al sicuro",
+    "text": "Se comprimi nella stessa cartella, un altro video con lo stesso nome non viene più sostituito."
    },
    {
-    "title": "",
-    "text": "New outputs and options: WebM, subtitles, 10-bit video, Opus 5.1"
+    "title": "Molti più file compressi al primo colpo",
+    "text": "Video con misure dispari o molto piccoli, HDR incompleti, PNG animati e foto con % nel nome ora funzionano."
    },
    {
-    "title": "",
-    "text": "Photo EXIF data is handled"
+    "title": "Se la scheda video non ce la fa, ci pensa la CPU",
+    "text": "Il file non va più in errore."
    },
    {
-    "title": "",
-    "text": "Faster queue, with photos processed in parallel"
+    "title": "CPU only vuol dire solo CPU",
+    "text": "Vale anche per il preset Fast GPU."
    }
   ],
   "assets": [
    {
     "name": "latest.json",
     "size": 735,
-    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/latest.json"
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.2.0/latest.json"
    },
    {
-    "name": "MoliCompressor_1.1.0_portable.exe",
-    "size": 68446720,
-    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_portable.exe"
+    "name": "MoliCompressor_1.2.0_portable.exe",
+    "size": 68457984,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.2.0/MoliCompressor_1.2.0_portable.exe"
    },
    {
-    "name": "MoliCompressor_1.1.0_x64-setup.exe",
-    "size": 61446844,
-    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_x64-setup.exe"
+    "name": "MoliCompressor_1.2.0_x64-setup.exe",
+    "size": 61444737,
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.2.0/MoliCompressor_1.2.0_x64-setup.exe"
    },
    {
-    "name": "MoliCompressor_1.1.0_x64-setup.exe.sig",
+    "name": "MoliCompressor_1.2.0_x64-setup.exe.sig",
     "size": 444,
-    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.1.0/MoliCompressor_1.1.0_x64-setup.exe.sig"
+    "url": "https://github.com/Molinays/MoliCompressor/releases/download/v1.2.0/MoliCompressor_1.2.0_x64-setup.exe.sig"
    }
   ]
  }
