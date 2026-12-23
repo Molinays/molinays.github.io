@@ -30,37 +30,46 @@
   ]
  },
  "MoliOptimizer": {
-  "tag": "v5.4.2",
-  "date": "2026-12-22T23:46:55Z",
+  "tag": "v5.4.4",
+  "date": "2026-12-23T05:24:57Z",
   "notes": [
    {
     "title": "",
-    "text": "If winget is missing, as on a freshly installed Windows, both editions now install it automatically at startup. The download (about 300 MB) comes from Microsoft's official repository, its signature is checked, and the app stays usable meanwhile. Requires Windows 10 1809 or later."
+    "text": "Web edition: the first screen asks for administrator permissions, then the scan starts. The administrator button and status are no longer in the top bar."
    },
    {
     "title": "",
-    "text": "The App Store page of the web edition shows the progress and an Install winget button to retry."
+    "text": "The app removes the files left behind by its own previous versions."
    },
    {
     "title": "",
-    "text": "The classic edition could report winget as installed when Windows only had an old App Installer without it."
+    "text": "The PC scan is much faster: folder sizes are read in parallel, with identical results. This also applies to the Fast editions."
+   },
+   {
+    "title": "",
+    "text": "At startup only the scan runs. License and antivirus checks start when you open their pages."
    }
   ],
   "assets": [
    {
     "name": "MoliOptimizer.exe",
-    "size": 1206272,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizer.exe"
+    "size": 1227776,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizer.exe"
    },
    {
     "name": "MoliOptimizerFast-EN.exe",
-    "size": 428544,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizerFast-EN.exe"
+    "size": 441856,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizerFast-EN.exe"
    },
    {
     "name": "MoliOptimizerFast-IT.exe",
-    "size": 365056,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.2/MoliOptimizerFast-IT.exe"
+    "size": 375296,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/MoliOptimizerFast-IT.exe"
+   },
+   {
+    "name": "SHA256SUMS.txt",
+    "size": 285,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.4/SHA256SUMS.txt"
    }
   ]
  },
