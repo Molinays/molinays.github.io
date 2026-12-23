@@ -282,6 +282,8 @@
   });
   addEventListener('pointermove', (event) => {
     if (!drag) return;
+    // tasto lasciato fuori dalla finestra: il pezzo torna al suo posto
+    if (!(event.buttons & 1)) { endDrag(event); return; }
     const dx = event.clientX - drag.x;
     const dy = event.clientY - drag.y;
     if (!drag.moving && Math.hypot(dx, dy) < 5) return;

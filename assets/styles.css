@@ -830,6 +830,8 @@ html.is-down, html.is-down[data-theme] { --blue: #b3122a !important; --blue2: #f
 }
 
 @media (min-width: 1001px) and (max-width: 1160px) {
+  .others.five a { padding-inline: 10px; gap: 9px; font-size: 15px; }
+  .others.five img { flex-basis: 30px; width: 30px; height: 30px; }
   .puzzle-side > p:not(.puzzle-status) { display: none; }
   .puzzle-side .puzzle-status { margin-top: 8px; min-height: 0; padding: 10px 11px; }
 }

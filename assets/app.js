@@ -85,7 +85,6 @@ function setupLanguage() {
       return;
     }
     swapping = true;
-    toggle.disabled = true;
     toggle.classList.add('is-switching');
     playBootSequence({
       duration: 780,
@@ -96,7 +95,6 @@ function setupLanguage() {
       }
     }).then(() => {
       swapping = false;
-      toggle.disabled = false;
       toggle.classList.remove('is-switching');
     });
   });
@@ -188,6 +186,10 @@ function activityIconSources(activity) {
 
 function setActivityIcon(iconEl, sources, fallback) {
   if (!iconEl) return;
+  // stessa immagine di prima: non si ricarica a ogni aggiornamento
+  const wanted = sources.join(' ') || fallback;
+  if (iconEl.dataset.shown === wanted) return;
+  iconEl.dataset.shown = wanted;
   iconEl.replaceChildren();
   if (!sources.length) {
     iconEl.innerHTML = fallback;
@@ -265,7 +267,8 @@ async function loadPresence() {
     const result = await response.json();
     if (result.success) renderPresence(result.data);
   } catch {
-    markPresenceUnavailable();
+    // il collegamento in diretta può aver già risposto
+    if (!lastPresence) markPresenceUnavailable();
   }
 }
 
@@ -447,7 +450,7 @@ function setupTerminal() {
         },240);},380);
         return;
       }
-      if(!colors[color]){print(t('terminal.themeNotFound',{list:`${Object.keys(colors).join(', ')}, reset`}),'error');return;}
+      if(!color||!Object.hasOwn(colors,color)){print(t('terminal.themeNotFound',{list:`${Object.keys(colors).join(', ')}, reset`}),'error');return;}
       print(t('terminal.themeDownloading',{name:color}),'success');
       setTimeout(()=>{closeTerminal();setTimeout(()=>{
         runThemeWave(colors[color][1],colors[color][0],()=>applyTheme(color));
@@ -458,7 +461,7 @@ function setupTerminal() {
   
   let savedTheme='';
   try{savedTheme=sessionStorage.getItem(THEME_KEY)||'';}catch{}
-  if(colors[savedTheme]) applyTheme(savedTheme);
+  if(Object.hasOwn(colors,savedTheme)) applyTheme(savedTheme);
 
   byId('terminal-launch')?.addEventListener('click',openTerminal);
   byId('terminal-close').addEventListener('click',closeTerminal);
@@ -467,7 +470,23 @@ function setupTerminal() {
   dialog.addEventListener('keydown',event=>{
     if(event.ctrlKey&&event.key.toLowerCase()==='c'){event.preventDefault();closeTerminal();}
   });
-  form.addEventListener('submit',event=>{event.preventDefault();run(input.value);input.value='';});
+  // freccia su e giù: i comandi già scritti, come in una shell vera
+  const past=[];
+  let at=0;
+  input.addEventListener('keydown',event=>{
+    if(event.key!=='ArrowUp'&&event.key!=='ArrowDown')return;
+    event.preventDefault();
+    at=Math.min(past.length,Math.max(0,at+(event.key==='ArrowUp'?-1:1)));
+    input.value=past[at]||'';
+  });
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    const line=input.value.trim();
+    if(line&&past.at(-1)!==line)past.push(line);
+    at=past.length;
+    run(input.value);
+    input.value='';
+  });
 
   window.openTerminal = openTerminal;
   window.themeWave = (bright, strong) => runThemeWave(bright, strong, () => {});
@@ -519,7 +538,7 @@ function setupSmoothScroll() {
     const target = document.querySelector(hash);
     if (!target) return;
     event.preventDefault();
-    history.replaceState(null, '', hash);
+    history.replaceState(null, '', hash === '#top' ? location.pathname + location.search : hash);
     // il focus segue lo scorrimento, per chi naviga da tastiera
     if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
     target.focus({ preventScroll: true });
@@ -600,6 +619,8 @@ function setupContactForm() {
       const value = field.value.trim();
       const bad = !value || (field === email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value));
       field.classList.toggle('is-invalid', bad);
+      field.setAttribute('aria-invalid', String(bad));
+      if (bad && valid) field.focus();
       if (bad) valid = false;
     });
     return valid;
@@ -607,6 +628,7 @@ function setupContactForm() {
 
   fields.forEach((field) => field.addEventListener('input', () => {
     field.classList.remove('is-invalid');
+    field.removeAttribute('aria-invalid');
     if (status.classList.contains('is-error')) say('', '');
   }));
 
@@ -736,6 +758,7 @@ function setupTyping() {
 
   restart();
   onLanguageChange(restart);
+  reducedMotion.addEventListener('change', restart);
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) clearTimeout(timer);
     else restart();
@@ -760,6 +783,9 @@ function setupMobileNav() {
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && open) setOpen(false, true);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (open && !menu.contains(event.target) && !toggle.contains(event.target)) setOpen(false);
   });
   window.addEventListener('scroll', () => {
     if (open && window.scrollY > 24) setOpen(false);
@@ -819,6 +845,11 @@ function releaseNotes(body) {
   return notes.slice(0, 4);
 }
 
+// in home basta una riga: il titolo della novità o, se manca, la sua prima frase
+function shortNote({ title, text }) {
+  return (title || text.match(/^.+?[.;](?=\s|$)/)?.[0] || text).replace(/[.;]$/, '');
+}
+
 function renderRelease(box, release) {
   const version = release.tag.replace(/^v/, '');
   box.querySelectorAll('[data-release-version]').forEach((el) => { el.textContent = version; });
@@ -847,7 +878,9 @@ function renderRelease(box, release) {
   if (news.matches('.app-news')) {
     const line = news.querySelector('span');
     line.removeAttribute('data-i18n');
-    line.textContent = notes.slice(0, 2).map((note) => note.title || note.text).map((text) => text.replace(/[.;]$/, '')).join('. ') || t('news.updated');
+    // due novità se sono corte, altrimenti solo la prima
+    const [first, second] = notes.map(shortNote);
+    line.textContent = (second && `${first}. ${second}`.length <= 130 ? `${first}. ${second}` : first) || t('news.updated');
     if (!line.textContent.endsWith('.')) line.textContent += '.';
     return;
   }
@@ -900,7 +933,7 @@ async function askGitHub() {
   }));
   try {
     localStorage.setItem(RELEASE_CHECK_KEY, String(now + pause));
-    sessionStorage.setItem('molinays-releases', JSON.stringify(releases));
+    localStorage.setItem('molinays-releases', JSON.stringify(releases));
   } catch {}
   applyReleases();
 }
@@ -914,9 +947,9 @@ async function setupReleases() {
     const response = await fetch(`${root}assets/releases.json`, { cache: 'no-cache' });
     if (response.ok) Object.assign(releases, await response.json());
   } catch {}
-  // quello che GitHub ha già detto in questa visita, se è più recente del file
+  // quello che GitHub ha già detto a questo browser, se è più recente del file
   try {
-    for (const [app, release] of Object.entries(JSON.parse(sessionStorage.getItem('molinays-releases')) || {})) {
+    for (const [app, release] of Object.entries(JSON.parse(localStorage.getItem('molinays-releases')) || {})) {
       if (!releases[app] || new Date(release.date) > new Date(releases[app].date)) releases[app] = release;
     }
   } catch {}
