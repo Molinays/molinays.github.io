@@ -78,36 +78,36 @@
   ]
  },
  "MoliDriver": {
-  "tag": "v1.1.4",
-  "date": "2026-12-23T17:23:55Z",
+  "tag": "v1.1.5",
+  "date": "2026-12-26T07:34:05Z",
   "notes": [
    {
-    "title": "Fa tutto da solo",
-    "text": "I pacchetti di AMD e Intel si scaricano e si installano senza finestre da completare, quando il produttore lo permette"
+    "title": "Dispositivi scollegati",
+    "text": "MoliDriver controlla anche ciò che hai usato su questo PC nell'ultimo anno e che ora non è collegato: chiavette Wi-Fi e Bluetooth, adattatori, telefoni. Il driver nuovo viene preparato, e Windows lo valuta quando lo ricolleghi"
    },
    {
-    "title": "Una sola conferma",
-    "text": "La prima volta accetti le licenze dei produttori in un'unica finestra, poi non te lo chiede più"
+    "title": "Dispositivi USB doppi",
+    "text": "Per le chiavette con Wi-Fi e Bluetooth insieme cerca il driver di ogni parte. Prima quello Bluetooth poteva sfuggire"
    },
    {
-    "title": "App dei portatili",
-    "text": "Lenovo Vantage e OMEN Gaming Hub si installano dal Microsoft Store con un clic, Armoury Crate si scarica da solo"
+    "title": "Niente sostituti inutili",
+    "text": "Se un dispositivo scollegato va già bene con il driver di Windows, non ne propone uno fatto per un'altra marca"
    },
    {
-    "title": "Meno finestre",
-    "text": "Se lo stesso driver esiste in una versione che si installa da sola, MoliDriver sceglie quella"
+    "title": "Ricerca più veloce",
+    "text": "Meno richieste a Microsoft, quindi meno pause: salta le parti di base che vanno già bene con il driver di Windows, come ponti PCI, dischi e monitor"
    }
   ],
   "assets": [
    {
     "name": "MoliDriver-Portable.exe",
-    "size": 361472,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.4/MoliDriver-Portable.exe"
+    "size": 367616,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.5/MoliDriver-Portable.exe"
    },
    {
     "name": "MoliDriver-Setup.exe",
-    "size": 390656,
-    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.4/MoliDriver-Setup.exe"
+    "size": 396800,
+    "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.5/MoliDriver-Setup.exe"
    }
   ]
  },
