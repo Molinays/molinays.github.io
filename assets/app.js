@@ -985,6 +985,33 @@ function setupApps() {
   list.classList.add('is-ready');
 }
 
+// i comandi da incollare nel terminale
+function setupCopy() {
+  document.querySelectorAll('[data-copy]').forEach((button) => {
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const source = byId(button.dataset.copy);
+      try {
+        await navigator.clipboard.writeText(source.textContent);
+      } catch {
+        // senza permesso per gli appunti si seleziona il testo, pronto da copiare a mano
+        getSelection().selectAllChildren(source);
+        return;
+      }
+      button.textContent = t('page.copied');
+      clearTimeout(timer);
+      timer = setTimeout(() => { button.textContent = t('page.copy'); }, 1800);
+    });
+  });
+}
+
+// il sito di MoliHost esiste nelle due lingue
+function setupSiteLinks() {
+  const update = () => document.querySelectorAll('[data-site="MoliHost"]').forEach((link) => { link.href = `https://molinays.github.io/MoliHost/${currentLanguage === 'it' ? 'it/' : ''}`; });
+  update();
+  onLanguageChange(update);
+}
+
 // la testata segue la pagina e segna la sezione in cui ti trovi
 function setupHeader() {
   const bar = document.querySelector('.topbar');
@@ -1033,6 +1060,8 @@ setupMotionToggle();
 setupLanguage();
 setupMobileNav();
 setupApps();
+setupCopy();
+setupSiteLinks();
 setupHeader();
 setupTyping();
 if (byId('discord-name')) {

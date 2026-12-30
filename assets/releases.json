@@ -1,38 +1,4 @@
 {
- "MoliChess": {
-  "tag": "v1.3.0",
-  "date": "2026-12-23T16:44:24Z",
-  "notes": [
-   {
-    "title": "Online più sicuro",
-    "text": "L'app controlla ogni messaggio dell'avversario: non può più inventare patte, tempi scaduti o mosse, né annullare una partita che sta perdendo."
-   },
-   {
-    "title": "Tempo scaduto online",
-    "text": "Se l'avversario finisce il tempo, la partita si chiude sempre."
-   },
-   {
-    "title": "Chi abbandona perde",
-    "text": "Se esci da una partita online e non rientri entro 30 secondi, vale come sconfitta."
-   },
-   {
-    "title": "Niente più schermata nera",
-    "text": "Dati salvati rovinati o un backup sbagliato non bloccano più l'app."
-   }
-  ],
-  "assets": [
-   {
-    "name": "MoliChess-1.3.0-portable.exe",
-    "size": 10183168,
-    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.0/MoliChess-1.3.0-portable.exe"
-   },
-   {
-    "name": "MoliChess_1.3.0_x64-setup.exe",
-    "size": 7622526,
-    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.0/MoliChess_1.3.0_x64-setup.exe"
-   }
-  ]
- },
  "MoliOptimizer": {
   "tag": "v5.4.5",
   "date": "2026-12-23T16:17:34Z",
@@ -77,6 +43,46 @@
    }
   ]
  },
+ "MoliHost": {
+  "tag": "v1.6.0",
+  "date": "2026-12-30T13:29:07Z",
+  "notes": [
+   {
+    "title": "Access links",
+    "text": "Create a user and you get a link. Whoever opens it chooses their own password and second step, even from outside home. It works once and lasts three days. The same link gets people back in when they're locked out or lost their phone."
+   },
+   {
+    "title": "Codes by email",
+    "text": "Connect a mailbox in Settings (Gmail, iCloud, Brevo or any other) and an email counts as the second step, on its own or as a spare for the phone app."
+   },
+   {
+    "title": "Clearer login page",
+    "text": "It says what's missing and how to get it. Administrators see who tried to get in and couldn't."
+   }
+  ],
+  "assets": [
+   {
+    "name": "MoliHost-installa.sh",
+    "size": 3072698,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost-installa.sh"
+   },
+   {
+    "name": "MoliHost.apk",
+    "size": 2377302,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.apk"
+   },
+   {
+    "name": "MoliHost.tar.gz",
+    "size": 3072265,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.tar.gz"
+   },
+   {
+    "name": "MoliHost.tar.gz.firma",
+    "size": 89,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.tar.gz.firma"
+   }
+  ]
+ },
  "MoliDriver": {
   "tag": "v1.1.5",
   "date": "2026-12-26T07:34:05Z",
@@ -108,6 +114,69 @@
     "name": "MoliDriver-Setup.exe",
     "size": 396800,
     "url": "https://github.com/Molinays/MoliDriver/releases/download/v1.1.5/MoliDriver-Setup.exe"
+   }
+  ]
+ },
+ "MoliChess": {
+  "tag": "v1.3.1",
+  "date": "2026-12-30T18:47:32Z",
+  "notes": [
+   {
+    "title": "",
+    "text": "Mosse brillanti: contano solo i veri sacrifici, offerti con quella mossa e non a partita già vinta"
+   },
+   {
+    "title": "",
+    "text": "\"Grande mossa\" solo quando è l'unica che tiene il risultato e non è ovvia"
+   },
+   {
+    "title": "",
+    "text": "Valutazioni coerenti da una mossa all'altra, con un secondo controllo più profondo nei momenti critici"
+   },
+   {
+    "title": "",
+    "text": "Precisione ed Elo della prestazione più realistici"
+   }
+  ],
+  "assets": [
+   {
+    "name": "MoliChess-1.3.1-portable.exe",
+    "size": 10185216,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.1/MoliChess-1.3.1-portable.exe"
+   },
+   {
+    "name": "MoliChess_1.3.1_x64-setup.exe",
+    "size": 7624789,
+    "url": "https://github.com/Molinays/MoliChess/releases/download/v1.3.1/MoliChess_1.3.1_x64-setup.exe"
+   }
+  ]
+ },
+ "MoliVan": {
+  "tag": "v1.1.0",
+  "date": "2026-12-26T18:23:41Z",
+  "notes": [
+   {
+    "title": "VAN 59",
+    "text": "FIX closes Riot, restarts the Vanguard service and reopens Riot, without restarting the PC. If the error returns within an hour, MoliVan suggests testing the connection, then reinstalling Vanguard."
+   },
+   {
+    "title": "VAN 68",
+    "text": "Press I see VAN 68. A connection test tells you whether data is lost in your home network or on your provider's line. Reset network applies the reset Riot suggests."
+   },
+   {
+    "title": "While you play",
+    "text": "Leave MoliVan open and it tells you if Vanguard drops."
+   },
+   {
+    "title": "Fewer prompts",
+    "text": "FIX asks for administrator permission only when a Windows setting has to change."
+   }
+  ],
+  "assets": [
+   {
+    "name": "MoliVan.exe",
+    "size": 3309904,
+    "url": "https://github.com/Molinays/MoliVan/releases/download/v1.1.0/MoliVan.exe"
    }
   ]
  },
