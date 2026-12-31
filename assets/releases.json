@@ -44,42 +44,42 @@
   ]
  },
  "MoliHost": {
-  "tag": "v1.6.0",
-  "date": "2026-12-30T13:29:07Z",
+  "tag": "v1.6.1",
+  "date": "2026-12-31T00:33:44Z",
   "notes": [
    {
-    "title": "Access links",
-    "text": "Create a user and you get a link. Whoever opens it chooses their own password and second step, even from outside home. It works once and lasts three days. The same link gets people back in when they're locked out or lost their phone."
+    "title": "Files page",
+    "text": "When a confirmation is needed, the password form is now part of the page instead of a window on top of it."
    },
    {
-    "title": "Codes by email",
-    "text": "Connect a mailbox in Settings (Gmail, iCloud, Brevo or any other) and an email counts as the second step, on its own or as a spare for the phone app."
+    "title": "Closed means closed",
+    "text": "The window opens only when you click something that needs it. If you cancel, it doesn't come back and the page stays as it was."
    },
    {
-    "title": "Clearer login page",
-    "text": "It says what's missing and how to get it. Administrators see who tried to get in and couldn't."
+    "title": "Changing page closes it",
+    "text": "The same goes for the panel's other questions, such as renaming a file or emptying the trash."
    }
   ],
   "assets": [
    {
     "name": "MoliHost-installa.sh",
-    "size": 3072698,
-    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost-installa.sh"
+    "size": 3074201,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.1/MoliHost-installa.sh"
    },
    {
     "name": "MoliHost.apk",
     "size": 2377302,
-    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.apk"
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.1/MoliHost.apk"
    },
    {
     "name": "MoliHost.tar.gz",
-    "size": 3072265,
-    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.tar.gz"
+    "size": 3073768,
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.1/MoliHost.tar.gz"
    },
    {
     "name": "MoliHost.tar.gz.firma",
     "size": 89,
-    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.0/MoliHost.tar.gz.firma"
+    "url": "https://github.com/Molinays/MoliHost/releases/download/v1.6.1/MoliHost.tar.gz.firma"
    }
   ]
  },
