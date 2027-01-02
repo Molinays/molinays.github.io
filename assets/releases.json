@@ -1,45 +1,45 @@
 {
  "MoliOptimizer": {
-  "tag": "v5.4.6",
-  "date": "2027-01-01T23:17:19Z",
+  "tag": "v5.4.8",
+  "date": "2027-01-02T01:41:50Z",
   "notes": [
    {
-    "title": "Large System Cache",
-    "text": "Wrote a file-server value that can take RAM away from games. It is now Normal system cache and restores the Windows default. If an older version changed it, the tailored plan offers to fix it."
+    "title": "Startup entries and services without a program",
+    "text": "The Startup tab marks the ones whose file no longer exists, for example after uninstalling a launcher. You can disable them; Restore brings them back. Windows components, Store apps and programs on a disconnected drive are never reported."
    },
    {
-    "title": "Temporary files",
-    "text": "No longer touches items changed in the last 2 days or folders with Blender, SketchUp, Roblox, Photoshop, Premiere or After Effects projects. The recoverable space shown by the scan counts only what is really removed."
+    "title": "Security check",
+    "text": "(Info page, read-only): Microsoft Defender protection, signature date and last scan; startup programs without a valid signature. Not signed does not mean dangerous."
    },
    {
-    "title": "Optimize drives now",
-    "text": "TRIM on SSDs; hard disks are defragmented only if Windows recommends it. Cannot be undone, but deletes no files."
+    "title": "Check a folder with Defender",
+    "text": "Defender lists what it finds and does not delete or move anything."
    },
    {
-    "title": "Duplicate power plans",
-    "text": "Removes copies with the same name and the same settings. Customized plans stay. Each copy is saved first, and Restore brings it back."
+    "title": "What takes up space",
+    "text": "(Info page): measures a drive and shows its heaviest folders, with a button to open them. Information only. It can be stopped at any time."
    }
   ],
   "assets": [
    {
     "name": "MoliOptimizer.exe",
-    "size": 1243136,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizer.exe"
+    "size": 1259520,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.8/MoliOptimizer.exe"
    },
    {
     "name": "MoliOptimizerFast-EN.exe",
-    "size": 461824,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizerFast-EN.exe"
+    "size": 487424,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.8/MoliOptimizerFast-EN.exe"
    },
    {
     "name": "MoliOptimizerFast-IT.exe",
-    "size": 393216,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizerFast-IT.exe"
+    "size": 414208,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.8/MoliOptimizerFast-IT.exe"
    },
    {
     "name": "SHA256SUMS.txt",
     "size": 285,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/SHA256SUMS.txt"
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.8/SHA256SUMS.txt"
    }
   ]
  },
