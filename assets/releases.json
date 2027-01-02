@@ -1,45 +1,45 @@
 {
  "MoliOptimizer": {
-  "tag": "v5.4.5",
-  "date": "2026-12-23T16:17:34Z",
+  "tag": "v5.4.6",
+  "date": "2027-01-01T23:17:19Z",
   "notes": [
    {
-    "title": "Ripristino più sicuro",
-    "text": "Con due finestre aperte i valori originali non si perdono più, e core parking e CPU boost tornano com'erano su ogni piano energetico modificato."
+    "title": "Large System Cache",
+    "text": "Wrote a file-server value that can take RAM away from games. It is now Normal system cache and restores the Windows default. If an older version changed it, the tailored plan offers to fix it."
    },
    {
-    "title": "Permessi di amministratore protetti",
-    "text": "Un altro programma non può più infilare comandi nella sessione di amministratore, e \"Esegui script\" esegue solo il codice visto nell'anteprima."
+    "title": "Temporary files",
+    "text": "No longer touches items changed in the last 2 days or folders with Blender, SketchUp, Roblox, Photoshop, Premiere or After Effects projects. The recoverable space shown by the scan counts only what is really removed."
    },
    {
-    "title": "Conferma prima di agire",
-    "text": "Nella versione classica le voci consigliate, la pulizia e l'installazione delle app mostrano prima l'elenco."
+    "title": "Optimize drives now",
+    "text": "TRIM on SSDs; hard disks are defragmented only if Windows recommends it. Cannot be undone, but deletes no files."
    },
    {
-    "title": "Seleziona tutto rispetta la ricerca",
-    "text": "Nella classica prende solo le app visibili, nella web non perde le scelte già fatte."
+    "title": "Duplicate power plans",
+    "text": "Removes copies with the same name and the same settings. Customized plans stay. Each copy is saved first, and Restore brings it back."
    }
   ],
   "assets": [
    {
     "name": "MoliOptimizer.exe",
-    "size": 1231872,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizer.exe"
+    "size": 1243136,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizer.exe"
    },
    {
     "name": "MoliOptimizerFast-EN.exe",
-    "size": 446464,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizerFast-EN.exe"
+    "size": 461824,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizerFast-EN.exe"
    },
    {
     "name": "MoliOptimizerFast-IT.exe",
-    "size": 378880,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/MoliOptimizerFast-IT.exe"
+    "size": 393216,
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/MoliOptimizerFast-IT.exe"
    },
    {
     "name": "SHA256SUMS.txt",
     "size": 285,
-    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.5/SHA256SUMS.txt"
+    "url": "https://github.com/Molinays/MoliOptimizer/releases/download/v5.4.6/SHA256SUMS.txt"
    }
   ]
  },
